@@ -66,6 +66,33 @@
     </div>
   </section>
 
+  <section id="expertise">
+    <h2 data-en="Technical expertise & focus" data-zh="技術經驗與發展重點">Technical expertise & focus</h2>
+    <p class="muted" style="font-size:14px;margin-bottom:20px" data-en="I distinguish technologies used in professional work from those explored in personal projects and topics I am currently studying." data-zh="我會區分工作中實際使用的技術、個人專案中的實作，以及目前正在深入學習的主題。">I distinguish technologies used in professional work from those explored in personal projects and topics I am currently studying.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="meta">PROFESSIONAL EXPERIENCE</div>
+        <h3 data-en="Enterprise application development" data-zh="企業應用系統開發">Enterprise application development</h3>
+        <p data-en="C# development, .NET 6 API work, backend development, system integration, and internal business applications. Experience also includes fixture management and equipment management systems." data-zh="C# 開發、.NET 6 API、後端開發、系統整合與企業內部應用系統；另有治具管理與設備管理系統的開發經驗。">C# development, .NET 6 API work, backend development, system integration, and internal business applications. Experience also includes fixture management and equipment management systems.</p>
+      </article>
+      <article class="card">
+        <div class="meta">PERSONAL PROJECTS</div>
+        <h3 data-en="Voice & AI integration" data-zh="語音與 AI 整合">Voice & AI integration</h3>
+        <p data-en="Hands-on projects involving Python services, speech recognition, LLM APIs, text-to-speech, audio processing, Redis-based quota control, and browser or Telegram interfaces." data-zh="透過個人專案實作 Python 服務、語音辨識、LLM API、文字轉語音、音訊處理、Redis 額度控管，以及瀏覽器或 Telegram 介面。">Hands-on projects involving Python services, speech recognition, LLM APIs, text-to-speech, audio processing, Redis-based quota control, and browser or Telegram interfaces.</p>
+      </article>
+      <article class="card">
+        <div class="meta">INDUSTRIAL COMMUNICATION</div>
+        <h3 data-en="SECS/GEM & HSMS" data-zh="SECS/GEM 與 HSMS">SECS/GEM & HSMS</h3>
+        <p data-en="Building practical foundations through SecsGemLab, using Secs4Net and .NET 8 to explore HSMS communication and the S1F13/S1F14 communication-establishment handshake." data-zh="透過 SecsGemLab 建立實作基礎，使用 Secs4Net 與 .NET 8 探索 HSMS 通訊及 S1F13/S1F14 建立通訊流程。">Building practical foundations through SecsGemLab, using Secs4Net and .NET 8 to explore HSMS communication and the S1F13/S1F14 communication-establishment handshake.</p>
+      </article>
+      <article class="card">
+        <div class="meta">CURRENT LEARNING</div>
+        <h3 data-en="Backend & distributed systems" data-zh="後端與分散式系統">Backend & distributed systems</h3>
+        <p data-en="Deepening ASP.NET Core, API design, testing, observability, caching, messaging, concurrency, and system-design trade-offs." data-zh="持續深化 ASP.NET Core、API 設計、測試、可觀測性、快取、訊息傳遞、Concurrency 與系統設計取捨。">Deepening ASP.NET Core, API design, testing, observability, caching, messaging, concurrency, and system-design trade-offs.</p>
+      </article>
+    </div>
+  </section>
+
   <section id="experience">
     <h2 data-en="Experience" data-zh="工作經歷">Experience</h2>
     <div class="timeline">
@@ -121,10 +148,15 @@
         <p data-en="A browser-based voice assistant interface with a Python voice core, Gemini conversation model, multi-turn context, Edge-TTS, and FFmpeg audio processing. Open the static project showcase." data-zh="以瀏覽器操作的語音助理介面，結合 Python 語音核心、Gemini 對話模型、多輪對話、Edge-TTS 與 FFmpeg 音訊處理。查看靜態專案展示。">A browser-based voice assistant interface with a Python voice core, Gemini conversation model, multi-turn context, Edge-TTS, and FFmpeg audio processing. Open the static project showcase.</p>
         <div class="tags"><span class="tag">Python</span><span class="tag">Gemini</span><span class="tag">Edge-TTS</span><span class="tag">FFmpeg</span></div>
       </a>
+      <a class="card project" href="https://github.com/Ya-wenWu/MyVoiceAssistant" target="_blank" rel="noopener noreferrer">
+        <div class="meta">VOICE · AI · WEB</div><h3>My Voice Assistant ↗</h3>
+        <p data-en="A browser-based voice assistant with a Python voice-processing core, Gemini integration, multi-turn conversation context, Edge-TTS, FFmpeg audio processing, and security safeguards." data-zh="瀏覽器語音助理，包含 Python 語音處理核心、Gemini 整合、多輪對話脈絡、Edge-TTS、FFmpeg 音訊處理與安全防護。">A browser-based voice assistant with a Python voice-processing core, Gemini integration, multi-turn conversation context, Edge-TTS, FFmpeg audio processing, and security safeguards.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Gemini</span><span class="tag">Edge-TTS</span><span class="tag">FFmpeg</span></div>
+      </a>
       <a class="card project" href="https://github.com/Ya-wenWu/telegram-voice-bot" target="_blank" rel="noopener noreferrer">
-        <div class="meta">VOICE · AI · REDIS</div><h3>Telegram Voice Bot ↗</h3>
-        <p data-en="A Telegram voice bot experiment connecting speech recognition, an LLM, text-to-speech, Redis-based usage tracking, and audio conversion." data-zh="Telegram 語音機器人實驗，整合語音辨識、LLM、文字轉語音、Redis 使用額度紀錄與音訊轉換。">A Telegram voice bot experiment connecting speech recognition, an LLM, text-to-speech, Redis-based usage tracking, and audio conversion.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Whisper</span><span class="tag">Redis</span><span class="tag">FFmpeg</span></div>
+        <div class="meta">TELEGRAM · STREAMING · REDIS</div><h3>Telegram Voice Bot ↗</h3>
+        <p data-en="A resource-conscious Telegram bot using streamed LLM responses, Whisper transcription, Edge-TTS, Redis Lua-based daily quotas, retry/backoff, and bounded concurrency." data-zh="注重資源使用的 Telegram Bot，整合 LLM 串流回應、Whisper 語音辨識、Edge-TTS、Redis Lua 每日額度、Retry/Backoff 與併發限制。">A resource-conscious Telegram bot using streamed LLM responses, Whisper transcription, Edge-TTS, Redis Lua-based daily quotas, retry/backoff, and bounded concurrency.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">SSE</span><span class="tag">Redis Lua</span><span class="tag">FFmpeg</span></div>
       </a>
       <a class="card project" href="https://github.com/Ya-wenWu/SecsGemLab" target="_blank" rel="noopener noreferrer">
         <div class="meta">INDUSTRIAL · PROTOCOL</div><h3>SecsGemLab ↗</h3>
