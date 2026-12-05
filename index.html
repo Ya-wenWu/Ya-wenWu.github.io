@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="Ya-wen Wu 的個人技術網站，分享 .NET 軟體工程、系統架構、AI、語音與工業通訊領域的實作與探索。">
+  <title>Ya-wen Wu — Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#101820;--panel:#17232d;--panel2:#1b2a35;--text:#edf3f4;--muted:#9aabb3;--line:#2a3a44;--accent:#9be2c2;--accent2:#d4f2e4;--mono:"DM Mono",monospace;--sans:"DM Sans","Noto Sans TC",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.75}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.wrap{width:min(1080px,calc(100% - 48px));margin:auto}.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{font:500 14px var(--mono);letter-spacing:.08em}.brand span{color:var(--accent)}nav{display:flex;gap:28px;font-size:13px;color:var(--muted)}nav a:hover,.text-link:hover{color:var(--accent)}.hero{padding:104px 0 88px;display:grid;grid-template-columns:1fr 270px;gap:64px;align-items:center}.eyebrow{font:12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:30px;height:1px;background:var(--accent)}h1{font-size:clamp(44px,7vw,76px);line-height:1.08;letter-spacing:-.055em;margin:24px 0 18px;font-weight:700}.hero h1 span{color:var(--accent)}.lead{font-size:18px;color:#c2cdd1;max-width:650px;line-height:1.9}.hero-note{font-size:14px;color:var(--muted);max-width:600px;margin-top:18px}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}.button{padding:11px 18px;border:1px solid var(--line);border-radius:5px;font-size:13px;font-weight:600;transition:.2s}.button.primary{background:var(--accent);border-color:var(--accent);color:#102019}.button:hover{transform:translateY(-2px);border-color:var(--accent)}.portrait{width:220px;height:220px;border-radius:50%;border:1px solid #426054;padding:8px;justify-self:center;position:relative}.portrait img{width:100%;height:100%;border-radius:50%;object-fit:cover;filter:saturate(.82)}.portrait:after{content:"";position:absolute;inset:20px -14px -14px 20px;border:1px solid #426054;border-radius:50%;z-index:-1}.portrait-caption{text-align:center;color:var(--muted);font:11px var(--mono);margin-top:30px;letter-spacing:.1em}.section{padding:76px 0;border-top:1px solid var(--line)}.section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:34px}.section-no{font:12px var(--mono);color:var(--accent)}h2{font-size:27px;letter-spacing:-.03em;margin:0}.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:70px}.about-copy p{color:#b9c7cc;margin:0 0 18px}.quote{border-left:2px solid var(--accent);padding:8px 0 8px 22px;color:var(--accent2);font-size:19px;line-height:1.7}.focus-list{display:grid;gap:0}.focus-item{padding:15px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:14px}.focus-item span:last-child{color:var(--muted);font:11px var(--mono);text-align:right}.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.skill-card{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:23px;min-height:160px}.skill-card .symbol{font:18px var(--mono);color:var(--accent)}.skill-card h3{font-size:16px;margin:12px 0 7px}.skill-card p{font-size:13px;color:var(--muted);margin:0}.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.project{background:var(--panel);border:1px solid var(--line);padding:24px;border-radius:7px;display:flex;flex-direction:column;min-height:220px;transition:.2s}.project:hover{border-color:#6eaa91;transform:translateY(-3px)}.project-top{display:flex;justify-content:space-between;align-items:center;color:var(--accent);font:11px var(--mono);letter-spacing:.08em}.project h3{font-size:19px;margin:17px 0 8px}.project p{font-size:13px;color:var(--muted);margin:0 0 18px}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}.tag{font:10px var(--mono);color:#c4d3d7;border:1px solid #354750;padding:4px 8px;border-radius:3px}.project-link{margin-top:16px;color:var(--accent);font-size:12px}.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.principle{border-top:1px solid var(--line);padding-top:18px}.principle h3{font-size:15px;margin:0 0 8px}.principle p{font-size:13px;color:var(--muted);margin:0}.contact{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:30px}.contact h2{font-size:25px}.contact p{color:var(--muted);font-size:14px;margin:8px 0 0}.footer{padding:28px 0 38px;color:var(--muted);font:11px var(--mono);display:flex;justify-content:space-between;gap:20px}.footer a:hover{color:var(--accent)}.small-label{font:11px var(--mono);color:var(--muted);letter-spacing:.08em}
+    @media(max-width:760px){.wrap{width:min(100% - 36px,600px)}nav{gap:14px;font-size:12px}.hero{padding:72px 0 64px;grid-template-columns:1fr;gap:42px}.hero-copy{order:2}.portrait-wrap{order:1}.portrait{width:164px;height:164px}.portrait-caption{margin-top:22px}.about-grid{grid-template-columns:1fr;gap:30px}.skill-grid{grid-template-columns:1fr 1fr}.projects{grid-template-columns:1fr}.principles{grid-template-columns:1fr;gap:18px}.contact{align-items:flex-start;flex-direction:column}.section{padding:58px 0}}
+    @media(max-width:420px){nav{gap:10px}.skill-grid{grid-template-columns:1fr}.topbar{height:66px}.brand{font-size:12px}h1{font-size:45px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#top">YA-WEN <span>/</span> ENGINEERING</a>
+    <nav aria-label="主要導覽">
+      <a href="#about">關於</a><a href="#focus">技術方向</a><a href="#projects">專案</a><a href="#contact">聯絡</a>
+    </nav>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow">Software Engineer · Technology Explorer</div>
+        <h1 id="hero-title">Hello, I'm<br><span>Ya-wen Wu.</span></h1>
+        <p class="lead">我喜歡把複雜的技術問題拆解清楚，再用穩健、可維護的軟體設計，把想法變成真正能運作的系統。</p>
+        <p class="hero-note">以 .NET 與後端工程為核心，持續探索分散式系統、即時通訊、AI 應用、影音處理，以及工業通訊整合。</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">探索我的專案 ↗</a>
+          <a class="button" href="https://github.com/Ya-wenWu" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+        </div>
+      </div>
+      <div class="portrait-wrap">
+        <div class="portrait"><img src="https://avatars.githubusercontent.com/u/21999945?v=4" alt="Ya-wen Wu 的 GitHub 頭像"></div>
+        <div class="portrait-caption">BUILD · LEARN · IMPROVE</div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="section-head"><span class="section-no">01 /</span><h2>關於我 · About</h2></div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>我是 Ya-wen，一位持續投入軟體工程與系統設計的開發者。比起只讓功能「可以執行」，我更在意系統在真實環境中的可靠性、效能、安全性，以及長期演進的能力。</p>
+          <p>我的主要技術軸線是 C# / .NET 與後端系統，同時透過實際專案研究語音處理、LLM 整合、Redis、通訊協定與自動化工程流程。</p>
+          <p>這個網站是我的技術筆記與作品入口：記錄實作、整理設計思考，也誠實呈現每個專案目前的成熟度。</p>
+        </div>
+        <div>
+          <div class="quote">「好的工程，不只解決今天的問題，也要讓明天的改變變得容易。」</div>
+          <div class="focus-list" style="margin-top:24px">
+            <div class="focus-item"><span>主要語言</span><span>C# · Python</span></div>
+            <div class="focus-item"><span>工程重心</span><span>Backend · Architecture</span></div>
+            <div class="focus-item"><span>工作方式</span><span>Build · Measure · Iterate</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="focus" class="section">
+      <div class="section-head"><span class="section-no">02 /</span><h2>技術方向 · Focus Areas</h2></div>
+      <div class="skill-grid">
+        <article class="skill-card"><div class="symbol">01 /</div><h3>.NET & Backend</h3><p>C#、.NET、ASP.NET Core、API 設計、資料存取與可維護的後端服務。</p></article>
+        <article class="skill-card"><div class="symbol">02 /</div><h3>System Architecture</h3><p>分散式系統、服務邊界、快取、訊息佇列、擴展性與可靠性設計。</p></article>
+        <article class="skill-card"><div class="symbol">03 /</div><h3>Real-time & Media</h3><p>WebSocket、SignalR、串流通訊、FFmpeg、語音與影音處理流程。</p></article>
+        <article class="skill-card"><div class="symbol">04 /</div><h3>AI & Knowledge Systems</h3><p>LLM 整合、RAG、向量檢索、語音辨識與文字轉語音應用。</p></article>
+        <article class="skill-card"><div class="symbol">05 /</div><h3>Industrial & IoT</h3><p>SECS/GEM、HSMS、設備通訊、IoT Gateway 與工業系統整合。</p></article>
+        <article class="skill-card"><div class="symbol">06 /</div><h3>Engineering Excellence</h3><p>自動化測試、CI/CD、程式碼品質、資安掃描與可觀測性。</p></article>
+      </div>
+      <p class="small-label" style="margin-top:18px">以上為目前的技術重心與持續探索方向；實際實作狀態請參考各專案說明。</p>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-head"><span class="section-no">03 /</span><h2>精選專案 · Selected Work</h2></div>
+      <div class="projects">
+        <a class="project" href="https://github.com/Ya-wenWu/telegram-voice-bot" target="_blank" rel="noopener noreferrer">
+          <div class="project-top"><span>VOICE · AI · REDIS</span><span>↗</span></div>
+          <h3>Telegram Voice Bot</h3>
+          <p>低資源環境的語音助理實作，整合語音辨識、LLM 回覆、TTS、Redis 每日額度控管與 FFmpeg 音訊處理。</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Whisper</span><span class="tag">Redis</span><span class="tag">FFmpeg</span></div>
+          <div class="project-link">View repository ↗</div>
+        </a>
+        <a class="project" href="https://github.com/Ya-wenWu/SecsGemLab" target="_blank" rel="noopener noreferrer">
+          <div class="project-top"><span>INDUSTRIAL · PROTOCOL</span><span>↗</span></div>
+          <h3>SecsGemLab</h3>
+          <p>以 .NET 研究 SECS/GEM 與 HSMS 通訊模式，從 S1F13 / S1F14 建立通訊流程開始，搭配測試與規格文件。</p>
+          <div class="tags"><span class="tag">C# 12</span><span class="tag">.NET 8</span><span class="tag">HSMS</span><span class="tag">xUnit</span></div>
+          <div class="project-link">View repository ↗</div>
+        </a>
+        <a class="project" href="https://github.com/Ya-wenWu/opencode-enterprise-dotnet" target="_blank" rel="noopener noreferrer">
+          <div class="project-top"><span>DOTNET · DEVSECOPS</span><span>↗</span></div>
+          <h3>OpenCode Enterprise .NET</h3>
+          <p>.NET 專案範本，整合 CI/CD、安全掃描、相依套件檢查、SBOM 與 AI 輔助程式碼審查流程。</p>
+          <div class="tags"><span class="tag">.NET 8</span><span class="tag">GitHub Actions</span><span class="tag">CodeQL</span><span class="tag">SBOM</span></div>
+          <div class="project-link">View repository ↗</div>
+        </a>
+        <a class="project" href="https://github.com/Ya-wenWu/AspireAppFirst" target="_blank" rel="noopener noreferrer">
+          <div class="project-top"><span>CLOUD · .NET</span><span>↗</span></div>
+          <h3>AspireAppFirst</h3>
+          <p>.NET Aspire 相關實驗與學習專案，持續探索雲原生應用的開發與服務整合方式。</p>
+          <div class="tags"><span class="tag">.NET</span><span class="tag">Aspire</span><span class="tag">Redis</span></div>
+          <div class="project-link">View repository ↗</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><span class="section-no">04 /</span><h2>工程理念 · Principles</h2></div>
+      <div class="principles">
+        <article class="principle"><h3>Understand the System</h3><p>先理解問題、流量與限制，再決定架構；不為了流行而增加不必要的複雜度。</p></article>
+        <article class="principle"><h3>Reliability Matters</h3><p>關注失敗情境、資源使用、可觀測性與安全邊界，讓系統在壓力下仍可預期。</p></article>
+        <article class="principle"><h3>Keep Learning</h3><p>透過閱讀原始碼、實驗與測試驗證理解，讓知識轉化成能被檢查的成果。</p></article>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="contact">
+        <div><div class="small-label">LET'S CONNECT</div><h2>一起交流技術與想法。</h2><p>歡迎透過 GitHub 查看我的程式碼、專案進度與技術實驗。</p></div>
+        <a class="button primary" href="https://github.com/Ya-wenWu" target="_blank" rel="noopener noreferrer">Visit my GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>© <span id="year"></span> YA-WEN WU</span>
+    <span>Designed with curiosity. Built for the web.</span>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
