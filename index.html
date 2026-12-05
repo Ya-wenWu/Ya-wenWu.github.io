@@ -1,286 +1,187 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101820">
-  <meta name="description" content="Ya-wen Wu 的個人技術網站，分享 .NET 軟體工程、系統架構、AI、語音與工業通訊領域的實作與探索。">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="Ya-wen Wu — Software Engineer exploring .NET, backend engineering, distributed systems, AI, and industrial communication.">
   <title>Ya-wen Wu — Software Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{color-scheme:dark;--bg:#101820;--panel:#17232d;--panel2:#1b2a35;--text:#edf3f4;--muted:#9aabb3;--line:#2a3a44;--accent:#9be2c2;--accent2:#d4f2e4;--mono:"DM Mono",monospace;--sans:"DM Sans","Noto Sans TC",sans-serif}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.75}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.wrap{width:min(1080px,calc(100% - 48px));margin:auto}.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{font:500 14px var(--mono);letter-spacing:.08em}.brand span{color:var(--accent)}nav{display:flex;gap:28px;font-size:13px;color:var(--muted)}nav a:hover,.text-link:hover{color:var(--accent)}.hero{padding:104px 0 88px;display:grid;grid-template-columns:1fr 270px;gap:64px;align-items:center}.eyebrow{font:12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:30px;height:1px;background:var(--accent)}h1{font-size:clamp(44px,7vw,76px);line-height:1.08;letter-spacing:-.055em;margin:24px 0 18px;font-weight:700}.hero h1 span{color:var(--accent)}.lead{font-size:18px;color:#c2cdd1;max-width:650px;line-height:1.9}.hero-note{font-size:14px;color:var(--muted);max-width:600px;margin-top:18px}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}.button{padding:11px 18px;border:1px solid var(--line);border-radius:5px;font-size:13px;font-weight:600;transition:.2s}.button.primary{background:var(--accent);border-color:var(--accent);color:#102019}.button:hover{transform:translateY(-2px);border-color:var(--accent)}.portrait{width:220px;height:220px;border-radius:50%;border:1px solid #426054;padding:8px;justify-self:center;position:relative}.portrait img{width:100%;height:100%;border-radius:50%;object-fit:cover;filter:saturate(.82)}.portrait:after{content:"";position:absolute;inset:20px -14px -14px 20px;border:1px solid #426054;border-radius:50%;z-index:-1}.portrait-caption{text-align:center;color:var(--muted);font:11px var(--mono);margin-top:30px;letter-spacing:.1em}.section{padding:76px 0;border-top:1px solid var(--line)}.section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:34px}.section-no{font:12px var(--mono);color:var(--accent)}h2{font-size:27px;letter-spacing:-.03em;margin:0}.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:70px}.about-copy p{color:#b9c7cc;margin:0 0 18px}.quote{border-left:2px solid var(--accent);padding:8px 0 8px 22px;color:var(--accent2);font-size:19px;line-height:1.7}.focus-list{display:grid;gap:0}.focus-item{padding:15px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:14px}.focus-item span:last-child{color:var(--muted);font:11px var(--mono);text-align:right}.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.skill-card{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:23px;min-height:160px}.skill-card .symbol{font:18px var(--mono);color:var(--accent)}.skill-card h3{font-size:16px;margin:12px 0 7px}.skill-card p{font-size:13px;color:var(--muted);margin:0}.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.project{background:var(--panel);border:1px solid var(--line);padding:24px;border-radius:7px;display:flex;flex-direction:column;min-height:220px;transition:.2s}.project:hover{border-color:#6eaa91;transform:translateY(-3px)}.project-top{display:flex;justify-content:space-between;align-items:center;color:var(--accent);font:11px var(--mono);letter-spacing:.08em}.project h3{font-size:19px;margin:17px 0 8px}.project p{font-size:13px;color:var(--muted);margin:0 0 18px}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}.tag{font:10px var(--mono);color:#c4d3d7;border:1px solid #354750;padding:4px 8px;border-radius:3px}.project-link{margin-top:16px;color:var(--accent);font-size:12px}.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.principle{border-top:1px solid var(--line);padding-top:18px}.principle h3{font-size:15px;margin:0 0 8px}.principle p{font-size:13px;color:var(--muted);margin:0}.contact{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:30px}.contact h2{font-size:25px}.contact p{color:var(--muted);font-size:14px;margin:8px 0 0}.footer{padding:28px 0 38px;color:var(--muted);font:11px var(--mono);display:flex;justify-content:space-between;gap:20px}.footer a:hover{color:var(--accent)}.small-label{font:11px var(--mono);color:var(--muted);letter-spacing:.08em}
-    @media(max-width:760px){.wrap{width:min(100% - 36px,600px)}nav{gap:14px;font-size:12px}.hero{padding:72px 0 64px;grid-template-columns:1fr;gap:42px}.hero-copy{order:2}.portrait-wrap{order:1}.portrait{width:164px;height:164px}.portrait-caption{margin-top:22px}.about-grid{grid-template-columns:1fr;gap:30px}.skill-grid{grid-template-columns:1fr 1fr}.projects{grid-template-columns:1fr}.principles{grid-template-columns:1fr;gap:18px}.contact{align-items:flex-start;flex-direction:column}.section{padding:58px 0}}
-    @media(max-width:420px){nav{gap:10px}.skill-grid{grid-template-columns:1fr}.topbar{height:66px}.brand{font-size:12px}h1{font-size:45px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+    :root{--bg:#f7f8fa;--surface:#fff;--text:#202630;--muted:#687381;--line:#e5e9ef;--accent:#315f9d;--soft:#eef3fa;--max:940px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    header{border-bottom:1px solid var(--line);background:rgba(247,248,250,.9)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-size:13px;font-weight:750;letter-spacing:.09em;text-transform:uppercase}.nav-right{display:flex;align-items:center;gap:22px}.nav a{font-size:13px;color:var(--muted)}
+    .lang{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:7px;padding:7px 11px;font:inherit;font-size:12px;cursor:pointer}
+    main{padding:78px 0 64px}.eyebrow{color:var(--accent);font:600 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase}
+    h1{font-size:clamp(42px,7vw,66px);line-height:1.12;letter-spacing:-.05em;font-weight:680;margin:17px 0 20px;max-width:760px}
+    .lead{max-width:730px;color:var(--muted);font-size:18px;line-height:1.85}.links{display:flex;gap:20px;flex-wrap:wrap;margin-top:26px;font-size:14px;font-weight:600}
+    section{padding:34px 0;border-top:1px solid var(--line)}h2{font-size:19px;letter-spacing:-.02em;margin:0 0 18px}h3{font-size:15px;margin:0 0 7px}
+    p{margin:0 0 14px}.muted{color:var(--muted)}.intro-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:46px}
+    .facts{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:18px 20px}.fact{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.fact:last-child{border:0}.fact span:last-child{color:var(--muted);text-align:right}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:19px}.card p{font-size:13px;color:var(--muted);margin:0}
+    .project{display:flex;flex-direction:column;min-height:205px}.project .meta{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.07em;color:var(--accent);margin-bottom:12px}.project p{margin-bottom:16px}.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}.tag{font-size:11px;color:#4b607a;background:var(--soft);border-radius:5px;padding:3px 8px}
+    .timeline{display:grid;gap:0}.role{padding:16px 0;border-bottom:1px solid var(--line)}.role:first-child{padding-top:0}.role-head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.role strong{font-size:14px}.date{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}.org{font-size:12px;color:var(--muted);margin-top:3px}.role p,.role li{font-size:13px;color:var(--muted)}.role p{margin:8px 0 0}.role ul{margin:8px 0 0;padding-left:19px}
+    .note{font-size:12px;color:var(--muted);margin-top:15px}.contact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:22px}.contact p{color:var(--muted);font-size:14px;margin:6px 0 0}
+    footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);font-size:12px}.footer{display:flex;justify-content:space-between;gap:15px}
+    @media(max-width:700px){.nav{height:64px}.nav-right{gap:12px}.nav-link{display:none}.intro-grid{grid-template-columns:1fr;gap:22px}.grid{grid-template-columns:1fr}main{padding-top:58px}.lead{font-size:16px}.contact{align-items:flex-start;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
-  <header class="wrap topbar">
-    <a class="brand" href="#top">YA-WEN <span>/</span> ENGINEERING</a>
-    <nav aria-label="主要導覽">
-      <a href="#about">關於</a><a href="#experience">工作經歷</a><a href="#focus">技術方向</a><a href="#projects">專案</a><a href="#background">學經歷</a><a href="#contact">聯絡</a>
-    </nav>
-  </header>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">YA-WEN / ENGINEERING</a>
+    <div class="nav-right">
+      <a class="nav-link" href="#about" data-en="About" data-zh="關於我">About</a>
+      <a class="nav-link" href="#experience" data-en="Experience" data-zh="工作經歷">Experience</a>
+      <a class="nav-link" href="#projects" data-en="Projects" data-zh="專案">Projects</a>
+      <a class="nav-link" href="#learning" data-en="Learning" data-zh="持續學習">Learning</a>
+      <button class="lang" id="langToggle" type="button" aria-label="Switch to Chinese">中文</button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="top">
+  <div class="eyebrow" data-en="Software Engineer · Taiwan" data-zh="軟體工程師 · Taiwan">Software Engineer · Taiwan</div>
+  <h1 data-en="Learning by building. Understanding by exploring." data-zh="透過實作學習，透過探索理解。">Learning by building. Understanding by exploring.</h1>
+  <p class="lead" data-en="I'm Ya-wen, a software engineer whose work has mainly focused on C# and .NET. I'm interested in backend development, system design, real-time communication, AI applications, and the practical details that make software reliable." data-zh="我是 Ya-wen，主要使用 C# 和 .NET 進行軟體開發。我對後端開發、系統設計、即時通訊、AI 應用，以及讓軟體穩定運作的工程細節很感興趣。">I'm Ya-wen, a software engineer whose work has mainly focused on C# and .NET. I'm interested in backend development, system design, real-time communication, AI applications, and the practical details that make software reliable.</p>
+  <div class="links">
+    <a href="https://github.com/Ya-wenWu" target="_blank" rel="noopener noreferrer" data-en="GitHub profile ↗" data-zh="GitHub 個人頁面 ↗">GitHub profile ↗</a>
+    <a href="#projects" data-en="Explore selected projects ↓" data-zh="看看我的專案 ↓">Explore selected projects ↓</a>
+  </div>
 
-  <main id="top" class="wrap">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <div class="eyebrow">Software Developer · Always Learning</div>
-        <h1 id="hero-title">Hello, I'm<br><span>Ya-wen Wu.</span></h1>
-        <p class="lead">嗨，我是 Ya-wen。平常喜歡寫程式、研究新技術，也常常在做專案的過程中發現自己還有很多不懂的地方。</p>
-        <p class="hero-note">目前主要使用 C# / .NET，也會動手嘗試 AI、語音處理、Redis 和工業通訊相關題目。這裡放的是我做過的練習，以及還在摸索的方向。</p>
-        <div class="actions">
-          <a class="button primary" href="#projects">探索我的專案 ↗</a>
-          <a class="button" href="https://github.com/Ya-wenWu" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
-        </div>
+  <section id="about">
+    <h2 data-en="A little about me" data-zh="關於我">A little about me</h2>
+    <div class="intro-grid">
+      <div>
+        <p data-en="I enjoy writing software, but I'm just as interested in understanding why a system behaves the way it does. Over time, that curiosity has led me to explore backend services, performance, distributed systems, real-time media, AI, and industrial communication." data-zh="我喜歡寫程式，也同樣在意系統為什麼會呈現某種行為。這份好奇心讓我持續接觸後端服務、效能、分散式系統、即時影音、AI 與工業通訊。">I enjoy writing software, but I'm just as interested in understanding why a system behaves the way it does. Over time, that curiosity has led me to explore backend services, performance, distributed systems, real-time media, AI, and industrial communication.</p>
+        <p data-en="I don't consider every topic on this site a strength. Some are part of my professional experience; others are experiments or areas I'm still learning. I keep this page as an honest record of what I've worked on and what I want to understand better." data-zh="這個網站列出的技術並不代表每一項都是我的強項。有些來自工作經驗，有些則是個人實驗或仍在學習的方向。我希望這裡能如實記錄做過的事，以及接下來想弄懂的問題。">I don't consider every topic on this site a strength. Some are part of my professional experience; others are experiments or areas I'm still learning. I keep this page as an honest record of what I've worked on and what I want to understand better.</p>
       </div>
-      <div class="portrait-wrap">
-        <div class="portrait"><img src="https://avatars.githubusercontent.com/u/21999945?v=4" alt="Ya-wen Wu 的 GitHub 頭像"></div>
-        <div class="portrait-caption">BUILD · LEARN · IMPROVE</div>
+      <div class="facts">
+        <div class="fact"><span data-en="Main ecosystem" data-zh="主要技術生態系">Main ecosystem</span><span>C# / .NET</span></div>
+        <div class="fact"><span data-en="Areas of interest" data-zh="關注領域">Areas of interest</span><span data-en="Backend · Systems · AI" data-zh="後端 · 系統 · AI">Backend · Systems · AI</span></div>
+        <div class="fact"><span data-en="Based in" data-zh="所在地">Based in</span><span>Taiwan</span></div>
+        <div class="fact"><span data-en="Current approach" data-zh="目前的學習方式">Current approach</span><span data-en="Read · Build · Review" data-zh="閱讀 · 實作 · 回顧">Read · Build · Review</span></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="about" class="section">
-      <div class="section-head"><span class="section-no">01 /</span><h2>關於我 · About</h2></div>
-      <div class="about-grid">
-        <div class="about-copy">
-          <p>我是 Ya-wen，主要使用 C# / .NET 開發。工作和自學的過程中，我慢慢發現，會把功能做出來，和真正理解背後的原理，是兩件不同的事。</p>
-          <p>我對後端系統、效能、即時通訊、AI 和工業通訊都有興趣，也做了一些小型專案來練習。老實說，很多主題我還在學，遇到不熟悉的問題也需要花時間查資料、閱讀文件和反覆測試。</p>
-          <p>這個網站沒有打算把自己寫得很厲害，只想整理目前做過的東西、記下學習過程，也讓之後的自己看得到進步。</p>
-        </div>
-        <div>
-          <div class="quote">「還有很多不懂的，就一個問題一個問題慢慢弄懂。」</div>
-          <div class="focus-list" style="margin-top:24px">
-            <div class="focus-item"><span>常用語言</span><span>C# · Python</span></div>
-            <div class="focus-item"><span>目前重心</span><span>.NET · Backend</span></div>
-            <div class="focus-item"><span>學習方式</span><span>閱讀 · 實作 · 修正</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <section id="experience">
+    <h2 data-en="Experience" data-zh="工作經歷">Experience</h2>
+    <div class="timeline">
+      <article class="role">
+        <div class="role-head"><strong>Freelance .NET / Backend Developer</strong><span class="date">Apr 2024 – Present</span></div>
+        <div class="org">Freelance · Taiwan / Remote</div>
+        <p data-en="Developing and integrating software features based on customer requirements, including solutions built with open-source tools and technologies." data-zh="依照客戶需求進行軟體功能開發與整合，包含使用開源工具與技術實作解決方案。">Developing and integrating software features based on customer requirements, including solutions built with open-source tools and technologies.</p>
+      </article>
+      <article class="role">
+        <div class="role-head"><strong>Senior Software Engineer</strong><span class="date">Mar 2023 – May 2024</span></div>
+        <div class="org">Dynapack Technology</div>
+        <ul>
+          <li data-en="Contributed to internal ERP refactoring and new system development, including requirements analysis, design, implementation, maintenance, testing, and documentation." data-zh="參與內部 ERP 系統重構與新系統開發，工作涵蓋需求分析、設計、開發、維運、測試與文件撰寫。">Contributed to internal ERP refactoring and new system development, including requirements analysis, design, implementation, maintenance, testing, and documentation.</li>
+          <li data-en="Worked on LLM-related integration using Python 3.11+." data-zh="使用 Python 3.11 以上版本進行 LLM 相關功能整合。">Worked on LLM-related integration using Python 3.11+.</li>
+          <li data-en="Also contributed to Vue.js frontend work and MES-related development." data-zh="也參與 Vue.js 前端頁面與 MES 相關開發。">Also contributed to Vue.js frontend work and MES-related development.</li>
+        </ul>
+      </article>
+      <article class="role">
+        <div class="role-head"><strong>Senior Software Engineer</strong><span class="date">May 2020 – Jan 2023</span></div>
+        <div class="org">Techman Robot</div>
+        <p data-en="Worked on software for collaborative robot products, including .NET 6 APIs and Angular frontend interfaces. These items describe my development experience during that role, not a claim that the features remain in the current product." data-zh="參與協作型機械手臂產品相關軟體開發，包含 .NET 6 API 與 Angular 前端介面。這裡記錄的是當時的開發經驗，並不表示相關功能目前仍保留於產品中。">Worked on software for collaborative robot products, including .NET 6 APIs and Angular frontend interfaces. These items describe my development experience during that role, not a claim that the features remain in the current product.</p>
+      </article>
+      <article class="role">
+        <div class="role-head"><strong>Software Engineer</strong><span class="date">Dec 2018 – Jun 2020</span></div>
+        <div class="org">SYSCOM Computer Engineering</div>
+        <p data-en="Worked on software development for system integration services and participated in coordinating system integration projects." data-zh="負責系統整合服務相關軟體開發，並參與系統整合專案的協作與執行。">Worked on software development for system integration services and participated in coordinating system integration projects.</p>
+      </article>
+      <article class="role">
+        <div class="role-head"><strong>Consulting Software Engineer</strong><span class="date">Oct 2018 – Nov 2018</span></div>
+        <div class="org">Sysage</div>
+        <p data-en="Worked with Dynatrace, Jenkins, DevOps-related solutions, and RESTful / JavaScript API integrations." data-zh="接觸 Dynatrace、Jenkins、DevOps 相關解決方案，以及 RESTful API 與 JavaScript API 串接。">Worked with Dynatrace, Jenkins, DevOps-related solutions, and RESTful / JavaScript API integrations.</p>
+      </article>
+    </div>
+    <p class="note" data-en="Experience descriptions are intentionally concise and limited to the information currently documented." data-zh="工作經歷以目前已有紀錄的內容為準，沒有額外推測未提供的成果。">Experience descriptions are intentionally concise and limited to the information currently documented.</p>
+  </section>
 
-    <section id="experience" class="section">
-      <div class="section-head"><span class="section-no">02 /</span><h2>工作經歷 · Experience</h2></div>
-      <div class="focus-list">
-        <div class="focus-item" style="display:block">
-          <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><strong>Freelance .NET / Backend Developer｜自由接案軟體工程師</strong><span>2024.04 – Present</span></div>
-          <div class="small-label" style="margin-top:4px">Freelance Software Developer · 台灣／遠端</div>
-          <p style="font-size:13px;color:var(--muted);margin:10px 0 0">依照客戶需求，使用開源工具與技術進行功能開發及整合（Implementation solutions using Open-Source for customer requirements）。</p>
-        </div>
-        <div class="focus-item" style="display:block">
-          <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><strong>Senior Software Engineer</strong><span>2023.03 – 2024.05</span></div>
-          <div class="small-label" style="margin-top:4px">Dynapack Technology · 全職</div>
-          <ul style="font-size:13px;color:var(--muted);padding-left:20px;margin:10px 0 0">
-            <li>參與內部 ERP 系統重構及新系統開發，工作包含需求分析、系統設計、系統開發、系統維運、功能測試與文件撰寫。</li>
-            <li>進行 LLM 模型相關功能的執行與整合，使用 Python 3.11 以上版本。</li>
-            <li>使用 Vue.js 進行部分前端頁面開發。</li>
-            <li>參與 MES 系統相關開發。</li>
-          </ul>
-        </div>
-        <div class="focus-item" style="display:block">
-          <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><strong>Sr. Software Engineer</strong><span>2020.05 – 2023.01</span></div>
-          <div class="small-label" style="margin-top:4px">達明機器人 · 全職</div>
-          <p style="font-size:13px;color:var(--muted);margin:10px 0 0">任職期間曾參與協作型機械手臂相關軟體開發，工作內容包含 .NET 6 API 與 Angular 前端畫面。這些 API 與畫面後續未保留於產品中，因此這裡僅將它們列為當時的開發經驗，不描述為目前仍在使用的功能。</p>
-        </div>
-        <div class="focus-item" style="display:block">
-          <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><strong>Software Engineer</strong><span>2018.12 – 2020.06</span></div>
-          <div class="small-label" style="margin-top:4px">SYSCOM COMPUTER ENGINEERING CO.</div>
-          <p style="font-size:13px;color:var(--muted);margin:10px 0 0">負責系統整合服務相關的軟體開發，並參與及協調多項系統整合專案。</p>
-        </div>
-        <div class="focus-item" style="display:block">
-          <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><strong>Consulting Software Engineer</strong><span>2018.10 – 2018.11</span></div>
-          <div class="small-label" style="margin-top:4px">Sysage（敦新科技）· 內部職務</div>
-          <p style="font-size:13px;color:var(--muted);margin:10px 0 0">參與 Dynatrace、Jenkins 與 DevOps 應用相關顧問工作，以及 RESTful API、JavaScript API 串接。</p>
-        </div>
-      </div>
-      <p class="small-label" style="margin-top:18px">以上依照目前提供的履歷內容整理；未列出的細節與成果不另外推測。</p>
-    </section>
+  <section id="projects">
+    <h2 data-en="Selected projects & experiments" data-zh="專案與技術實驗">Selected projects & experiments</h2>
+    <p class="muted" style="font-size:14px;margin-bottom:20px" data-en="These repositories are a mix of ongoing work and learning experiments. Their current state is visible in the source code; I don't present them as finished products." data-zh="這些 Repository 包含持續開發中的作品與學習實驗。實際進度以原始碼為準，我不會把它們包裝成已完成的正式產品。">These repositories are a mix of ongoing work and learning experiments. Their current state is visible in the source code; I don't present them as finished products.</p>
+    <div class="grid">
+      <a class="card project" href="https://github.com/Ya-wenWu/telegram-voice-bot" target="_blank" rel="noopener noreferrer">
+        <div class="meta">VOICE · AI · REDIS</div><h3>Telegram Voice Bot ↗</h3>
+        <p data-en="A Telegram voice bot experiment connecting speech recognition, an LLM, text-to-speech, Redis-based usage tracking, and audio conversion." data-zh="Telegram 語音機器人實驗，整合語音辨識、LLM、文字轉語音、Redis 使用額度紀錄與音訊轉換。">A Telegram voice bot experiment connecting speech recognition, an LLM, text-to-speech, Redis-based usage tracking, and audio conversion.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Whisper</span><span class="tag">Redis</span><span class="tag">FFmpeg</span></div>
+      </a>
+      <a class="card project" href="https://github.com/Ya-wenWu/SecsGemLab" target="_blank" rel="noopener noreferrer">
+        <div class="meta">INDUSTRIAL · PROTOCOL</div><h3>SecsGemLab ↗</h3>
+        <p data-en="A .NET learning project for exploring SECS/GEM and HSMS communication, starting with basic session establishment. Not a production-ready equipment system." data-zh="用來熟悉 SECS/GEM 與 HSMS 通訊的 .NET 學習專案，從基本連線建立開始，目前不是可直接用於產線的完整系統。">A .NET learning project for exploring SECS/GEM and HSMS communication, starting with basic session establishment. Not a production-ready equipment system.</p>
+        <div class="tags"><span class="tag">C# 12</span><span class="tag">.NET 8</span><span class="tag">HSMS</span><span class="tag">xUnit</span></div>
+      </a>
+      <a class="card project" href="https://github.com/Ya-wenWu/opencode-enterprise-dotnet" target="_blank" rel="noopener noreferrer">
+        <div class="meta">DOTNET · DEVSECOPS</div><h3>OpenCode Enterprise .NET ↗</h3>
+        <p data-en="A .NET template project for practicing CI/CD, security scanning, dependency checks, SBOM generation, and AI-assisted code review." data-zh="用來練習 CI/CD、安全掃描、相依套件檢查、SBOM 產生與 AI 輔助 Code Review 的 .NET 專案範本。">A .NET template project for practicing CI/CD, security scanning, dependency checks, SBOM generation, and AI-assisted code review.</p>
+        <div class="tags"><span class="tag">.NET 8</span><span class="tag">GitHub Actions</span><span class="tag">CodeQL</span><span class="tag">SBOM</span></div>
+      </a>
+      <a class="card project" href="https://github.com/Ya-wenWu/AspireAppFirst" target="_blank" rel="noopener noreferrer">
+        <div class="meta">CLOUD · DOTNET</div><h3>AspireAppFirst ↗</h3>
+        <p data-en="An early experiment for learning .NET Aspire and Redis integration." data-zh="用來初步練習 .NET Aspire 與 Redis 整合的實驗專案。">An early experiment for learning .NET Aspire and Redis integration.</p>
+        <div class="tags"><span class="tag">.NET</span><span class="tag">Aspire</span><span class="tag">Redis</span></div>
+      </a>
+    </div>
+  </section>
 
-    <section id="focus" class="section">
-      <div class="section-head"><span class="section-no">03 /</span><h2>最近在學的東西 · What I'm Learning</h2></div>
-      <div class="skill-grid">
-        <article class="skill-card"><div class="symbol">01 /</div><h3>C# / .NET</h3><p>持續練習 C#、ASP.NET Core、API 開發和後端程式設計。</p></article>
-        <article class="skill-card"><div class="symbol">02 /</div><h3>系統設計</h3><p>開始接觸分散式系統、快取和訊息佇列，也在學習如何判斷何時需要它們。</p></article>
-        <article class="skill-card"><div class="symbol">03 /</div><h3>即時通訊與影音</h3><p>研究 WebSocket、SignalR、FFmpeg，以及語音和影音處理的基本流程。</p></article>
-        <article class="skill-card"><div class="symbol">04 /</div><h3>AI 與 RAG</h3><p>嘗試串接 LLM、RAG、向量檢索、語音辨識和文字轉語音服務。</p></article>
-        <article class="skill-card"><div class="symbol">05 /</div><h3>工業通訊</h3><p>透過練習專案認識 SECS/GEM、HSMS 和設備通訊，目前仍在打基礎。</p></article>
-        <article class="skill-card"><div class="symbol">06 /</div><h3>工程基本功</h3><p>練習單元測試、GitHub Actions、程式碼品質和基本資安檢查。</p></article>
-      </div>
-      <p class="small-label" style="margin-top:18px">這些是我有興趣、正在接觸或練習的主題，不代表每一項都已經熟練。</p>
-    </section>
+  <section id="learning">
+    <h2 data-en="What I'm learning" data-zh="持續學習的方向">What I'm learning</h2>
+    <div class="grid">
+      <article class="card"><h3>C# & .NET</h3><p data-en="Backend services, ASP.NET Core, API design, and maintainable application structure." data-zh="後端服務、ASP.NET Core、API 設計與可維護的應用程式結構。">Backend services, ASP.NET Core, API design, and maintainable application structure.</p></article>
+      <article class="card"><h3>System design</h3><p data-en="Distributed systems, caching, messaging, and understanding trade-offs before adding complexity." data-zh="分散式系統、快取、訊息傳遞，以及在增加架構複雜度前先理解取捨。">Distributed systems, caching, messaging, and understanding trade-offs before adding complexity.</p></article>
+      <article class="card"><h3>Real-time media</h3><p data-en="WebSocket, SignalR, gRPC streaming, FFmpeg, and audio/video workflows." data-zh="WebSocket、SignalR、gRPC Streaming、FFmpeg，以及音訊與視訊處理流程。">WebSocket, SignalR, gRPC streaming, FFmpeg, and audio/video workflows.</p></article>
+      <article class="card"><h3>AI & RAG</h3><p data-en="LLM integration, retrieval-augmented generation, vector search, speech recognition, and text-to-speech." data-zh="LLM 整合、RAG、向量搜尋、語音辨識與文字轉語音。">LLM integration, retrieval-augmented generation, vector search, speech recognition, and text-to-speech.</p></article>
+      <article class="card"><h3>Industrial communication</h3><p data-en="Building a foundation in SECS/GEM, HSMS, and equipment communication." data-zh="持續建立 SECS/GEM、HSMS 與設備通訊的基礎。">Building a foundation in SECS/GEM, HSMS, and equipment communication.</p></article>
+      <article class="card"><h3>Engineering fundamentals</h3><p data-en="Improving data structures, algorithms, testing, code quality, and security practices." data-zh="補強資料結構、演算法、測試、程式碼品質與安全實務。">Improving data structures, algorithms, testing, code quality, and security practices.</p></article>
+    </div>
+    <p class="note" data-en="These are areas of interest and active learning, not a claim of equal proficiency across every technology." data-zh="以上是我有興趣或正在學習的領域，不代表每項技術都已達到相同熟練程度。">These are areas of interest and active learning, not a claim of equal proficiency across every technology.</p>
+  </section>
 
-    <section id="projects" class="section">
-      <div class="section-head"><span class="section-no">04 /</span><h2>我做過的練習 · Projects</h2></div>
-      <div class="projects">
-        <a class="project" href="https://github.com/Ya-wenWu/telegram-voice-bot" target="_blank" rel="noopener noreferrer">
-          <div class="project-top"><span>VOICE · AI · REDIS</span><span>↗</span></div>
-          <h3>Telegram Voice Bot</h3>
-          <p>自己動手做的 Telegram 語音機器人，串接 Whisper 語音辨識、LLM、TTS 和 Redis 額度計數，也處理音訊檔案轉換。</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">Whisper</span><span class="tag">Redis</span><span class="tag">FFmpeg</span></div>
-          <div class="project-link">View repository ↗</div>
-        </a>
-        <a class="project" href="https://github.com/Ya-wenWu/SecsGemLab" target="_blank" rel="noopener noreferrer">
-          <div class="project-top"><span>INDUSTRIAL · PROTOCOL</span><span>↗</span></div>
-          <h3>SecsGemLab</h3>
-          <p>用來熟悉 SECS/GEM 和 HSMS 的 .NET 練習專案。目前從 S1F13 / S1F14 建立通訊開始，還不是可直接用於產線的完整系統。</p>
-          <div class="tags"><span class="tag">C# 12</span><span class="tag">.NET 8</span><span class="tag">HSMS</span><span class="tag">xUnit</span></div>
-          <div class="project-link">View repository ↗</div>
-        </a>
-        <a class="project" href="https://github.com/Ya-wenWu/opencode-enterprise-dotnet" target="_blank" rel="noopener noreferrer">
-          <div class="project-top"><span>DOTNET · DEVSECOPS</span><span>↗</span></div>
-          <h3>OpenCode Enterprise .NET</h3>
-          <p>整理一個 .NET 專案範本，練習設定 CI/CD、安全掃描、套件檢查、SBOM 和 AI 輔助 Code Review。</p>
-          <div class="tags"><span class="tag">.NET 8</span><span class="tag">GitHub Actions</span><span class="tag">CodeQL</span><span class="tag">SBOM</span></div>
-          <div class="project-link">View repository ↗</div>
-        </a>
-        <a class="project" href="https://github.com/Ya-wenWu/AspireAppFirst" target="_blank" rel="noopener noreferrer">
-          <div class="project-top"><span>CLOUD · .NET</span><span>↗</span></div>
-          <h3>AspireAppFirst</h3>
-          <p>用來記錄 .NET Aspire 和 Redis 的初步實驗，目前以學習和測試為主。</p>
-          <div class="tags"><span class="tag">.NET</span><span class="tag">Aspire</span><span class="tag">Redis</span></div>
-          <div class="project-link">View repository ↗</div>
-        </a>
-      </div>
-    </section>
+  <section>
+    <h2 data-en="A few things I'm working to improve" data-zh="我正在補強的基本功">A few things I'm working to improve</h2>
+    <div class="grid">
+      <article class="card"><h3 data-en="Algorithms & data structures" data-zh="演算法與資料結構">Algorithms & data structures</h3><p data-en="I want to become more comfortable with core patterns, complexity analysis, and solving problems without relying on memorized answers." data-zh="希望更熟悉基本題型、複雜度分析，並練習不依賴背誦解法來思考問題。">I want to become more comfortable with core patterns, complexity analysis, and solving problems without relying on memorized answers.</p></article>
+      <article class="card"><h3 data-en="Understanding the fundamentals" data-zh="理解底層原理">Understanding the fundamentals</h3><p data-en="Go beyond making an example work: understand why it works, where it can fail, and what alternatives exist." data-zh="不只讓範例成功執行，也希望理解它為什麼有效、可能在哪裡失敗，以及還有哪些替代方案。">Go beyond making an example work: understand why it works, where it can fail, and what alternatives exist.</p></article>
+    </div>
+  </section>
 
-    <section class="section">
-      <div class="section-head"><span class="section-no">05 /</span><h2>我還在練習的事 · Still Working On</h2></div>
-      <div class="principles">
-        <article class="principle"><h3>演算法與資料結構</h3><p>這是我想補強的基礎，目前還不夠熟，會從基本題型和複雜度分析慢慢練習。</p></article>
-        <article class="principle"><h3>把原理弄懂</h3><p>不只照著範例把程式跑起來，也希望能說清楚為什麼這樣寫、有哪些替代方案。</p></article>
-        <article class="principle"><h3>累積實作經驗</h3><p>把學到的東西放進小專案，遇到問題就查文件、做實驗，再回頭修正。</p></article>
-      </div>
-    </section>
+  <section>
+    <h2 data-en="Education & learning records" data-zh="學歷與學習紀錄">Education & learning records</h2>
+    <div class="grid">
+      <div class="card"><h3 data-en="National Chung Cheng University" data-zh="國立中正大學">National Chung Cheng University</h3><p data-en="M.S. in Information Management · 2013–2016" data-zh="資訊管理學系碩士 · 2013–2016">M.S. in Information Management · 2013–2016</p></div>
+      <div class="card"><h3 data-en="Fu Jen Catholic University" data-zh="輔仁大學">Fu Jen Catholic University</h3><p data-en="B.S. in Information Management · 2009–2013" data-zh="資訊管理學系學士 · 2009–2013">B.S. in Information Management · 2009–2013</p></div>
+      <div class="card"><h3>Foundational C# with Microsoft</h3><p>freeCodeCamp × Microsoft · Oct 2026</p><p style="margin-top:8px"><a href="https://freecodecamp.org/certification/yawenwu/foundational-c-sharp-with-microsoft" target="_blank" rel="noopener noreferrer" data-en="View certificate ↗" data-zh="查看證書 ↗">View certificate ↗</a></p></div>
+      <div class="card"><h3>eBPF Getting Started</h3><p>Isovalent learning badge</p></div>
+    </div>
+  </section>
 
-    <section id="background" class="section">
-      <div class="section-head"><span class="section-no">06 /</span><h2>學歷與學習紀錄 · Education & Learning</h2></div>
-      <div class="about-grid">
-        <div>
-          <div class="small-label">EDUCATION</div>
-          <div class="focus-list" style="margin-top:12px">
-            <div class="focus-item"><span><strong>國立中正大學</strong><br>資訊管理學系｜碩士</span><span>2013 – 2016</span></div>
-            <div class="focus-item"><span><strong>輔仁大學</strong><br>資訊管理學系｜學士</span><span>2009 – 2013</span></div>
-          </div>
-        </div>
-        <div>
-          <div class="small-label">CERTIFICATES & BADGES</div>
-          <div class="focus-list" style="margin-top:12px">
-            <div class="focus-item"><span><strong>Foundational C# with Microsoft</strong><br>freeCodeCamp × Microsoft</span><span>2026.10</span></div>
-            <div class="focus-item"><span><strong>eBPF Getting Started</strong><br>Isovalent learning badge</span><span>Getting Started</span></div>
-          </div>
-          <p style="font-size:12px;color:var(--muted);margin-top:16px">這些是我完成的學習紀錄。比起證書數量，我更在意能不能把學到的內容實際用出來。</p>
-          <a class="project-link" href="https://freecodecamp.org/certification/yawenwu/foundational-c-sharp-with-microsoft" target="_blank" rel="noopener noreferrer">Verify C# certificate ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section">
-      <div class="contact">
-        <div><div class="small-label">LET'S CONNECT</div><h2>如果你也喜歡研究技術，歡迎交流。</h2><p>我還在學習的路上，歡迎看看我的專案，也歡迎提出建議。</p></div>
-        <a class="button primary" href="https://github.com/Ya-wenWu" target="_blank" rel="noopener noreferrer">Visit my GitHub ↗</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="wrap footer">
-    <span>© <span id="year"></span> YA-WEN WU</span>
-    <span>Learning one thing at a time.</span>
-  </footer>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-</body>
-</html>
-      <div class="section-head"><span class="section-no">02 /</span><h2>最近在學的東西 · What I'm Learning</h2></div>
-      <div class="skill-grid">
-        <article class="skill-card"><div class="symbol">01 /</div><h3>C# / .NET</h3><p>持續練習 C#、ASP.NET Core、API 開發和後端程式設計。</p></article>
-        <article class="skill-card"><div class="symbol">02 /</div><h3>系統設計</h3><p>開始接觸分散式系統、快取和訊息佇列，也在學習如何判斷何時需要它們。</p></article>
-        <article class="skill-card"><div class="symbol">03 /</div><h3>即時通訊與影音</h3><p>研究 WebSocket、SignalR、FFmpeg，以及語音和影音處理的基本流程。</p></article>
-        <article class="skill-card"><div class="symbol">04 /</div><h3>AI 與 RAG</h3><p>嘗試串接 LLM、RAG、向量檢索、語音辨識和文字轉語音服務。</p></article>
-        <article class="skill-card"><div class="symbol">05 /</div><h3>工業通訊</h3><p>透過練習專案認識 SECS/GEM、HSMS 和設備通訊，目前仍在打基礎。</p></article>
-        <article class="skill-card"><div class="symbol">06 /</div><h3>工程基本功</h3><p>練習單元測試、GitHub Actions、程式碼品質和基本資安檢查。</p></article>
-      </div>
-      <p class="small-label" style="margin-top:18px">這些是我有興趣、正在接觸或練習的主題，不代表每一項都已經熟練。</p>
-    </section>
-
-    <section id="projects" class="section">
-      <div class="section-head"><span class="section-no">03 /</span><h2>我做過的練習 · Projects</h2></div>
-      <div class="projects">
-        <a class="project" href="https://github.com/Ya-wenWu/telegram-voice-bot" target="_blank" rel="noopener noreferrer">
-          <div class="project-top"><span>VOICE · AI · REDIS</span><span>↗</span></div>
-          <h3>Telegram Voice Bot</h3>
-          <p>自己動手做的 Telegram 語音機器人，串接 Whisper 語音辨識、LLM、TTS 和 Redis 額度計數，也處理音訊檔案轉換。</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">Whisper</span><span class="tag">Redis</span><span class="tag">FFmpeg</span></div>
-          <div class="project-link">View repository ↗</div>
-        </a>
-        <a class="project" href="https://github.com/Ya-wenWu/SecsGemLab" target="_blank" rel="noopener noreferrer">
-          <div class="project-top"><span>INDUSTRIAL · PROTOCOL</span><span>↗</span></div>
-          <h3>SecsGemLab</h3>
-          <p>用來熟悉 SECS/GEM 和 HSMS 的 .NET 練習專案。目前從 S1F13 / S1F14 建立通訊開始，還不是可直接用於產線的完整系統。</p>
-          <div class="tags"><span class="tag">C# 12</span><span class="tag">.NET 8</span><span class="tag">HSMS</span><span class="tag">xUnit</span></div>
-          <div class="project-link">View repository ↗</div>
-        </a>
-        <a class="project" href="https://github.com/Ya-wenWu/opencode-enterprise-dotnet" target="_blank" rel="noopener noreferrer">
-          <div class="project-top"><span>DOTNET · DEVSECOPS</span><span>↗</span></div>
-          <h3>OpenCode Enterprise .NET</h3>
-          <p>整理一個 .NET 專案範本，練習設定 CI/CD、安全掃描、套件檢查、SBOM 和 AI 輔助 Code Review。</p>
-          <div class="tags"><span class="tag">.NET 8</span><span class="tag">GitHub Actions</span><span class="tag">CodeQL</span><span class="tag">SBOM</span></div>
-          <div class="project-link">View repository ↗</div>
-        </a>
-        <a class="project" href="https://github.com/Ya-wenWu/AspireAppFirst" target="_blank" rel="noopener noreferrer">
-          <div class="project-top"><span>CLOUD · .NET</span><span>↗</span></div>
-          <h3>AspireAppFirst</h3>
-          <p>用來記錄 .NET Aspire 和 Redis 的初步實驗，目前以學習和測試為主。</p>
-          <div class="tags"><span class="tag">.NET</span><span class="tag">Aspire</span><span class="tag">Redis</span></div>
-          <div class="project-link">View repository ↗</div>
-        </a>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-head"><span class="section-no">04 /</span><h2>我還在練習的事 · Still Working On</h2></div>
-      <div class="principles">
-        <article class="principle"><h3>演算法與資料結構</h3><p>這是我想補強的基礎，目前還不夠熟，會從基本題型和複雜度分析慢慢練習。</p></article>
-        <article class="principle"><h3>把原理弄懂</h3><p>不只照著範例把程式跑起來，也希望能說清楚為什麼這樣寫、有哪些替代方案。</p></article>
-        <article class="principle"><h3>累積實作經驗</h3><p>把學到的東西放進小專案，遇到問題就查文件、做實驗，再回頭修正。</p></article>
-      </div>
-    </section>
-
-    <section id="background" class="section">
-      <div class="section-head"><span class="section-no">05 /</span><h2>學歷與學習紀錄 · Education & Learning</h2></div>
-      <div class="about-grid">
-        <div>
-          <div class="small-label">EDUCATION</div>
-          <div class="focus-list" style="margin-top:12px">
-            <div class="focus-item"><span><strong>國立中正大學</strong><br>資訊管理學系｜碩士</span><span>2013 – 2016</span></div>
-            <div class="focus-item"><span><strong>輔仁大學</strong><br>資訊管理學系｜學士</span><span>2009 – 2013</span></div>
-          </div>
-        </div>
-        <div>
-          <div class="small-label">CERTIFICATES & BADGES</div>
-          <div class="focus-list" style="margin-top:12px">
-            <div class="focus-item"><span><strong>Foundational C# with Microsoft</strong><br>freeCodeCamp × Microsoft</span><span>2026.10</span></div>
-            <div class="focus-item"><span><strong>eBPF Getting Started</strong><br>Isovalent learning badge</span><span>Getting Started</span></div>
-          </div>
-          <p style="font-size:12px;color:var(--muted);margin-top:16px">這些是我完成的學習紀錄。比起證書數量，我更在意能不能把學到的內容實際用出來。</p>
-          <a class="project-link" href="https://freecodecamp.org/certification/yawenwu/foundational-c-sharp-with-microsoft" target="_blank" rel="noopener noreferrer">Verify C# certificate ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section">
-      <div class="contact">
-        <div><div class="small-label">LET'S CONNECT</div><h2>如果你也喜歡研究技術，歡迎交流。</h2><p>我還在學習的路上，歡迎看看我的專案，也歡迎提出建議。</p></div>
-        <a class="button primary" href="https://github.com/Ya-wenWu" target="_blank" rel="noopener noreferrer">Visit my GitHub ↗</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="wrap footer">
-    <span>© <span id="year"></span> YA-WEN WU</span>
-    <span>Learning one thing at a time.</span>
-  </footer>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <section>
+    <div class="contact">
+      <div><h2 data-en="Always happy to exchange ideas." data-zh="歡迎交流技術與想法。">Always happy to exchange ideas.</h2><p data-en="I'm still learning, building, and improving. Feel free to explore my repositories." data-zh="我還在持續學習、實作與修正，歡迎看看我的 Repository。">I'm still learning, building, and improving. Feel free to explore my repositories.</p></div>
+      <a href="https://github.com/Ya-wenWu" target="_blank" rel="noopener noreferrer" data-en="Visit GitHub ↗" data-zh="前往 GitHub ↗">Visit GitHub ↗</a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap footer"><span>© <span id="year"></span> Ya-wen Wu</span><span data-en="Built with curiosity. Updated as I learn." data-zh="保持好奇，持續更新。">Built with curiosity. Updated as I learn.</span></div></footer>
+<script>
+  const toggle = document.getElementById('langToggle');
+  let language = 'en';
+  function setLanguage(next) {
+    language = next;
+    document.documentElement.lang = next === 'zh' ? 'zh-Hant' : 'en';
+    document.querySelectorAll('[data-en][data-zh]').forEach((element) => {
+      element.textContent = element.dataset[next];
+    });
+    toggle.textContent = next === 'en' ? '中文' : 'English';
+    toggle.setAttribute('aria-label', next === 'en' ? 'Switch to Chinese' : 'Switch to English');
+  }
+  toggle.addEventListener('click', () => setLanguage(language === 'en' ? 'zh' : 'en'));
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
