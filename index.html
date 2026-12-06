@@ -285,7 +285,12 @@
 
       star.style.left = `${nextPosition}%`;
       activeStarPositions.push(nextPosition);
-      star.style.setProperty('--star-size', `${random(28, 40).toFixed(1)}px`);
+      star.style.setProperty('--star-size', `${random(26, 48).toFixed(1)}px`);
+      // The shared falling keyframes require these drift values on the star too.
+      star.style.setProperty('--sway-1', `${random(-22, 22).toFixed(1)}px`);
+      star.style.setProperty('--sway-2', `${random(-26, 26).toFixed(1)}px`);
+      star.style.setProperty('--sway-3', `${random(-22, 22).toFixed(1)}px`);
+      star.style.setProperty('--sway-4', `${random(-26, 26).toFixed(1)}px`);
       star.style.setProperty('--star-opacity', random(.68, 1).toFixed(2));
       star.style.setProperty('--star-blur', `${random(0, 0.35).toFixed(2)}px`);
       star.style.animationDuration = `${random(14, 25).toFixed(2)}s`;
