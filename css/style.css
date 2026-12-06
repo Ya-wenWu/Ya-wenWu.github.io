@@ -541,7 +541,9 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 36px; color: var(--m
   display: block;
   width: var(--star-size, 20px);
   height: var(--star-size, 20px);
-  filter: drop-shadow(0 0 5px rgba(255, 218, 133, .9))
+  opacity: var(--star-opacity, 1);
+  filter: blur(var(--star-blur, 0px))
+          drop-shadow(0 0 5px rgba(255, 218, 133, .9))
           drop-shadow(0 0 12px rgba(255, 245, 211, .85));
   animation: snowfall-fall linear infinite;
   will-change: transform;
