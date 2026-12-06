@@ -507,3 +507,68 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 36px; color: var(--m
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Christmas snowfall overlay */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -8vh;
+  color: rgba(117, 177, 204, .72);
+  line-height: 1;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, .9);
+  animation-name: snowfall-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.snowflake.is-star {
+  color: #e9b85d;
+  text-shadow: 0 0 8px rgba(255, 224, 151, .85), 0 0 16px rgba(255, 255, 255, .9);
+}
+
+.snowflake-glyph,
+.star-glyph {
+  position: absolute;
+  inset: 0;
+  display: block;
+  text-align: center;
+}
+
+.snowflake-glyph {
+  animation: snowflake-to-star 5.5s ease-in-out infinite;
+}
+
+.star-glyph {
+  opacity: 0;
+  animation: star-twinkle 5.5s ease-in-out infinite;
+}
+
+@keyframes snowfall-fall {
+  0% { transform: translate3d(0, -8vh, 0) rotate(0deg); }
+  50% { transform: translate3d(var(--drift), 48vh, 0) rotate(180deg); }
+  100% { transform: translate3d(0, 108vh, 0) rotate(360deg); }
+}
+
+@keyframes snowflake-to-star {
+  0%, 34%, 78%, 100% { opacity: 1; transform: scale(1); }
+  42%, 70% { opacity: 0; transform: scale(.35) rotate(90deg); }
+}
+
+@keyframes star-twinkle {
+  0%, 34%, 78%, 100% { opacity: 0; transform: scale(.35) rotate(-35deg); }
+  42%, 70% { opacity: 1; transform: scale(1.15) rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall { display: none; }
+}
