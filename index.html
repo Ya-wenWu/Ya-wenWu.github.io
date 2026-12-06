@@ -225,35 +225,44 @@
   // Disable the browser's default right-click context menu on this portfolio.
   document.addEventListener('contextmenu', (event) => event.preventDefault());
 
-  // Lightweight Christmas snowfall. One randomly selected flake becomes a star.
+  // Create the snowfall first, then choose one existing flake at random.
+  // This avoids tying the star to a fixed DOM position or screen edge.
   const snowfall = document.getElementById('snowfall');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (snowfall && !reduceMotion) {
     const flakeCount = 28;
-    const starIndex = Math.floor(Math.random() * flakeCount);
+    const flakes = [];
 
     for (let index = 0; index < flakeCount; index += 1) {
       const flake = document.createElement('span');
       const duration = 9 + Math.random() * 13;
-      const delay = Math.random() * -duration;
 
-      flake.className = index === starIndex ? 'snowflake is-star' : 'snowflake';
-      flake.style.left = `${Math.random() * 100}%`;
+      flake.className = 'snowflake';
+      flake.textContent = '❄';
+      flake.style.left = `${Math.random() * 96 + 2}%`;
       flake.style.fontSize = `${10 + Math.random() * 13}px`;
       flake.style.animationDuration = `${duration}s`;
-      flake.style.animationDelay = `${delay}s`;
+      flake.style.animationDelay = `${Math.random() * -duration}s`;
       flake.style.setProperty('--drift', `${-35 + Math.random() * 70}px`);
 
-      if (index === starIndex) {
-        flake.innerHTML = '<span class="snowflake-glyph">❄</span><span class="star-glyph">✦</span>';
-      } else {
-        flake.textContent = '❄';
-      }
-
       snowfall.appendChild(flake);
+      flakes.push(flake);
     }
-  }
-</script>
+
+    // Uniformly choose one of the flakes that were actually created.
+    const randomValues = new Uint32Array(1);
+    const randomIndex = () => {
+      if (window.crypto && window.crypto.getRandomValues) {
+        window.crypto.getRandomValues(randomValues);
+        return Math.floor((randomValues[0] / 4294967296) * flakes.length);
+      }
+      return Math.floor(Math.random() * flakes.length);
+    };
+
+    const chosenFlake = flakes[randomIndex()];
+    chosenFlake.classList.add('is-star');
+    chosenFlake.innerHTML = '<span class="snowflake-glyph">❄</span><span class="star-glyph">✦</span>';
+  }</script>
 </body>
 </html>
