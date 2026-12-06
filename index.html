@@ -225,7 +225,7 @@
   // Disable the browser's default right-click context menu on this portfolio.
   document.addEventListener('contextmenu', (event) => event.preventDefault());
 
-  // Create snowfall and select a star position that changes on every page load.
+  // Randomly turn one of the naturally positioned flakes into a star.
   const snowfall = document.getElementById('snowfall');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -240,15 +240,17 @@
       }
       return Math.random();
     };
-    const randomInt = (max) => Math.floor(randomUnit() * max);
+    const randomIndex = (length) => Math.floor(randomUnit() * length);
 
     for (let index = 0; index < flakeCount; index += 1) {
       const flake = document.createElement('span');
       const duration = 9 + randomUnit() * 13;
+      const left = randomUnit() * 96 + 2;
 
       flake.className = 'snowflake';
       flake.textContent = '❄';
-      flake.style.left = `${randomUnit() * 96 + 2}%`;
+      flake.style.left = `${left}%`;
+      flake.dataset.left = String(left);
       flake.style.fontSize = `${10 + randomUnit() * 13}px`;
       flake.style.animationDuration = `${duration}s`;
       flake.style.animationDelay = `${randomUnit() * -duration}s`;
@@ -258,36 +260,34 @@
       flakes.push(flake);
     }
 
-    // Select a different horizontal lane from the previous page load.
-    const laneCount = 12;
-    const storageKey = 'portfolio-christmas-star-lane';
-    let previousLane = null;
-
+    // Avoid choosing a flake near the previous star's horizontal position.
+    // Crucially, we never change the selected flake's own left position.
+    const previousStarKey = 'portfolio-christmas-star-left';
+    let previousStarLeft = null;
     try {
-      const storedLane = window.localStorage.getItem(storageKey);
-      if (storedLane !== null && Number.isInteger(Number(storedLane))) {
-        previousLane = Number(storedLane);
+      const stored = window.localStorage.getItem(previousStarKey);
+      if (stored !== null && Number.isFinite(Number(stored))) {
+        previousStarLeft = Number(stored);
       }
     } catch {
-      // If storage is blocked, still select a random lane.
+      // Random selection still works when browser storage is unavailable.
     }
 
-    let lane = randomInt(laneCount);
-    if (previousLane !== null && previousLane >= 0 && previousLane < laneCount) {
-      lane = (lane + 1 + randomInt(laneCount - 1)) % laneCount;
+    let candidates = flakes;
+    if (previousStarLeft !== null) {
+      const spacedFlakes = flakes.filter(
+        (flake) => Math.abs(Number(flake.dataset.left) - previousStarLeft) >= 8
+      );
+      if (spacedFlakes.length > 0) candidates = spacedFlakes;
     }
 
+    const chosenFlake = candidates[randomIndex(candidates.length)];
     try {
-      window.localStorage.setItem(storageKey, String(lane));
+      window.localStorage.setItem(previousStarKey, chosenFlake.dataset.left);
     } catch {
       // The animation does not depend on storage being available.
     }
 
-    const chosenFlake = flakes[randomInt(flakes.length)];
-    const laneCenter = 4 + lane * (92 / (laneCount - 1));
-    const laneJitter = (randomUnit() - 0.5) * 3;
-    chosenFlake.style.left = `${laneCenter + laneJitter}%`;
-    chosenFlake.style.setProperty('--drift', `${-18 + randomUnit() * 36}px`);
     chosenFlake.classList.add('is-star');
     chosenFlake.innerHTML = '<span class="snowflake-glyph">❄</span><span class="star-glyph">✦</span>';
   }</script>
