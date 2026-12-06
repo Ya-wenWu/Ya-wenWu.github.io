@@ -537,6 +537,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 36px; color: var(--m
 
 .christmas-star {
   position: absolute;
+  transition: left 15s linear;
   top: -8vh;
   display: block;
   width: var(--star-size, 20px);
