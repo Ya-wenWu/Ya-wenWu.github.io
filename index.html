@@ -225,63 +225,82 @@
   // Disable the browser's default right-click context menu on this portfolio.
   document.addEventListener('contextmenu', (event) => event.preventDefault());
 
-  // Christmas particles: independently randomize every flake and one SVG star.
+  // Christmas particles use staggered phases and gently irregular drift.
+  // The SVG star is a separate particle with its own position history.
   const snowfall = document.getElementById('snowfall');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (snowfall && !reduceMotion) {
     const random = (min, max) => min + Math.random() * (max - min);
     const randomInt = (min, max) => Math.floor(random(min, max + 1));
+    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
     const symbols = ['❄', '❅', '❆'];
-    const flakeCount = randomInt(26, 42);
-    const previousStarKey = 'portfolio-christmas-star-left';
-    let previousStarLeft = null;
+    const flakeCount = randomInt(22, 30);
 
-    try {
-      const stored = window.localStorage.getItem(previousStarKey);
-      if (stored !== null && Number.isFinite(Number(stored))) previousStarLeft = Number(stored);
-    } catch { /* Storage is optional. */ }
-
-    const positions = Array.from({ length: flakeCount }, () => random(1, 99));
-    const starCandidates = positions.filter((left) =>
-      previousStarLeft === null || Math.abs(left - previousStarLeft) >= 12
-    );
-    const starLeft = (starCandidates.length ? starCandidates : positions)[randomInt(
-      0, (starCandidates.length ? starCandidates : positions).length - 1
-    )];
-
-    try { window.localStorage.setItem(previousStarKey, String(starLeft)); }
-    catch { /* The animation does not depend on storage. */ }
-
-    positions.forEach((left) => {
+    // A lightly jittered grid avoids both rigid columns and accidental clustering.
+    for (let index = 0; index < flakeCount; index += 1) {
+      const laneCenter = ((index + 0.5) / flakeCount) * 100;
+      const left = clamp(laneCenter + random(-2.8, 2.8), 1, 99);
+      const duration = random(15, 26);
       const flake = document.createElement('span');
-      const duration = random(10, 27);
+
       flake.className = 'snowflake';
       flake.textContent = symbols[randomInt(0, symbols.length - 1)];
       flake.style.left = `${left.toFixed(2)}%`;
-      flake.style.fontSize = `${random(9, 23).toFixed(1)}px`;
-      flake.style.opacity = random(.34, .9).toFixed(2);
+      flake.style.fontSize = `${random(9, 18).toFixed(1)}px`;
+      flake.style.opacity = random(.32, .82).toFixed(2);
       flake.style.animationDuration = `${duration.toFixed(2)}s`;
       flake.style.animationDelay = `${random(-duration, 0).toFixed(2)}s`;
-      flake.style.setProperty('--drift', `${random(-95, 95).toFixed(1)}px`);
-      flake.style.setProperty('--sway', `${random(-38, 38).toFixed(1)}px`);
-      flake.style.setProperty('--rotation', `${random(-540, 540).toFixed(1)}deg`);
+      flake.style.setProperty('--sway-1', `${random(-22, 22).toFixed(1)}px`);
+      flake.style.setProperty('--sway-2', `${random(-26, 26).toFixed(1)}px`);
+      flake.style.setProperty('--sway-3', `${random(-22, 22).toFixed(1)}px`);
+      flake.style.setProperty('--sway-4', `${random(-26, 26).toFixed(1)}px`);
       snowfall.appendChild(flake);
-    });
+    }
 
-    // A real, separate SVG star particle (not a snowflake glyph cross-fade).
+    // Pick a genuinely new horizontal zone for the star on each page load.
+    const recentStarKey = 'portfolio-christmas-star-positions';
+    let recentStarPositions = [];
+    try {
+      const stored = JSON.parse(window.localStorage.getItem(recentStarKey) || '[]');
+      if (Array.isArray(stored)) {
+        recentStarPositions = stored.filter(
+          (value) => Number.isFinite(value) && value >= 5 && value <= 95
+        ).slice(0, 3);
+      }
+    } catch { /* Storage is optional. */ }
+
+    const starCandidates = Array.from({ length: 91 }, (_, index) => index + 5)
+      .filter((position) => recentStarPositions.every((previous) => Math.abs(position - previous) >= 18));
+    const availablePositions = starCandidates.length
+      ? starCandidates
+      : Array.from({ length: 91 }, (_, index) => index + 5);
+    const starLeft = availablePositions[randomInt(0, availablePositions.length - 1)];
+
+    try {
+      window.localStorage.setItem(
+        recentStarKey,
+        JSON.stringify([starLeft, ...recentStarPositions].slice(0, 3))
+      );
+    } catch { /* The animation does not depend on storage. */ }
+
     const star = document.createElement('span');
+    const starDuration = random(16, 25);
     star.className = 'christmas-star';
     star.setAttribute('aria-hidden', 'true');
-    star.style.left = `${starLeft.toFixed(2)}%`;
-    star.style.animationDuration = `${random(13, 25).toFixed(2)}s`;
-    star.style.animationDelay = `${random(-18, 0).toFixed(2)}s`;
-    star.style.setProperty('--star-drift', `${random(-75, 75).toFixed(1)}px`);
-    star.style.setProperty('--star-size', `${random(15, 25).toFixed(1)}px`);
-    star.innerHTML = '<svg class="star-art" viewBox="0 0 24 24" focusable="false"><path d="M12 1.8 14.9 8.7 22.2 9.3 16.7 14.2 18.3 21.3 12 17.5 5.7 21.3 7.3 14.2 1.8 9.3 9.1 8.7Z"/></svg>';
+    star.style.left = `${starLeft}%`;
+    star.style.setProperty('--star-size', `${random(15, 22).toFixed(1)}px`);
+    star.style.animationDuration = `${starDuration.toFixed(2)}s`;
+    star.style.animationDelay = `${random(-starDuration, 0).toFixed(2)}s`;
+    star.style.setProperty('--sway-1', `${random(-22, 22).toFixed(1)}px`);
+    star.style.setProperty('--sway-2', `${random(-26, 26).toFixed(1)}px`);
+    star.style.setProperty('--sway-3', `${random(-22, 22).toFixed(1)}px`);
+    star.style.setProperty('--sway-4', `${random(-26, 26).toFixed(1)}px`);
+    star.innerHTML = '<svg class="star-art" viewBox="0 0 28 28" focusable="false"><defs><linearGradient id="portfolioStarGold" x1="4" y1="2" x2="24" y2="26" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FEF08A"/><stop offset="50%" stop-color="#FACC15"/><stop offset="100%" stop-color="#D97706"/></linearGradient></defs><path d="M14 1.8L17.35 9.2L25.4 10.1L19.35 15.55L21.05 23.5L14 19.45L6.95 23.5L8.65 15.55L2.6 10.1L10.65 9.2L14 1.8Z" fill="url(#portfolioStarGold)" stroke="#FEF9C3" stroke-width=".9" stroke-linejoin="round"/><circle cx="14" cy="13.5" r="2.2" fill="#FFFBEB" opacity=".85"/></svg>';
+
     const starArt = star.querySelector('.star-art');
-    starArt.style.animationDuration = `${random(2.2, 4.2).toFixed(2)}s`;
-    starArt.style.animationDelay = `${random(-4, 0).toFixed(2)}s`;
+    starArt.style.animationDuration = `${random(2.4, 3.8).toFixed(2)}s`;
+    starArt.style.animationDelay = `${random(-3.8, 0).toFixed(2)}s`;
     snowfall.appendChild(star);
 
     document.addEventListener('visibilitychange', () => {
