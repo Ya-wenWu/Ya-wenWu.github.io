@@ -23,6 +23,7 @@
     .project{display:flex;flex-direction:column;min-height:205px}.project .meta{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.07em;color:var(--accent);margin-bottom:12px}.project p{margin-bottom:16px}.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}.tag{font-size:11px;color:#4b607a;background:var(--soft);border-radius:5px;padding:3px 8px}
     .timeline{display:grid;gap:0}.role{padding:16px 0;border-bottom:1px solid var(--line)}.role:first-child{padding-top:0}.role-head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.role strong{font-size:14px}.date{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}.org{font-size:12px;color:var(--muted);margin-top:3px}.role p,.role li{font-size:13px;color:var(--muted)}.role p{margin:8px 0 0}.role ul{margin:8px 0 0;padding-left:19px}
     .note{font-size:12px;color:var(--muted);margin-top:15px}.contact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:22px}.contact p{color:var(--muted);font-size:14px;margin:6px 0 0}
+    .certificate-figure{margin:14px 0 0;max-width:220px}.certificate-image{display:block;width:100%;max-width:180px;height:auto;max-height:180px;object-fit:contain;object-position:left center;border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px}.certificate-caption{margin-top:8px;color:var(--muted);font-size:12px}
     footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);font-size:12px}.footer{display:flex;justify-content:space-between;gap:15px}
     @media(max-width:700px){.nav{height:64px}.nav-right{gap:12px}.nav-link{display:none}.intro-grid{grid-template-columns:1fr;gap:22px}.grid{grid-template-columns:1fr}main{padding-top:58px}.lead{font-size:16px}.contact{align-items:flex-start;flex-direction:column}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -206,13 +207,10 @@
       <div class="card">
         <h3>eBPF Getting Started</h3>
         <p>Isovalent learning badge</p>
-        <div hight="30%" weight="30%">
-          <img src="../../assets/ebpf-getting-started.png" alt="ebpf certificate 1">
-            <figcaption class="caption" 
-              data-en="eBPF Getting Started" 
-              data-zh="eBPF Getting Started">
-            </figcaption>
-        </div>
+        <figure class="certificate-figure">
+          <img class="certificate-image" src="../../assets/ebpf-getting-started.png" alt="Isovalent eBPF Getting Started learning badge" loading="lazy">
+          <figcaption class="certificate-caption" data-en="eBPF Getting Started" data-zh="eBPF Getting Started">eBPF Getting Started</figcaption>
+        </figure>
       </div>
     </div>
   </section>
