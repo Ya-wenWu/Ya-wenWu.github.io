@@ -23,8 +23,10 @@ footer{border-top:1px solid var(--line);padding:23px 0 32px;color:var(--muted);f
 @media(max-width:700px){.nav{height:62px}.navright{gap:10px}.grid{grid-template-columns:1fr}main{padding-top:48px}.lead{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="../../css/snowfall.css">
 </head>
 <body>
+<div class="snowfall" id="snowfall" aria-hidden="true"></div>
 <header><div class="wrap nav"><a class="brand" href="../../">YA-WEN / ENGINEERING</a><div class="navright"><a href="../../#projects" data-en="All projects" data-zh="所有專案">All projects</a><button id="lang" type="button">中文</button></div></div></header>
 <main class="wrap">
 <div class="eyebrow" data-en="Industrial software · .NET · Protocol learning lab" data-zh="工業軟體 · .NET · 通訊協定實驗室">Industrial software · .NET · Protocol learning lab</div>
@@ -68,4 +70,5 @@ const btn=document.getElementById('lang');let lang='en';
 btn.addEventListener('click',()=>{lang=lang==='en'?'zh':'en';document.documentElement.lang=lang==='zh'?'zh-Hant':'en';document.querySelectorAll('[data-en][data-zh]').forEach(el=>el.textContent=el.dataset[lang]);btn.textContent=lang==='en'?'中文':'English';btn.setAttribute('aria-label',lang==='en'?'Switch to Chinese':'Switch to English')});
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
+<script src="../../js/snowfall.js" defer></script>
 </body></html>
