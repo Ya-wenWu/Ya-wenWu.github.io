@@ -318,9 +318,11 @@
       randomizeStar(star, true);
       star.style.animationDelay = `${random(-25, 0).toFixed(2)}s`;
 
-      star.addEventListener('animationiteration', () => {
+      // Reposition the star only once every 2 minutes.
+      // Keep the 15-second CSS transition so each move remains smooth.
+      window.setInterval(() => {
         randomizeStar(star);
-      });
+      }, 120000);
 
       snowfall.appendChild(star);
     }
