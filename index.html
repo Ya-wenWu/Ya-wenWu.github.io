@@ -274,11 +274,14 @@
     star.className = 'christmas-star';
     star.setAttribute('aria-hidden', 'true');
     star.style.left = `${starLeft.toFixed(2)}%`;
-    star.style.animationDuration = `${random(13, 25).toFixed(2)}s, ${random(2.2, 4.2).toFixed(2)}s`;
-    star.style.animationDelay = `${random(-18, 0).toFixed(2)}s, ${random(-4, 0).toFixed(2)}s`;
+    star.style.animationDuration = `${random(13, 25).toFixed(2)}s`;
+    star.style.animationDelay = `${random(-18, 0).toFixed(2)}s`;
     star.style.setProperty('--star-drift', `${random(-75, 75).toFixed(1)}px`);
     star.style.setProperty('--star-size', `${random(15, 25).toFixed(1)}px`);
-    star.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.8 14.9 8.7 22.2 9.3 16.7 14.2 18.3 21.3 12 17.5 5.7 21.3 7.3 14.2 1.8 9.3 9.1 8.7Z"/></svg>';
+    star.innerHTML = '<svg class="star-art" viewBox="0 0 24 24" focusable="false"><path d="M12 1.8 14.9 8.7 22.2 9.3 16.7 14.2 18.3 21.3 12 17.5 5.7 21.3 7.3 14.2 1.8 9.3 9.1 8.7Z"/></svg>';
+    const starArt = star.querySelector('.star-art');
+    starArt.style.animationDuration = `${random(2.2, 4.2).toFixed(2)}s`;
+    starArt.style.animationDelay = `${random(-4, 0).toFixed(2)}s`;
     snowfall.appendChild(star);
 
     document.addEventListener('visibilitychange', () => {
