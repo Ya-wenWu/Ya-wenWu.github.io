@@ -260,7 +260,7 @@
 
     // Each star is an independent particle with its own position and lifecycle.
     // Positions are re-rolled after every completed fall, not just on page load.
-    const starCount = randomInt(3, 5);
+    const starCount = 1;
     const activeStarPositions = [];
 
     function pickStarPosition() {
@@ -285,9 +285,9 @@
 
       star.style.left = `${nextPosition}%`;
       activeStarPositions.push(nextPosition);
-      star.style.setProperty('--star-size', `${random(13, 24).toFixed(1)}px`);
+      star.style.setProperty('--star-size', `${random(28, 40).toFixed(1)}px`);
       star.style.setProperty('--star-opacity', random(.68, 1).toFixed(2));
-      star.style.setProperty('--star-blur', `${random(0, 1.2).toFixed(1)}px`);
+      star.style.setProperty('--star-blur', `${random(0, 0.35).toFixed(2)}px`);
       star.style.animationDuration = `${random(14, 25).toFixed(2)}s`;
 
       const art = star.querySelector('.star-art');
