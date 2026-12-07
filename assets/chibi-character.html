@@ -94,6 +94,91 @@ body{font-family:Inter,"Noto Sans TC",sans-serif;background:transparent;user-sel
 .kraft-fold{position:absolute;top:58px;left:46px;width:3px;height:66px;background:var(--outline);transform:rotate(14deg);border-radius:2px}
 @media(max-width:430px){.chibi{transform:scale(.88) rotateX(var(--rot-x)) rotateY(var(--rot-y))}}
 @media(prefers-reduced-motion:reduce){.sparkle{animation:none}}
+
+/* CSS 3D depth pass: preserve the existing character artwork and pointer interaction. */
+#stage {
+  perspective: 900px;
+  perspective-origin: 50% 42%;
+}
+.chibi {
+  transform-style: preserve-3d;
+  transform-origin: 50% 54%;
+}
+.backhair {
+  transform: translateZ(calc(-30px * var(--depth))) rotateY(-1.2deg);
+  filter: drop-shadow(0 5px 2px #24180f24);
+}
+.body {
+  transform: translateZ(calc(2px * var(--depth))) rotateY(-.8deg);
+  filter: drop-shadow(0 7px 3px #1b160f20);
+}
+.outfit {
+  transform: translateZ(calc(11px * var(--depth))) rotateY(1.4deg);
+  filter: drop-shadow(0 4px 2px #5a350d25);
+}
+.head {
+  transform: translateZ(calc(18px * var(--depth))) rotateZ(-.7deg);
+  animation: head-idle 5.8s ease-in-out infinite;
+  transform-origin: 50% 72%;
+}
+.face {
+  transform: translateZ(calc(28px * var(--depth)));
+  filter: drop-shadow(0 1px 1px #00000010);
+}
+.hat {
+  transform: translateZ(calc(38px * var(--depth))) rotateY(1.8deg);
+}
+.candy {
+  transform: translateZ(calc(56px * var(--depth)));
+  animation: candy-idle 4.6s ease-in-out infinite;
+  transform-origin: 30% 70%;
+}
+.bouquet-layer {
+  transform: translateZ(calc(64px * var(--depth))) rotateY(-2deg);
+  animation: bouquet-idle 5.2s ease-in-out infinite;
+  transform-origin: 72% 68%;
+}
+.head-base {
+  background: radial-gradient(ellipse at 34% 25%, #fff 0 35%, #f8f6f2 72%, #e9e5df 100%);
+  box-shadow: inset -10px -12px 0 #0000000b, inset 5px 5px 0 #ffffffb0, 2px 5px 8px #00000012;
+}
+.curl {
+  box-shadow: inset -5px -6px 0 #00000020, inset 4px 4px 0 #ffffff18, 1px 3px 3px #00000018;
+}
+.curl.dark {
+  box-shadow: inset -5px -6px 0 #00000030, inset 4px 4px 0 #ffffff10, 1px 3px 3px #00000018;
+}
+.cardigan {
+  background: linear-gradient(135deg, #ffd15a 0%, var(--cardigan) 48%, var(--cardigan-dark) 100%);
+  box-shadow: inset 5px 0 0 #ffffff45, inset -5px -5px 0 #00000012, 2px 4px 5px #00000018;
+}
+.cardigan.r {
+  background: linear-gradient(225deg, #ffd15a 0%, var(--cardigan) 48%, var(--cardigan-dark) 100%);
+}
+.eye {
+  background: radial-gradient(ellipse at 35% 28%, #e7bd70 0%, var(--eye-amber) 48%, #79501e 100%);
+  box-shadow: inset -3px -4px 0 #00000025, 0 2px 2px #00000020;
+}
+.shoe {
+  background: linear-gradient(145deg, #ffd15a, var(--cardigan) 65%, var(--cardigan-dark));
+  box-shadow: inset 3px 3px 0 #ffffff65, 1px 3px 3px #00000020;
+}
+@keyframes head-idle {
+  0%, 100% { transform: translateZ(calc(18px * var(--depth))) rotateZ(-.7deg); }
+  50% { transform: translateZ(calc(18px * var(--depth))) rotateZ(.9deg); }
+}
+@keyframes candy-idle {
+  0%, 100% { transform: translateZ(calc(56px * var(--depth))) rotateZ(-.6deg); }
+  50% { transform: translateZ(calc(56px * var(--depth))) rotateZ(1.1deg); }
+}
+@keyframes bouquet-idle {
+  0%, 100% { transform: translateZ(calc(64px * var(--depth))) rotateY(-2deg) rotateZ(-.5deg); }
+  50% { transform: translateZ(calc(64px * var(--depth))) rotateY(2deg) rotateZ(1deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .head, .candy, .bouquet-layer { animation: none !important; }
+}
+
 </style>
 </head>
 <body>
