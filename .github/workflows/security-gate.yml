@@ -1,0 +1,44 @@
+name: Static Site Security Gate
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  security-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # 讓 Gitleaks 能掃描完整 commit 歷史
+
+      # 1. 掃描前端金鑰與敏感資訊（對應文章第 4 點）
+      - name: Gitleaks Secret Scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # 2. 掃描 DOM XSS 與不安全 JS 寫法（對應文章第 2 點）
+      - name: Semgrep SAST Scan
+        uses: semgrep/semgrep-action@v1
+        with:
+          config: >-
+            p/javascript
+            p/xss
+
+      # 3. 檢查外部 CDN 腳本是否都有加 SRI integrity（對應文章第 3 點）
+      - name: Check SRI on External Scripts
+        run: |
+          if grep -rnE '<script[^>]+src=["'\'']https?://' --include="*.html" . | grep -v 'integrity='; then
+            echo "❌ 發現未加上 SRI (integrity) 的外部腳本！"
+            exit 1
+          fi
+          echo "✅ 所有外部腳本皆已包含 SRI 或無外部腳本。"
