@@ -61,7 +61,7 @@ try {
   const fill=new THREE.PointLight(0xffffff,.7,12);fill.position.set(2,2,4);scene.add(fill);
 
   const mat=(color,roughness=.72,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
-  const skin=mat('#fff0df'), hair=mat('#503725'), hairHi=mat('#76563a'), hairDark=mat('#352316'), gold=mat('#f4ad24'), goldLight=mat('#ffd05a'), white=mat('#fffdf8'), dark=mat('#211c1a'), amber=mat('#b9792b'), pink=mat('#f5a0b2'), red=mat('#d93238'), green=mat('#28794a'), kraft=mat('#c9a875'), tie=mat('#555960'), black=mat('#242326');
+  const skin=mat('#fffdf8'), hair=mat('#4a3020'), hairHi=mat('#63442d'), hairDark=mat('#352316'), gold=mat('#f4a51b'), goldLight=mat('#ffd15a'), white=mat('#fffdf8'), dark=mat('#171717'), amber=mat('#bd8836'), pink=mat('#f5a0b2'), red=mat('#ed3b18'), green=mat('#23834b'), kraft=mat('#d8bd8e'), tie=mat('#52565b'), black=mat('#171717'), outline=mat('#171717',.88);
   const sphereGeo=new THREE.SphereGeometry(1,32,24);
   function ball(parent,material,pos,scale,seg=32){const m=new THREE.Mesh(seg===32?sphereGeo:new THREE.SphereGeometry(1,seg,Math.max(12,seg-8)),material);m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
   function capsule(parent,material,a,b,r,radial=16){const va=new THREE.Vector3(...a),vb=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(vb,va);const mesh=new THREE.Mesh(new THREE.CapsuleGeometry(r,Math.max(.01,d.length()-2*r),6,radial),material);mesh.position.copy(va).add(vb).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());mesh.castShadow=true;parent.add(mesh);return mesh;}
@@ -88,36 +88,41 @@ try {
     ball(pivot,white,[s*.025,-.46,.19],[.14,.045,.13]);
   }
   // Head rig
-  const head=group(character,0,2.48,0);
-  ball(head,skin,[0,0,0],[.79,.72,.64]);
-  // Hair cap, back volume and curls
-  ball(head,hair,[0,.25,-.18],[.83,.72,.62]);
-  ball(head,hair,[0,.56,.04],[.72,.35,.59]);
-  for(let i=0;i<13;i++){
-    const angle=(i/13)*Math.PI*2;
-    const x=Math.cos(angle)*.69,y=.1+Math.sin(angle)*.48;
-    const c=ball(head,i%3===0?hairHi:hair,[x,y,-.03],[.24,.25,.24],20);
+  const head=group(character,0,2.55,0);
+  // Broad white face framed by a thick ring of individually sculpted brown curls.
+  ball(head,hair,[0,.02,-.20],[1.02,.91,.58]);
+  ball(head,skin,[0,-.02,.02],[.88,.76,.58]);
+  for(let i=0;i<18;i++){
+    const a=(i/18)*Math.PI*2,x=Math.sin(a)*.88,y=Math.cos(a)*.70-.02;
+    const curl=ball(head,i%4===0?hairHi:hair,[x,y,.02],[.27,.30,.25],24);
+    curl.rotation.z=-x*.16;
   }
-  // Front fringe
-  for(let i=0;i<5;i++){const x=-.48+i*.24;const b=ball(head,i%2?hair:hairHi,[x,.39,.53],[.19,.28,.16],20);b.rotation.z=-x*.35;}
-  // Ears
-  for(const s of [-1,1]){
-    ball(head,skin,[s*.76,-.05,0],[.19,.25,.15]);
-    // bunny hood ears
-    const ear=ball(head,white,[s*.38,1.0,.0],[.18,.53,.15]);ear.rotation.z=-s*.15;
-    const inner=ball(head,pink,[s*.38,1.02,.135],[.085,.37,.035]);inner.rotation.z=-s*.15;
+  // Rabbit ears with pink inset.
+  for(const side of [-1,1]){
+    const ear=ball(head,white,[side*.40,1.04,-.02],[.19,.58,.13]);ear.rotation.z=-side*.13;
+    const inner=ball(head,pink,[side*.40,1.06,.105],[.095,.42,.035]);inner.rotation.z=-side*.13;
+    ball(head,skin,[side*.87,-.08,.04],[.17,.22,.13]);
   }
-  // Face eyes, highlights, blush and mouth
-  const eyes=[];
-  for(const s of [-1,1]){
-    ball(head,pink,[s*.34,-.12,.57],[.17,.075,.035]);
-    const eye=ball(head,amber,[s*.28,.08,.585],[.105,.16,.07]);eyes.push(eye);
-    ball(head,dark,[s*.28,.08,.642],[.055,.11,.025]);
-    ball(head,white,[s*.31,.145,.667],[.035,.045,.018]);
+  // Broad white bunny hood across the forehead, with its own tiny face.
+  ball(head,outline,[0,.34,.53],[.91,.34,.13]);
+  ball(head,white,[0,.36,.56],[.88,.31,.13]);
+  for(const side of [-1,1]){
+    ball(head,dark,[side*.29,.39,.685],[.045,.055,.025]);
+    ball(head,pink,[side*.43,.34,.68],[.075,.035,.02]);
   }
-  const mouth=ball(head,dark,[.04,-.28,.595],[.065,.035,.025]);
-  // Hair side locks
-  for(const s of [-1,1]){const lock=ball(head,hair,[s*.68,-.22,.23],[.2,.48,.22]);lock.rotation.z=-s*.18;}
+  ball(head,white,[0,.25,.69],[.13,.07,.025]);
+  ball(head,dark,[-.055,.26,.72],[.055,.045,.018]);
+  ball(head,dark,[.055,.26,.72],[.055,.045,.018]);
+  // Main face: compact amber eyes and a puckered expression.
+  for(const side of [-1,1]){
+    ball(head,pink,[side*.49,-.19,.57],[.15,.055,.025]);
+    const eye=ball(head,outline,[side*.30,-.13,.59],[.145,.15,.04]);eye.rotation.z=-side*.08;
+    const iris=ball(head,amber,[side*.30,-.13,.625],[.105,.11,.025]);iris.rotation.z=-side*.08;
+    ball(head,dark,[side*.30,-.06,.65],[.11,.025,.018]);
+  }
+  ball(head,dark,[.08,-.43,.58],[.075,.07,.035]);
+  // Long side curls frame the cheeks.
+  for(const side of [-1,1]){const lock=ball(head,hair,[side*.83,-.28,.20],[.20,.53,.22]);lock.rotation.z=-side*.12;}
   // Arms pivot at shoulder
   const arms=[];
   for(const s of [-1,1]){
