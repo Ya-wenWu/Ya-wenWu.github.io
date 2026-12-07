@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>3D Chibi Character</title>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+    <style>
+        :root {
+            color-scheme: light;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: transparent;
+        }
+
+        body {
+            font-family: "DM Sans", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+        }
+
+        #stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 410px;
+            overflow: hidden;
+            touch-action: pan-y;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            outline: none;
+            cursor: grab;
+        }
+
+        canvas:active {
+            cursor: grabbing;
+        }
+
+        #status {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 5px 11px;
+            border: 1px solid #e6dfd5;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.88);
+            color: #4f463d;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            white-space: nowrap;
+            box-shadow: 0 2px 10px rgba(45, 34, 22, 0.06);
+        }
+
+        #actions {
+            position: absolute;
+            bottom: 9px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 4px;
+            padding: 5px;
+            border: 1px solid #e6dfd5;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 6px 20px rgba(64, 48, 28, 0.10);
+            max-width: calc(100% - 12px);
+        }
+
+        #actions button {
+            border: 0;
+            border-radius: 999px;
+            background: transparent;
+            color: #564c43;
+            padding: 7px 10px;
+            font: 600 10px/1 "Noto Sans TC", system-ui, sans-serif;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+
+        #actions button:hover {
+            background: rgba(255, 174, 6, 0.16);
+            color: #2f2316;
+        }
+
+        #actions button[aria-pressed="true"] {
+            background: #ffae06;
+            color: #2c2012;
+        }
+
+        #actions button:focus-visible {
+            outline: 2px solid #8c6a34;
+            outline-offset: 2px;
+        }
+
+        #fallback {
+            display: none;
+            position: absolute;
+            inset: 0;
+            place-items: center;
+            text-align: center;
+            padding: 24px;
+            color: #554b40;
+            font-size: 13px;
+        }
+
+        @media (max-width: 390px) {
+            #actions {
+                gap: 1px;
+            }
+
+            #actions button {
+                padding: 7px 7px;
+                font-size: 9px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #status {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="stage" aria-label="可互動的 3D Q 版人偶">
+        <!-- <div id="status">3D CHARACTER · IDLE</div> -->
+        <div id="actions" aria-label="角色動作">
+            <button data-action="idle" aria-pressed="true">待機</button>
+            <button data-action="walk" aria-pressed="false">走路</button>
+            <button data-action="wave" aria-pressed="false">揮手</button>
+            <button data-action="jump" aria-pressed="false">跳躍</button>
+            <button data-action="turn" aria-pressed="false">轉頭</button>
+        </div>
+        <div id="fallback">
+            3D 模組載入失敗。<br>
+            <a href="./chibi-character.html">切換回原版人偶</a>
+        </div>
+    </div>
+    <script type="module">
+        const stage = document.querySelector('#stage');
+        const status = document.querySelector('#status');
+        const fallback = document.querySelector('#fallback');
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        try {
+            const THREE = await import('three');
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+            camera.position.set(0, 1.88, 6.5);
+            camera.lookAt(0, 1.62, 0);
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            renderer.outputColorSpace = THREE.SRGBColorSpace;
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.08;
+            stage.prepend(renderer.domElement);
+
+            // Procedural pastel studio reflection environment (zero extra network fetch!)
+            try {
+                const pmrem = new THREE.PMREMGenerator(renderer);
+                const envScene = new THREE.Scene();
+                envScene.background = new THREE.Color('#fff5f0');
+                const boxGeo = new THREE.BoxGeometry(1, 1, 1);
+                const panels = [
+                    { pos: [0, 6, 0], scale: [12, 0.2, 12], color: '#ffffff' },
+                    { pos: [-6, 2, 4], scale: [0.2, 7, 8], color: '#fff2e4' },
+                    { pos: [6, 2, 4], scale: [0.2, 7, 8], color: '#e6f4ff' },
+                    { pos: [0, 2, -6], scale: [12, 7, 0.2], color: '#ffdbe6' }
+                ];
+                panels.forEach(p => {
+                    const m = new THREE.Mesh(boxGeo, new THREE.MeshBasicMaterial({ color: p.color }));
+                    m.position.set(...p.pos);
+                    m.scale.set(...p.scale);
+                    envScene.add(m);
+                });
+                scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+                scene.environmentIntensity = 0.65;
+                boxGeo.dispose();
+                pmrem.dispose();
+            } catch (_) { }
+
+            // Dreamy Pop Mart / blind-box 4-point pastel studio lighting
+            scene.add(new THREE.HemisphereLight(0xfffaf6, 0xf5d6cc, 1.48));
+            const key = new THREE.DirectionalLight(0xfff5e8, 1.85);
+            key.position.set(-2.8, 5.8, 5.4);
+            key.castShadow = true;
+            key.shadow.mapSize.set(1024, 1024);
+            key.shadow.bias = -0.0005;
+            key.shadow.normalBias = 0.02;
+            scene.add(key);
+
+            const roseRim = new THREE.DirectionalLight(0xffc6d4, 1.25);
+            roseRim.position.set(-3.8, 3.2, -4.2);
+            scene.add(roseRim);
+
+            const skyRim = new THREE.DirectionalLight(0xcfe8ff, 1.15);
+            skyRim.position.set(3.8, 3.6, -4.2);
+            scene.add(skyRim);
+
+            const fill = new THREE.DirectionalLight(0xfff8f2, 0.72);
+            fill.position.set(2.4, 2.0, 4.6);
+            scene.add(fill);
+
+            const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
+
+            function makeFaceSkinTex() {
+                const s = 512, c = document.createElement('canvas');
+                c.width = s; c.height = s;
+                const ctx = c.getContext('2d');
+                const bg = ctx.createLinearGradient(0, 0, 0, s);
+                bg.addColorStop(0.0, '#ffede2'); bg.addColorStop(0.32, '#fff5ee');
+                bg.addColorStop(0.62, '#fff2e8'); bg.addColorStop(1.0, '#ffe3d4');
+                ctx.fillStyle = bg; ctx.fillRect(0, 0, s, s);
+                const bs = ctx.createRadialGradient(s * 0.25, s * 0.34, s * 0.02, s * 0.25, s * 0.34, s * 0.16);
+                bs.addColorStop(0, 'rgba(242,185,162,0.24)'); bs.addColorStop(1, 'rgba(242,185,162,0)');
+                ctx.fillStyle = bs; ctx.fillRect(0, 0, s, s);
+                [[s * 0.172, s * 0.578], [s * 0.328, s * 0.578]].forEach(([cx, cy]) => {
+                    ctx.save(); ctx.translate(cx, cy); ctx.scale(1.32, 0.86);
+                    const bl = ctx.createRadialGradient(0, 0, 2, 0, 0, s * 0.048);
+                    bl.addColorStop(0.0, 'rgba(255,128,146,0.62)'); bl.addColorStop(0.45, 'rgba(255,146,158,0.36)');
+                    bl.addColorStop(0.82, 'rgba(255,168,174,0.12)'); bl.addColorStop(1.0, 'rgba(255,176,180,0)');
+                    ctx.fillStyle = bl; ctx.beginPath(); ctx.arc(0, 0, s * 0.048, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = 'rgba(255,250,248,0.42)';
+                    ctx.beginPath(); ctx.ellipse(-s * 0.012, -s * 0.010, s * 0.011, s * 0.006, -0.2, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                });
+                const t = new THREE.CanvasTexture(c);
+                t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso;
+                return t;
+            }
+
+            function makeHairTex(variant) {
+                const s = 512, c = document.createElement('canvas');
+                c.width = s; c.height = s;
+                const ctx = c.getContext('2d');
+                const pal = variant === 'highlight' ? ['#47281a', '#643a26', '#845238'] : variant === 'deep' ? ['#28150d', '#3b2014', '#502e1d'] : ['#351d12', '#4f2c1c', '#6a3e29'];
+                const bg = ctx.createLinearGradient(0, 0, 0, s);
+                bg.addColorStop(0, pal[0]); bg.addColorStop(0.38, pal[1]); bg.addColorStop(0.75, pal[1]); bg.addColorStop(1, pal[0]);
+                ctx.fillStyle = bg; ctx.fillRect(0, 0, s, s);
+                for (let i = 0; i < 180; i++) {
+                    const x = (i / 180) * s + Math.sin(i * 1.9) * 1.8, lt = i % 3 === 0;
+                    ctx.strokeStyle = lt ? 'rgba(205,148,112,0.22)' : 'rgba(22,10,5,0.24)';
+                    ctx.lineWidth = lt ? 1.8 : 1.4;
+                    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + Math.sin(i * 0.7) * 4, s); ctx.stroke();
+                }
+                const halo = ctx.createLinearGradient(0, s * 0.20, 0, s * 0.44);
+                halo.addColorStop(0, 'rgba(255,232,214,0)'); halo.addColorStop(0.38, 'rgba(255,228,206,0.22)');
+                halo.addColorStop(0.52, 'rgba(255,240,224,0.34)'); halo.addColorStop(0.68, 'rgba(255,228,206,0.18)'); halo.addColorStop(1, 'rgba(255,232,214,0)');
+                ctx.fillStyle = halo; ctx.fillRect(0, s * 0.20, s, s * 0.24);
+                const t = new THREE.CanvasTexture(c);
+                t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = maxAniso;
+                return t;
+            }
+
+            function makeKnitTex() {
+                const s = 256, c = document.createElement('canvas');
+                c.width = s; c.height = s;
+                const ctx = c.getContext('2d');
+                ctx.fillStyle = '#ffb51c'; ctx.fillRect(0, 0, s, s);
+                const cols = 32, step = s / cols;
+                for (let i = 0; i < cols; i++) {
+                    ctx.fillStyle = i % 2 === 0 ? 'rgba(255,236,178,0.16)' : 'rgba(196,114,0,0.11)';
+                    ctx.fillRect(i * step, 0, step * 0.55, s);
+                }
+                for (let y = 0; y < s; y += 8) {
+                    ctx.strokeStyle = 'rgba(255,240,195,0.08)'; ctx.lineWidth = 1;
+                    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(s, y); ctx.stroke();
+                }
+                const t = new THREE.CanvasTexture(c);
+                t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+                t.repeat.set(3, 2); t.anisotropy = maxAniso;
+                return t;
+            }
+
+            function makeCandyTex() {
+                const s = 512, c = document.createElement('canvas');
+                c.width = s; c.height = s;
+                const ctx = c.getContext('2d');
+                ctx.fillStyle = '#fffdfa'; ctx.fillRect(0, 0, s, s);
+                ctx.fillStyle = '#e5242b';
+                const n = 6, b = s / n;
+                for (let i = -n; i < n * 3; i++) {
+                    ctx.beginPath();
+                    const x0 = i * b;
+                    ctx.moveTo(x0, 0); ctx.lineTo(x0 + b * 0.44, 0);
+                    ctx.lineTo(x0 + b * 0.44 + s, s); ctx.lineTo(x0 + s, s);
+                    ctx.closePath(); ctx.fill();
+                }
+                ctx.strokeStyle = 'rgba(255,190,195,0.45)'; ctx.lineWidth = 4;
+                for (let i = -n; i < n * 3; i++) {
+                    const x0 = i * b + b * 0.54;
+                    ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x0 + s, s); ctx.stroke();
+                }
+                const t = new THREE.CanvasTexture(c);
+                t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+                t.repeat.set(3.2, 1.0); t.anisotropy = maxAniso;
+                return t;
+            }
+
+            function makeJewelEyeTex(side) {
+                const s = 512, c = document.createElement('canvas');
+                c.width = s; c.height = s;
+                const ctx = c.getContext('2d');
+                ctx.clearRect(0, 0, s, s);
+                const cx = s * 0.5, rx = 138, ry = 138, circleY = 244;
+                const lidY = circleY - Math.round(ry * 0.265);
+                const chordHalfW = Math.round(rx * Math.sqrt(1 - 0.265 * 0.265));
+                const isL = side === 'left';
+                const lidLeftX = cx - chordHalfW - (isL ? 44 : 18);
+                const lidRightX = cx + chordHalfW + (isL ? 18 : 44);
+                const lidLeftY = lidY + (isL ? 3 : 7);
+                const lidRightY = lidY + (isL ? 7 : 3);
+                const lidCtrlY = lidY - 12;
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(lidLeftX - 24, lidLeftY);
+                ctx.quadraticCurveTo(cx, lidCtrlY, lidRightX + 24, lidRightY);
+                ctx.lineTo(s, s); ctx.lineTo(0, s); ctx.closePath();
+                ctx.clip();
+
+                ctx.beginPath();
+                ctx.ellipse(cx, circleY, rx, ry, 0, 0, Math.PI * 2);
+                ctx.closePath();
+                const ag = ctx.createLinearGradient(cx, lidY, cx, circleY + ry);
+                ag.addColorStop(0.0, '#b57b24'); ag.addColorStop(0.22, '#c58b2e');
+                ag.addColorStop(0.78, '#cc9234'); ag.addColorStop(1.0, '#d49b3b');
+                ctx.fillStyle = ag; ctx.fill();
+
+                const ls = ctx.createLinearGradient(0, lidY - 6, 0, lidY + 36);
+                ls.addColorStop(0.0, 'rgba(64,32,10,0.24)'); ls.addColorStop(1.0, 'rgba(64,32,10,0)');
+                ctx.fillStyle = ls; ctx.fill();
+
+                ctx.strokeStyle = '#1b120e'; ctx.lineWidth = 28; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+                ctx.beginPath(); ctx.ellipse(cx, circleY, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+                ctx.restore();
+
+                ctx.save();
+                ctx.strokeStyle = '#1b120e'; ctx.lineWidth = 34; ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.moveTo(lidLeftX, lidLeftY); ctx.quadraticCurveTo(cx, lidCtrlY, lidRightX, lidRightY); ctx.stroke();
+                ctx.restore();
+
+                const t = new THREE.CanvasTexture(c);
+                t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso;
+                return t;
+            }
+
+            function makeMouth3Tex() {
+                const s = 512, c = document.createElement('canvas');
+                c.width = s; c.height = s;
+                const ctx = c.getContext('2d');
+                ctx.clearRect(0, 0, s, s);
+                ctx.save();
+                ctx.strokeStyle = '#1b120e'; ctx.lineWidth = 42; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+                ctx.beginPath();
+                ctx.moveTo(176, 128);
+                ctx.bezierCurveTo(268, 72, 354, 176, 242, 248);
+                ctx.bezierCurveTo(364, 268, 344, 422, 184, 392);
+                ctx.stroke();
+                ctx.restore();
+                const t = new THREE.CanvasTexture(c);
+                t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso;
+                return t;
+            }
+
+            function makeShadowTex() {
+                const s = 256, c = document.createElement('canvas');
+                c.width = s; c.height = s;
+                const ctx = c.getContext('2d');
+                const g = ctx.createRadialGradient(s / 2, s / 2, s * 0.08, s / 2, s / 2, s * 0.48);
+                g.addColorStop(0, 'rgba(92,56,44,0.30)'); g.addColorStop(0.55, 'rgba(92,56,44,0.12)'); g.addColorStop(1, 'rgba(92,56,44,0)');
+                ctx.fillStyle = g; ctx.fillRect(0, 0, s, s);
+                const t = new THREE.CanvasTexture(c);
+                t.colorSpace = THREE.SRGBColorSpace;
+                return t;
+            }
+
+            function makeTulipTex(variant) {
+                const s = 256, c = document.createElement('canvas');
+                c.width = s; c.height = s;
+                const ctx = c.getContext('2d');
+                const g = ctx.createLinearGradient(0, s, 0, 0);
+                if (variant === 'crimson') {
+                    g.addColorStop(0.0, '#7c0910'); g.addColorStop(0.18, '#b51218');
+                    g.addColorStop(0.55, '#de1d1e'); g.addColorStop(0.86, '#f22e22'); g.addColorStop(1.0, '#ff4d35');
+                } else {
+                    g.addColorStop(0.0, '#8f0d12'); g.addColorStop(0.20, '#c81818');
+                    g.addColorStop(0.58, '#ee271d'); g.addColorStop(0.88, '#ff3f24'); g.addColorStop(1.0, '#ff6338');
+                }
+                ctx.fillStyle = g; ctx.fillRect(0, 0, s, s);
+                for (let i = -7; i <= 7; i++) {
+                    const f = i / 7;
+                    ctx.beginPath();
+                    ctx.moveTo(s * 0.5 + f * s * 0.14, s);
+                    ctx.quadraticCurveTo(s * 0.5 + f * s * 0.44, s * 0.52, s * 0.5 + f * s * 0.22, 0);
+                    ctx.strokeStyle = i === 0 ? 'rgba(255,196,165,0.24)' : (i % 2 === 0 ? 'rgba(255,175,145,0.15)' : 'rgba(110,6,12,0.16)');
+                    ctx.lineWidth = i === 0 ? 4.5 : 2.2;
+                    ctx.stroke();
+                }
+                const sh = ctx.createRadialGradient(s * 0.5, s * 0.34, s * 0.04, s * 0.5, s * 0.36, s * 0.42);
+                sh.addColorStop(0, 'rgba(255,220,195,0.22)'); sh.addColorStop(1, 'rgba(255,220,195,0)');
+                ctx.fillStyle = sh; ctx.fillRect(0, 0, s, s);
+                const t = new THREE.CanvasTexture(c);
+                t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso;
+                return t;
+            }
+
+            function makeOutlineMat(thickness) {
+                return new THREE.ShaderMaterial({
+                    uniforms: { uColor: { value: new THREE.Color('#3a251d') }, uThickness: { value: thickness } },
+                    vertexShader: 'uniform float uThickness;void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);vec3 mn=normalize(normalMatrix*normal);mv.xyz+=mn*uThickness;gl_Position=projectionMatrix*mv;}',
+                    fragmentShader: 'uniform vec3 uColor;void main(){gl_FragColor=vec4(uColor,1.0);}',
+                    side: THREE.BackSide,
+                    depthWrite: true
+                });
+            }
+
+            const std = (color, roughness = 0.64, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
+            const mats = {
+                skin: new THREE.MeshPhysicalMaterial({ color: '#fff1e7', roughness: 0.44, metalness: 0, sheen: 0.48, sheenColor: new THREE.Color('#ffc9b8'), sheenRoughness: 0.65, clearcoat: 0.08, clearcoatRoughness: 0.42 }),
+                faceSkin: new THREE.MeshPhysicalMaterial({ map: makeFaceSkinTex(), roughness: 0.42, metalness: 0, sheen: 0.52, sheenColor: new THREE.Color('#ffc4b6'), sheenRoughness: 0.62, clearcoat: 0.10, clearcoatRoughness: 0.38 }),
+                noseSkin: new THREE.MeshPhysicalMaterial({ color: '#ffdcd0', roughness: 0.40, metalness: 0, sheen: 0.45, sheenColor: new THREE.Color('#ffb8aa'), sheenRoughness: 0.55 }),
+                lipCoral: new THREE.MeshPhysicalMaterial({ color: '#df6b6e', roughness: 0.24, metalness: 0, clearcoat: 0.65, clearcoatRoughness: 0.18 }),
+                white: new THREE.MeshPhysicalMaterial({ color: '#fffdf9', roughness: 0.46, metalness: 0, sheen: 0.35, sheenColor: new THREE.Color('#fff5ea'), sheenRoughness: 0.72 }),
+                hairBase: new THREE.MeshPhysicalMaterial({ map: makeHairTex('base'), roughness: 0.34, metalness: 0.05, sheen: 0.72, sheenColor: new THREE.Color('#b8825c'), sheenRoughness: 0.42, clearcoat: 0.32, clearcoatRoughness: 0.28 }),
+                hairHi: new THREE.MeshPhysicalMaterial({ map: makeHairTex('highlight'), roughness: 0.30, metalness: 0.05, sheen: 0.78, sheenColor: new THREE.Color('#cc966e'), sheenRoughness: 0.38, clearcoat: 0.36, clearcoatRoughness: 0.25 }),
+                hairDeep: new THREE.MeshPhysicalMaterial({ map: makeHairTex('deep'), roughness: 0.40, metalness: 0.04, sheen: 0.58, sheenColor: new THREE.Color('#996846'), sheenRoughness: 0.48, clearcoat: 0.24, clearcoatRoughness: 0.34 }),
+                cardigan: new THREE.MeshPhysicalMaterial({ map: makeKnitTex(), color: '#ffbc26', roughness: 0.66, metalness: 0.02, sheen: 0.58, sheenColor: new THREE.Color('#ffe5a3'), sheenRoughness: 0.70 }),
+                cardiganShadow: new THREE.MeshPhysicalMaterial({ color: '#e6940a', roughness: 0.68, metalness: 0.02, sheen: 0.45, sheenColor: new THREE.Color('#ffd980'), sheenRoughness: 0.74 }),
+                tie: new THREE.MeshPhysicalMaterial({ color: '#4f5561', roughness: 0.38, metalness: 0.06, sheen: 0.52, sheenColor: new THREE.Color('#9ea7b8'), sheenRoughness: 0.45 }),
+                black: new THREE.MeshPhysicalMaterial({ color: '#23242c', roughness: 0.58, metalness: 0.03, sheen: 0.48, sheenColor: new THREE.Color('#666a7a'), sheenRoughness: 0.62 }),
+                ink: std('#2b1a13', 0.72),
+                tulipRed: new THREE.MeshPhysicalMaterial({ map: makeTulipTex('crimson'), roughness: 0.32, metalness: 0.02, sheen: 0.65, sheenColor: new THREE.Color('#ff8c78'), sheenRoughness: 0.48, clearcoat: 0.16, clearcoatRoughness: 0.35 }),
+                tulipOrange: new THREE.MeshPhysicalMaterial({ map: makeTulipTex('scarlet'), roughness: 0.30, metalness: 0.02, sheen: 0.68, sheenColor: new THREE.Color('#ffa284'), sheenRoughness: 0.45, clearcoat: 0.18, clearcoatRoughness: 0.32 }),
+                tulipCenter: std('#f9ce38', 0.42, 0.02),
+                stemGreen: std('#2b9246', 0.50),
+                leaf: new THREE.MeshPhysicalMaterial({ color: '#1e9e4e', roughness: 0.42, metalness: 0, sheen: 0.42, sheenColor: new THREE.Color('#7ee09b'), sheenRoughness: 0.55, clearcoat: 0.18, clearcoatRoughness: 0.38 }),
+                kraft: std('#e3c496', 0.78),
+                kraftInner: std('#c29c68', 0.86),
+                candy: new THREE.MeshPhysicalMaterial({ map: makeCandyTex(), roughness: 0.16, metalness: 0.04, clearcoat: 0.92, clearcoatRoughness: 0.08 }),
+                sparkle: new THREE.MeshStandardMaterial({ color: '#ffe66d', emissive: '#ffc414', emissiveIntensity: 0.62, roughness: 0.18, metalness: 0.28 }),
+                eyeL: new THREE.MeshPhysicalMaterial({ map: makeJewelEyeTex('left'), transparent: true, alphaTest: 0.12, roughness: 0.26, clearcoat: 0.32, clearcoatRoughness: 0.22, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }),
+                eyeR: new THREE.MeshPhysicalMaterial({ map: makeJewelEyeTex('right'), transparent: true, alphaTest: 0.12, roughness: 0.26, clearcoat: 0.32, clearcoatRoughness: 0.22, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }),
+                mouth: new THREE.MeshPhysicalMaterial({ map: makeMouth3Tex(), transparent: true, alphaTest: 0.12, roughness: 0.26, clearcoat: 0.32, clearcoatRoughness: 0.22, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }),
+                outline: makeOutlineMat(0.015),
+                outlineThin: makeOutlineMat(0.009)
+            };
+
+            const sharedSphere = new THREE.SphereGeometry(1, 28, 20);
+            const showOutlines = false;
+
+            function addMesh(parent, geo, mat, o = {}) {
+                const m = new THREE.Mesh(geo, mat);
+                if (o.pos) m.position.set(...o.pos);
+                if (o.rot) m.rotation.set(...o.rot);
+                if (o.scale) m.scale.set(...o.scale);
+                m.castShadow = o.castShadow ?? true;
+                m.receiveShadow = o.receiveShadow ?? true;
+                parent.add(m);
+                if (showOutlines && o.outline && o.outline !== 'none') {
+                    const om = new THREE.Mesh(geo, o.outline === 'thin' ? mats.outlineThin : mats.outline);
+                    m.add(om);
+                }
+                return m;
+            }
+            function group(parent, x = 0, y = 0, z = 0) {
+                const g = new THREE.Group();
+                g.position.set(x, y, z);
+                parent.add(g);
+                return g;
+            }
+
+            const root = group(scene);
+            const shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.15, 1.65), new THREE.MeshBasicMaterial({ map: makeShadowTex(), transparent: true, depthWrite: false }));
+            shadow.rotation.x = -Math.PI / 2;
+            shadow.position.set(0, 0.01, 0.05);
+            root.add(shadow);
+
+            const BASE_BODY_Y = 0.50, BASE_HEAD_Y = 2.22;
+            const body = group(root, 0, BASE_BODY_Y, 0);
+            const BODY_Z = 0.02, BODY_Z_SCALE = 0.74;
+            const torsoProfile = [
+                [0.12, 0.415], [0.24, 0.395], [0.38, 0.368], [0.52, 0.336],
+                [0.66, 0.300], [0.78, 0.258], [0.88, 0.210], [0.95, 0.165]
+            ];
+            function sampleTorsoR(y) {
+                if (y <= torsoProfile[0][0]) return torsoProfile[0][1];
+                const last = torsoProfile[torsoProfile.length - 1];
+                if (y >= last[0]) return last[1];
+                for (let i = 0; i < torsoProfile.length - 1; i++) {
+                    const [y0, r0] = torsoProfile[i], [y1, r1] = torsoProfile[i + 1];
+                    if (y >= y0 && y <= y1) return r0 + (r1 - r0) * ((y - y0) / (y1 - y0));
+                }
+                return 0.32;
+            }
+
+            const shirtPts = [new THREE.Vector2(0, 0.12), ...torsoProfile.map(([y, r]) => new THREE.Vector2(r, y)), new THREE.Vector2(0, 0.95)];
+            addMesh(body, new THREE.LatheGeometry(shirtPts, 36), mats.white, { pos: [0, 0, BODY_Z], scale: [1, 1, BODY_Z_SCALE], outline: 'thin' });
+
+            const CARD_GAP = Math.PI * 0.22;
+            const cardPts = [new THREE.Vector2(0.39, 0.12), ...torsoProfile.filter(([y]) => y <= 0.88).map(([y, r]) => new THREE.Vector2(r + 0.036, y)), new THREE.Vector2(0.185, 0.93)];
+            addMesh(body, new THREE.LatheGeometry(cardPts, 34, CARD_GAP, Math.PI * 2 - CARD_GAP * 2), mats.cardigan, { pos: [0, 0, BODY_Z], scale: [1, 1, BODY_Z_SCALE], outline: 'normal' });
+
+            const placketYs = [0.13, 0.26, 0.40, 0.54, 0.68, 0.80, 0.89];
+            [-1, 1].forEach(side => {
+                const phi = side * CARD_GAP;
+                const pc = new THREE.CatmullRomCurve3(placketYs.map(y => {
+                    const r = sampleTorsoR(y) + 0.036;
+                    return new THREE.Vector3(Math.sin(phi) * r, y, BODY_Z + Math.cos(phi) * r * BODY_Z_SCALE);
+                }));
+                addMesh(body, new THREE.TubeGeometry(pc, 24, 0.034, 12, false), mats.cardigan, { outline: 'normal' });
+                const bp = pc.getPoint(0), tp = pc.getPoint(1);
+                addMesh(body, sharedSphere, mats.cardigan, { pos: [bp.x, bp.y, bp.z], scale: [0.034, 0.034, 0.034], outline: 'thin' });
+                addMesh(body, sharedSphere, mats.cardigan, { pos: [tp.x, tp.y, tp.z], scale: [0.034, 0.034, 0.034], outline: 'thin' });
+            });
+
+            const hemPts = [], hemY = 0.13, hemR = sampleTorsoR(hemY) + 0.036;
+            for (let i = 0; i <= 24; i++) {
+                const phi = CARD_GAP + (i / 24) * (Math.PI * 2 - CARD_GAP * 2);
+                hemPts.push(new THREE.Vector3(Math.sin(phi) * hemR, hemY, BODY_Z + Math.cos(phi) * hemR * BODY_Z_SCALE));
+            }
+            addMesh(body, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hemPts), 32, 0.030, 10, false), mats.cardigan, { outline: 'normal' });
+
+            [-1, 1].forEach(side => {
+                const pPhi = side * 0.68, pY = 0.27, pR = sampleTorsoR(pY) + 0.042;
+                addMesh(body, sharedSphere, mats.cardiganShadow, { pos: [Math.sin(pPhi) * pR, pY, BODY_Z + Math.cos(pPhi) * pR * BODY_Z_SCALE], rot: [0.08, side * 0.62, 0], scale: [0.088, 0.075, 0.024], outline: 'thin' });
+            });
+            [0.27, 0.43, 0.59].forEach(by => {
+                const bR = sampleTorsoR(by) + 0.064, bPhi = 0.23 * Math.PI;
+                addMesh(body, sharedSphere, mats.hairHi, { pos: [Math.sin(bPhi) * bR, by, BODY_Z + Math.cos(bPhi) * bR * BODY_Z_SCALE], rot: [0, bPhi, 0], scale: [0.022, 0.022, 0.013], castShadow: false });
+            });
+
+            addMesh(body, new THREE.TorusGeometry(0.185, 0.036, 12, 32), mats.white, { pos: [0, 0.925, BODY_Z], rot: [Math.PI / 2, 0, 0], scale: [1, BODY_Z_SCALE, 1], outline: 'thin' });
+            [-1, 1].forEach(side => {
+                addMesh(body, sharedSphere, mats.white, { pos: [side * 0.115, 0.875, BODY_Z + 0.215], rot: [0.46, side * 0.44, -side * 0.42], scale: [0.118, 0.064, 0.028], outline: 'thin' });
+            });
+
+            addMesh(body, sharedSphere, mats.tie, { pos: [0, 0.845, BODY_Z + sampleTorsoR(0.845) * BODY_Z_SCALE + 0.028], scale: [0.064, 0.056, 0.044], outline: 'thin' });
+            const tieBladeGeo = new THREE.BoxGeometry(1, 1, 0.030, 4, 14, 1);
+            const tp = tieBladeGeo.attributes.position;
+            for (let i = 0; i < tp.count; i++) {
+                const ux = tp.getX(i), uy = tp.getY(i), uz = tp.getZ(i), t = 0.5 - uy, y = 0.815 - t * 0.54;
+                const halfW = t < 0.76 ? 0.038 + t * 0.066 : Math.max(0.005, ((1 - t) / 0.24) * 0.088);
+                const sz = BODY_Z + (sampleTorsoR(y) + 0.018) * BODY_Z_SCALE;
+                tp.setXYZ(i, ux * 2 * halfW, y, sz + uz + Math.sin(t * Math.PI) * 0.012);
+            }
+            tieBladeGeo.computeVertexNormals();
+            addMesh(body, tieBladeGeo, mats.tie, { outline: 'thin' });
+
+            addMesh(body, new THREE.CylinderGeometry(0.405, 0.455, 0.25, 36), mats.black, { pos: [0, 0.025, BODY_Z], scale: [1, 1, 0.68], outline: 'normal' });
+
+            const legPts = [
+                new THREE.Vector2(0, -0.40), new THREE.Vector2(0.095, -0.38), new THREE.Vector2(0.104, -0.22),
+                new THREE.Vector2(0.114, -0.04), new THREE.Vector2(0.112, 0.08), new THREE.Vector2(0, 0.10)
+            ];
+            const chibiLegGeo = new THREE.LatheGeometry(legPts, 22);
+            const sockGeo = new THREE.CylinderGeometry(0.112, 0.106, 0.14, 22);
+            const sockRimGeo = new THREE.TorusGeometry(0.112, 0.016, 10, 24);
+            const legs = [-1, 1].map(side => {
+                const lp = group(body, side * 0.165, 0.02, BODY_Z);
+                addMesh(lp, chibiLegGeo, mats.skin, { outline: 'normal' });
+                addMesh(lp, sockGeo, mats.white, { pos: [0, -0.25, 0], outline: 'thin' });
+                addMesh(lp, sockRimGeo, mats.white, { pos: [0, -0.18, 0], rot: [Math.PI / 2, 0, 0], outline: 'thin', castShadow: false });
+                const shoe = group(lp, side * 0.02, -0.38, 0.07);
+                shoe.rotation.y = side * -0.16;
+                addMesh(shoe, new THREE.CylinderGeometry(0.165, 0.175, 0.082, 22), mats.white, { pos: [0, -0.099, 0.02], scale: [1, 1, 1.46], outline: 'normal' });
+                addMesh(shoe, sharedSphere, mats.cardigan, { pos: [0, -0.012, 0], scale: [0.178, 0.128, 0.252], outline: 'normal' });
+                addMesh(shoe, sharedSphere, mats.white, { pos: [0, -0.036, 0.165], scale: [0.142, 0.078, 0.118], outline: 'thin' });
+                const lg = new THREE.CapsuleGeometry(0.015, 0.10, 4, 8);
+                addMesh(shoe, lg, mats.white, { pos: [0, 0.092, 0.085], rot: [0.25, 0, Math.PI / 2], outline: 'thin' });
+                addMesh(shoe, lg, mats.white, { pos: [0, 0.070, 0.142], rot: [0.32, 0, Math.PI / 2], outline: 'thin' });
+                return lp;
+            });
+
+            function buildSleeve(pts, r0, r1) {
+                const curve = new THREE.CatmullRomCurve3(pts);
+                const segs = 24, rads = 16;
+                const geo = new THREE.TubeGeometry(curve, segs, 1.0, rads, false);
+                const pa = geo.attributes.position, ctr = new THREE.Vector3(), v = new THREE.Vector3();
+                for (let i = 0; i <= segs; i++) {
+                    const t = i / segs;
+                    curve.getPointAt(t, ctr);
+                    const r = t > 0.9 ? THREE.MathUtils.lerp(r1, r1 * 0.86, (t - 0.9) / 0.1) : THREE.MathUtils.lerp(r0, r1, t);
+                    for (let j = 0; j <= rads; j++) {
+                        const idx = i * (rads + 1) + j;
+                        v.fromBufferAttribute(pa, idx).sub(ctr).multiplyScalar(r).add(ctr);
+                        pa.setXYZ(idx, v.x, v.y, v.z);
+                    }
+                }
+                geo.computeVertexNormals();
+                return geo;
+            }
+
+            const rightArm = group(body, -0.22, 0.80, BODY_Z + 0.01);
+            addMesh(rightArm, buildSleeve([
+                new THREE.Vector3(0.06, 0.02, -0.01), new THREE.Vector3(-0.08, -0.06, 0.02),
+                new THREE.Vector3(-0.18, -0.22, 0.07), new THREE.Vector3(-0.24, -0.36, 0.13)
+            ], 0.095, 0.118), mats.cardigan, { outline: 'normal' });
+            addMesh(rightArm, sharedSphere, mats.cardigan, { pos: [-0.24, -0.36, 0.13], scale: [0.102, 0.102, 0.102] });
+            addMesh(rightArm, sharedSphere, mats.skin, { pos: [-0.27, -0.43, 0.16], rot: [0.06, 0.12, 0.18], scale: [0.128, 0.152, 0.122], outline: 'normal' });
+
+            const candy = group(rightArm, -0.29, -0.40, 0.22);
+            candy.rotation.z = 0.04;
+            const caneCurve = new THREE.CatmullRomCurve3([
+                new THREE.Vector3(0.03, -0.80, 0), new THREE.Vector3(0.01, -0.24, 0), new THREE.Vector3(0, 0.25, 0),
+                new THREE.Vector3(-0.01, 0.49, 0), new THREE.Vector3(-0.10, 0.65, 0), new THREE.Vector3(-0.26, 0.66, 0),
+                new THREE.Vector3(-0.36, 0.51, 0), new THREE.Vector3(-0.36, 0.34, 0)
+            ]);
+            addMesh(candy, new THREE.TubeGeometry(caneCurve, 64, 0.080, 18, false), mats.candy, { outline: 'normal' });
+            addMesh(candy, sharedSphere, mats.candy, { pos: [0.03, -0.80, 0], scale: [0.080, 0.080, 0.080], outline: 'normal' });
+            addMesh(candy, sharedSphere, mats.candy, { pos: [-0.36, 0.34, 0], scale: [0.080, 0.080, 0.080], outline: 'normal' });
+
+            const leftArm = group(body, 0.22, 0.80, BODY_Z + 0.01);
+            addMesh(leftArm, buildSleeve([
+                new THREE.Vector3(-0.06, 0.02, -0.01), new THREE.Vector3(0.09, -0.06, 0.03),
+                new THREE.Vector3(0.20, -0.22, 0.11), new THREE.Vector3(0.27, -0.34, 0.21)
+            ], 0.095, 0.118), mats.cardigan, { outline: 'normal' });
+            addMesh(leftArm, sharedSphere, mats.cardigan, { pos: [0.27, -0.34, 0.21], scale: [0.102, 0.102, 0.102] });
+            addMesh(leftArm, sharedSphere, mats.skin, { pos: [0.31, -0.38, 0.27], rot: [-0.10, -0.18, -0.52], scale: [0.140, 0.124, 0.124], outline: 'normal' });
+
+            const bouquet = group(leftArm, 0.38, -0.18, 0.16);
+            bouquet.rotation.set(0.06, -0.16, -0.34);
+            bouquet.scale.setScalar(1.14);
+            addMesh(bouquet, new THREE.CylinderGeometry(0.33, 0.105, 0.64, 24), mats.kraft, { pos: [0, -0.04, 0], scale: [1, 1, 0.72], outline: 'normal' });
+            const flapS = new THREE.Shape();
+            flapS.moveTo(-0.18, -0.28); flapS.lineTo(0.24, -0.20); flapS.lineTo(0.32, 0.28); flapS.lineTo(-0.08, 0.24); flapS.closePath();
+            addMesh(bouquet, new THREE.ExtrudeGeometry(flapS, { depth: 0.024, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01, bevelSegments: 2 }), mats.kraft, { pos: [0.02, -0.02, 0.165], rot: [0.12, 0.15, -0.06], outline: 'thin' });
+            addMesh(bouquet, new THREE.CylinderGeometry(0.285, 0.10, 0.24, 20), mats.kraftInner, { pos: [0, 0.19, -0.02], scale: [1, 1, 0.70] });
+            addMesh(bouquet, new THREE.TorusGeometry(0.188, 0.020, 10, 28), mats.tulipRed, { pos: [0, -0.14, 0], rot: [Math.PI / 2, 0, 0], scale: [1, 0.76, 1], outline: 'thin' });
+            addMesh(bouquet, sharedSphere, mats.tulipRed, { pos: [-0.04, -0.14, 0.155], scale: [0.032, 0.028, 0.024], outline: 'thin', castShadow: false });
+            [-1, 1].forEach(side => {
+                addMesh(bouquet, sharedSphere, mats.tulipOrange, { pos: [-0.04 + side * 0.055, -0.135, 0.158], rot: [0.1, side * 0.25, -side * 0.22], scale: [0.056, 0.032, 0.018], outline: 'thin', castShadow: false });
+            });
+
+            function buildTulipLeaf() {
+                const geo = new THREE.BoxGeometry(1, 1, 1, 6, 14, 1), pa = geo.attributes.position;
+                for (let i = 0; i < pa.count; i++) {
+                    const u = pa.getX(i), v = pa.getY(i) + 0.5, w = pa.getZ(i);
+                    const width = 0.034 + Math.sin(Math.pow(v, 0.75) * Math.PI) * 0.095;
+                    const archZ = Math.pow(v, 1.8) * 0.115, vFoldZ = -Math.abs(u) * 0.036 * Math.sin(v * Math.PI);
+                    const thick = (0.014 * (1 - v * 0.65)) * (1 - Math.abs(u) * 0.65);
+                    pa.setXYZ(i, u * width, v * 0.46, archZ + vFoldZ + w * thick);
+                }
+                geo.computeVertexNormals();
+                return geo;
+            }
+            const tulipLeafGeo = buildTulipLeaf();
+            [
+                [[-0.20, 0.18, -0.04], [-0.18, 0.35, 0.56], 1.08],
+                [[-0.09, 0.21, -0.10], [-0.28, 0.10, 0.24], 1.14],
+                [[0.09, 0.21, -0.10], [-0.28, -0.12, -0.22], 1.10],
+                [[0.22, 0.16, -0.03], [-0.12, -0.35, -0.60], 1.06],
+                [[0.23, 0.12, 0.07], [0.16, -0.45, -0.82], 0.94],
+                [[-0.18, 0.14, 0.08], [0.18, 0.45, 0.74], 0.90]
+            ].forEach(([pos, rot, sc]) => addMesh(bouquet, tulipLeafGeo, mats.leaf, { pos, rot, scale: [sc, sc, sc], outline: 'thin' }));
+
+            function buildTulipPetal(ws, hs) {
+                const geo = new THREE.BoxGeometry(1, 1, 1, 8, 12, 1), pa = geo.attributes.position;
+                for (let i = 0; i < pa.count; i++) {
+                    const u = pa.getX(i), v = pa.getY(i) + 0.5, w = pa.getZ(i);
+                    const env = Math.sin(Math.pow(v, 0.72) * Math.PI);
+                    const halfW = (0.012 + env * 0.068) * ws;
+                    const bellyZ = Math.sin(v * Math.PI) * 0.052 - Math.pow(v, 2.2) * 0.022;
+                    const cupZ = -(u * u * 4) * 0.028 * env + (1 - Math.abs(u * 2)) * 0.005 * env;
+                    const thick = (0.013 * (1 - v * 0.55) + 0.003) * (1 - Math.abs(u) * 0.65);
+                    pa.setXYZ(i, u * 2 * halfW, v * 0.215 * hs, bellyZ + cupZ + w * thick);
+                }
+                geo.computeVertexNormals();
+                return geo;
+            }
+            const innerPetalGeo = buildTulipPetal(0.94, 0.96), outerPetalGeo = buildTulipPetal(1.06, 1.04);
+
+            [
+                [[-0.15, 0.34, 0.02], [0.16, 0.18, 0.30], 1.06, false],
+                [[0.02, 0.44, -0.02], [0.08, 0.10, 0.04], 1.14, true],
+                [[0.17, 0.36, 0.01], [0.12, -0.15, -0.28], 1.06, false],
+                [[-0.06, 0.27, 0.13], [0.28, 0.12, 0.16], 1.04, true],
+                [[0.11, 0.26, 0.13], [0.28, -0.12, -0.20], 1.06, false],
+                [[0.23, 0.22, 0.09], [0.22, -0.24, -0.46], 0.96, true]
+            ].forEach(([pos, rot, sc, warm]) => {
+                const scv = new THREE.CatmullRomCurve3([
+                    new THREE.Vector3(pos[0] * 0.28, 0.06, pos[2] * 0.30),
+                    new THREE.Vector3(pos[0] * 0.66, (0.06 + pos[1]) * 0.52, pos[2] * 0.68),
+                    new THREE.Vector3(pos[0], pos[1], pos[2])
+                ]);
+                addMesh(bouquet, new THREE.TubeGeometry(scv, 12, 0.0155, 8, false), mats.stemGreen, { outline: 'thin' });
+                const tg = group(bouquet, ...pos); tg.rotation.set(...rot); tg.scale.setScalar(sc);
+                addMesh(tg, sharedSphere, mats.stemGreen, { pos: [0, 0.008, 0], scale: [0.036, 0.026, 0.036], outline: 'thin', castShadow: false });
+                for (let k = 0; k < 3; k++) {
+                    const pw = group(tg, 0, 0.012, 0); pw.rotation.y = (k * Math.PI * 2) / 3;
+                    addMesh(pw, innerPetalGeo, mats.tulipRed, { pos: [0, 0, 0.014], rot: [-0.06, 0, 0], outline: 'thin' });
+                }
+                for (let k = 0; k < 3; k++) {
+                    const pw = group(tg, 0, 0.010, 0); pw.rotation.y = ((k * 2 + 1) * Math.PI) / 3;
+                    addMesh(pw, outerPetalGeo, warm ? mats.tulipOrange : mats.tulipRed, { pos: [0, 0, 0.024], rot: [0.08, 0, 0], outline: 'thin' });
+                }
+                addMesh(tg, sharedSphere, mats.ink, { pos: [0, 0.095, 0], scale: [0.015, 0.024, 0.015], castShadow: false });
+                for (let k = 0; k < 3; k++) {
+                    const a = (k * Math.PI * 2) / 3 + 0.35;
+                    addMesh(tg, sharedSphere, mats.tulipCenter, { pos: [Math.cos(a) * 0.022, 0.112, Math.sin(a) * 0.022], scale: [0.012, 0.020, 0.012], castShadow: false });
+                }
+            });
+
+            // Blind-box porcelain head + silky sculpted flowing hair locks + sparkling jewel eyes
+            const head = group(root, 0, BASE_HEAD_Y, 0.02);
+            const HEAD_Z = 0.10, HEAD_RX = 0.90, HEAD_RY = 0.85, HEAD_RZ = 0.82;
+            const facePos = (x, y, pad = 0.015) => {
+                const rx = HEAD_RX + pad, ry = HEAD_RY + pad, rz = HEAD_RZ + pad;
+                const u = x / rx, v = y / ry;
+                return [x, y, HEAD_Z + rz * Math.sqrt(Math.max(0.01, 1 - u * u - v * v))];
+            };
+
+            addMesh(head, new THREE.SphereGeometry(1, 52, 40), mats.faceSkin, { pos: [0, 0, HEAD_Z], scale: [HEAD_RX, HEAD_RY, HEAD_RZ], outline: 'normal' });
+            [-1, 1].forEach(side => {
+                addMesh(head, sharedSphere, mats.skin, { pos: [side * 0.87, -0.02, 0.07], rot: [0, 0, -side * 0.14], scale: [0.16, 0.19, 0.12], outline: 'normal' });
+                addMesh(head, sharedSphere, mats.noseSkin, { pos: [side * 0.88, -0.03, 0.13], scale: [0.08, 0.10, 0.05], castShadow: false });
+            });
+
+            // Real CC0 3D VRoid Hair Model (Vivi / AvatarSample_E CC0) loaded via GLTFLoader!
+            const hair = group(head);
+
+            function styleLoadedHairMesh(obj) {
+                const srcMat = obj.material;
+                const matName = (srcMat && srcMat.name) || '';
+                const isScalp = matName.includes('HairBack');
+                const isRibbon = matName.includes('HAIR_03');
+                const tex = (srcMat && srcMat.map) || null;
+                if (tex) { tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = maxAniso; }
+                const baseColor = srcMat && srcMat.color ? srcMat.color.clone().multiplyScalar(isRibbon ? 1.35 : 1.28) : new THREE.Color('#5a3522');
+                obj.material = new THREE.MeshPhysicalMaterial({
+                    color: baseColor, map: tex,
+                    roughness: isScalp ? 0.44 : (isRibbon ? 0.32 : 0.36), metalness: 0.04,
+                    sheen: isScalp ? 0.45 : 0.65, sheenColor: new THREE.Color(isRibbon ? '#ff9d88' : '#c9936d'), sheenRoughness: 0.45,
+                    clearcoat: isScalp ? 0 : 0.24, clearcoatRoughness: 0.30,
+                    side: isScalp ? THREE.FrontSide : THREE.DoubleSide,
+                    transparent: isScalp, depthWrite: !isScalp, alphaTest: isScalp ? 0.02 : 0.45,
+                    polygonOffset: isScalp, polygonOffsetFactor: isScalp ? -1 : 0
+                });
+                obj.castShadow = !isScalp;
+                obj.receiveShadow = true;
+                if (showOutlines && !isScalp) {
+                    obj.add(new THREE.Mesh(obj.geometry, mats.outlineThin));
+                }
+            }
+
+            function fitVrmHairGeometry(geo, isScalp) {
+                const g = geo.clone();
+                const pa = g.attributes.position, na = g.attributes.normal;
+                const minE = isScalp ? 1.018 : 1.032;
+                for (let i = 0; i < pa.count; i++) {
+                    let x = -(pa.getX(i) - 0.0002) * 10.25;
+                    let y = (pa.getY(i) - 1.2735) * 7.75 + 0.095;
+                    let z = -(pa.getZ(i) - 0.0035) * 8.45 + 0.065;
+                    const ex = x / HEAD_RX, ey = y / HEAD_RY, ez = (z - HEAD_Z) / HEAD_RZ;
+                    const e = Math.hypot(ex, ey, ez);
+                    if (e < minE && e > 1e-5) { const s = minE / e; x = ex * s * HEAD_RX; y = ey * s * HEAD_RY; z = HEAD_Z + ez * s * HEAD_RZ; }
+                    pa.setXYZ(i, x, y, z);
+                    if (na) {
+                        const nx = -na.getX(i) / 10.25, ny = na.getY(i) / 7.75, nz = -na.getZ(i) / 8.45;
+                        const nl = Math.hypot(nx, ny, nz) || 1;
+                        na.setXYZ(i, nx / nl, ny / nl, nz / nl);
+                    }
+                }
+                pa.needsUpdate = true;
+                if (na) na.needsUpdate = true;
+                return g;
+            }
+
+            (async () => {
+                let GLTFLoader;
+                try {
+                    ({ GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'));
+                } catch (err) {
+                    console.warn('GLTFLoader import failed:', err);
+                    return;
+                }
+                const gltfLoader = new GLTFLoader();
+                const tryUrls = ['./models/chibi-hair.glb', './chibi-hair.glb'];
+                for (const u of tryUrls) {
+                    try {
+                        const gltf = await gltfLoader.loadAsync(u);
+                        const meshes = [];
+                        gltf.scene.traverse(obj => { if (obj.isMesh) meshes.push(obj); });
+                        meshes.forEach(obj => styleLoadedHairMesh(obj));
+                        hair.add(gltf.scene);
+                        if (reduced) renderer.render(scene, camera);
+                        return;
+                    } catch (_) { }
+                }
+                // Fallback: load official CC0 VRoid Vivi.vrm directly from jsDelivr CDN and extract only its hair meshes!
+                try {
+                    const gltf = await gltfLoader.loadAsync('https://cdn.jsdelivr.net/gh/madjin/vrm-samples@master/vroid/beta/Vivi.vrm');
+                    const vrmMeshes = [];
+                    gltf.scene.traverse(obj => { if (obj.isMesh) vrmMeshes.push(obj); });
+                    vrmMeshes.forEach(obj => {
+                        const mName = (obj.material && obj.material.name) || '';
+                        if (!mName.includes('HAIR')) return;
+                        const isScalp = mName.includes('HairBack');
+                        const m = new THREE.Mesh(fitVrmHairGeometry(obj.geometry, isScalp), obj.material);
+                        styleLoadedHairMesh(m);
+                        hair.add(m);
+                    });
+                    if (reduced) renderer.render(scene, camera);
+                } catch (err) {
+                    console.warn('3D hair model load failed:', err);
+                }
+            })();
+
+            function makeConformalEye(cx, cy, w, h) {
+                const geo = new THREE.PlaneGeometry(w, h, 14, 14), p = geo.attributes.position;
+                for (let i = 0; i < p.count; i++) {
+                    const [px, py, pz] = facePos(cx + p.getX(i), cy + p.getY(i), 0.016);
+                    p.setXYZ(i, px, py, pz);
+                }
+                geo.computeVertexNormals();
+                return geo;
+            }
+            addMesh(head, makeConformalEye(-0.30, -0.05, 0.44, 0.42), mats.eyeL, { castShadow: false, receiveShadow: false });
+            addMesh(head, makeConformalEye(0.30, -0.05, 0.44, 0.42), mats.eyeR, { castShadow: false, receiveShadow: false });
+
+            addMesh(head, makeConformalEye(0.0, -0.29, 0.22, 0.22), mats.mouth, { castShadow: false, receiveShadow: false });
+
+            const starS = new THREE.Shape();
+            for (let i = 0; i < 8; i++) {
+                const a = i * Math.PI / 4, r = i % 2 === 0 ? 0.095 : 0.026;
+                if (i === 0) starS.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+                else starS.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+            }
+            starS.closePath();
+            const starG = new THREE.ExtrudeGeometry(starS, { depth: 0.018, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.004, bevelSegments: 2 });
+            starG.center();
+            const sparkles = [
+                [-1.18, 1.38, 0.36, 1.05], [-1.08, 0.48, 0.44, 0.80], [-0.46, 1.08, 0.48, 0.74],
+                [-0.96, 1.00, 0.46, 0.64], [1.24, 2.68, 0.24, 0.94]
+            ].map(([sx, sy, sz, sc]) => {
+                const sp = new THREE.Mesh(starG, mats.sparkle);
+                sp.position.set(sx, sy, sz); sp.scale.setScalar(sc);
+                sp.userData = { baseY: sy, baseScale: sc };
+                root.add(sp);
+                return sp;
+            });
+
+            let action = 'idle', actionStart = 0, dragging = false, pointerX = 0, targetRot = 0, manualRot = 0;
+            const clock = new THREE.Clock();
+
+            function setAction(next) {
+                action = next;
+                actionStart = clock.elapsedTime;
+                status.textContent = '3D CHARACTER · ' + next.toUpperCase();
+                document.querySelectorAll('#actions button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.action === next)));
+            }
+            document.querySelectorAll('#actions button').forEach(b => b.addEventListener('click', () => setAction(b.dataset.action)));
+
+            renderer.domElement.addEventListener('pointerdown', e => {
+                dragging = true; pointerX = e.clientX;
+                try { renderer.domElement.setPointerCapture(e.pointerId); } catch (_) { }
+            });
+            renderer.domElement.addEventListener('pointermove', e => {
+                if (dragging) { manualRot += (e.clientX - pointerX) * 0.009; pointerX = e.clientX; }
+                else { targetRot = ((e.clientX / window.innerWidth) - 0.5) * 0.4; }
+            });
+            renderer.domElement.addEventListener('pointerup', () => dragging = false);
+            renderer.domElement.addEventListener('pointercancel', () => dragging = false);
+
+            function resize() {
+                const w = Math.max(stage.clientWidth, 1), h = Math.max(stage.clientHeight, 1);
+                renderer.setSize(w, h, false);
+                camera.aspect = w / h;
+                camera.position.z = w < 390 ? 7.6 : 6.5;
+                camera.updateProjectionMatrix();
+            }
+            new ResizeObserver(resize).observe(stage);
+            resize();
+
+            function animate() {
+                const dt = Math.min(clock.getDelta(), 0.04), t = clock.elapsedTime, local = t - actionStart, s = reduced ? 0 : 1;
+                root.rotation.y = THREE.MathUtils.damp(root.rotation.y, manualRot + targetRot, 6, dt);
+
+                let by = BASE_BODY_Y + Math.sin(t * 2.3) * 0.022 * s;
+                let bz = Math.sin(t * 1.15) * 0.016 * s;
+                let hy = BASE_HEAD_Y + Math.sin(t * 2.3 - 0.35) * 0.026 * s;
+                let hry = Math.sin(t * 0.72) * 0.08 * s;
+                let hrz = Math.sin(t * 0.95) * 0.028 * s;
+                let lax = Math.sin(t * 1.8) * 0.03 * s, laz = 0.04 + Math.sin(t * 1.45) * 0.025 * s;
+                let rax = Math.sin(t * 1.8 + 1.4) * 0.03 * s, raz = -0.04 + Math.sin(t * 1.45 + 1.2) * 0.025 * s;
+                let llx = 0, rlx = 0, rrz = 0;
+
+                if (action === 'walk') {
+                    const c = t * 7.8;
+                    llx = Math.sin(c) * 0.44; rlx = Math.sin(c + Math.PI) * 0.44;
+                    lax = Math.sin(c + Math.PI) * 0.32; rax = Math.sin(c) * 0.32;
+                    by = BASE_BODY_Y + Math.abs(Math.sin(c)) * 0.085;
+                    hy = BASE_HEAD_Y + Math.abs(Math.sin(c - 0.25)) * 0.095;
+                    bz = Math.sin(c) * 0.045;
+                } else if (action === 'wave') {
+                    laz = 1.05 + Math.sin(local * 9.5) * 0.26; lax = -0.30; hrz = -0.09; hry = 0.14;
+                    if (local > 3.2) setAction('idle');
+                } else if (action === 'jump') {
+                    const p = Math.min(local / 1.12, 1), lift = Math.sin(p * Math.PI) * 0.66;
+                    by = BASE_BODY_Y + lift; hy = BASE_HEAD_Y + lift * 1.04;
+                    laz = 0.45 * Math.sin(p * Math.PI); raz = -0.45 * Math.sin(p * Math.PI);
+                    llx = -0.28 * Math.sin(p * Math.PI); rlx = 0.22 * Math.sin(p * Math.PI);
+                    rrz = Math.sin(p * Math.PI) * -0.05;
+                    if (local > 1.18) setAction('idle');
+                } else if (action === 'turn') {
+                    const p = Math.min(local / 2.6, 1);
+                    hry = Math.sin(p * Math.PI * 2) * 0.68; hrz = Math.sin(p * Math.PI * 2) * 0.08;
+                    if (local > 2.7) setAction('idle');
+                }
+
+                body.position.y = THREE.MathUtils.damp(body.position.y, by, 12, dt);
+                body.rotation.z = THREE.MathUtils.damp(body.rotation.z, bz, 12, dt);
+                head.position.y = THREE.MathUtils.damp(head.position.y, hy, 12, dt);
+                head.rotation.y = THREE.MathUtils.damp(head.rotation.y, hry, 12, dt);
+                head.rotation.z = THREE.MathUtils.damp(head.rotation.z, hrz, 12, dt);
+                leftArm.rotation.x = THREE.MathUtils.damp(leftArm.rotation.x, lax, 12, dt);
+                leftArm.rotation.z = THREE.MathUtils.damp(leftArm.rotation.z, laz, 12, dt);
+                rightArm.rotation.x = THREE.MathUtils.damp(rightArm.rotation.x, rax, 12, dt);
+                rightArm.rotation.z = THREE.MathUtils.damp(rightArm.rotation.z, raz, 12, dt);
+                legs[0].rotation.x = THREE.MathUtils.damp(legs[0].rotation.x, rlx, 12, dt);
+                legs[1].rotation.x = THREE.MathUtils.damp(legs[1].rotation.x, llx, 12, dt);
+                root.rotation.z = THREE.MathUtils.damp(root.rotation.z, rrz, 12, dt);
+
+                shadow.scale.setScalar(Math.max(0.58, 1 - (body.position.y - BASE_BODY_Y) * 0.45));
+                sparkles.forEach((sp, i) => {
+                    sp.position.y = sp.userData.baseY + Math.sin(t * 2.1 + i * 1.3) * 0.055 * s;
+                    sp.rotation.y = t * (0.9 + i * 0.12) * s;
+                    sp.scale.setScalar(sp.userData.baseScale * (0.86 + Math.sin(t * 3.4 + i * 1.7) * 0.18 * s));
+                });
+                renderer.render(scene, camera);
+            }
+
+            if (reduced) { setAction('idle'); renderer.render(scene, camera); }
+            else renderer.setAnimationLoop(animate);
+            window.addEventListener('resize', resize);
+        } catch (error) {
+            console.error('3D character failed to initialize:', error);
+            fallback.style.display = 'grid';
+            document.querySelector('#actions').style.display = 'none';
+            document.querySelector('#status').textContent = '3D UNAVAILABLE';
+        }
+    </script>
+</body>
+
+</html>
