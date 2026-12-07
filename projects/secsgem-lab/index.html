@@ -1,48 +1,286 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f8fa">
-<meta name="description" content="SecsGemLab — a .NET learning lab exploring SECS/GEM, HSMS, and industrial equipment communication.">
-<title>SecsGemLab — Ya-wen Wu</title>
-<style>
-:root{--bg:#f7f8fa;--surface:#fff;--text:#202630;--muted:#687381;--line:#e5e9ef;--accent:#315f9d;--soft:#eef3fa;--max:980px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
-header{border-bottom:1px solid var(--line)}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:12px;font-weight:750;letter-spacing:.09em;text-transform:uppercase}.navright{display:flex;align-items:center;gap:18px}.navright a{font-size:13px;color:var(--muted)}
-button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:7px;padding:7px 11px;font:inherit;font-size:12px;cursor:pointer}
-main{padding:64px 0 72px}.eyebrow{color:var(--accent);font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
-h1{font-size:clamp(38px,6vw,58px);line-height:1.12;letter-spacing:-.05em;margin:15px 0}.lead{font-size:18px;color:var(--muted);max-width:780px;margin:0}
-.actions{display:flex;gap:18px;flex-wrap:wrap;margin:22px 0 32px;font-size:14px;font-weight:600}
-section{padding:32px 0;border-top:1px solid var(--line)}h2{font-size:19px;letter-spacing:-.025em;margin:0 0 15px}h3{font-size:14px;margin:0 0 7px}p{margin:0 0 13px}.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}.panel p{font-size:13px;color:var(--muted);margin:0}
-.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tag{font-size:11px;color:#4b607a;background:var(--soft);border-radius:5px;padding:3px 9px}
-pre{overflow:auto;background:#17212e;color:#e6edf3;padding:17px;border-radius:9px;font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
-.notice{font-size:13px;color:var(--muted);background:var(--soft);border-radius:8px;padding:14px 16px}
-footer{border-top:1px solid var(--line);padding:23px 0 32px;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:14px}
-@media(max-width:700px){.nav{height:62px}.navright{gap:10px}.grid{grid-template-columns:1fr}main{padding-top:48px}.lead{font-size:16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
-<link rel="stylesheet" href="../../css/snowfall.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f7f8fa">
+    <meta name="description" content="SecsGemLab — a .NET learning lab exploring SECS/GEM, HSMS, and industrial equipment communication.">
+    <title>SecsGemLab — Ya-wen Wu</title>
+    <style>
+        :root {
+            --bg: #f7f8fa;
+            --surface: #fff;
+            --text: #202630;
+            --muted: #687381;
+            --line: #e5e9ef;
+            --accent: #315f9d;
+            --soft: #eef3fa;
+            --max: 980px
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 16px/1.75 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none
+        }
+
+        a:hover {
+            text-decoration: underline
+        }
+
+        .wrap {
+            width: min(var(--max), calc(100% - 40px));
+            margin: auto
+        }
+
+        header {
+            border-bottom: 1px solid var(--line)
+        }
+
+        .nav {
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px
+        }
+
+        .brand {
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: .09em;
+            text-transform: uppercase
+        }
+
+        .navright {
+            display: flex;
+            align-items: center;
+            gap: 18px
+        }
+
+        .navright a {
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        button {
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--text);
+            border-radius: 7px;
+            padding: 7px 11px;
+            font: inherit;
+            font-size: 12px;
+            cursor: pointer
+        }
+
+        main {
+            padding: 64px 0 72px
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font: 600 11px/1.4 ui-monospace, monospace;
+            letter-spacing: .14em;
+            text-transform: uppercase
+        }
+
+        h1 {
+            font-size: clamp(38px, 6vw, 58px);
+            line-height: 1.12;
+            letter-spacing: -.05em;
+            margin: 15px 0
+        }
+
+        .lead {
+            font-size: 18px;
+            color: var(--muted);
+            max-width: 780px;
+            margin: 0
+        }
+
+        .actions {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin: 22px 0 32px;
+            font-size: 14px;
+            font-weight: 600
+        }
+
+        section {
+            padding: 32px 0;
+            border-top: 1px solid var(--line)
+        }
+
+        h2 {
+            font-size: 19px;
+            letter-spacing: -.025em;
+            margin: 0 0 15px
+        }
+
+        h3 {
+            font-size: 14px;
+            margin: 0 0 7px
+        }
+
+        p {
+            margin: 0 0 13px
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 18px
+        }
+
+        .panel p {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 0
+        }
+
+        .stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px
+        }
+
+        .tag {
+            font-size: 11px;
+            color: #4b607a;
+            background: var(--soft);
+            border-radius: 5px;
+            padding: 3px 9px
+        }
+
+        pre {
+            overflow: auto;
+            background: #17212e;
+            color: #e6edf3;
+            padding: 17px;
+            border-radius: 9px;
+            font: 12px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace
+        }
+
+        .notice {
+            font-size: 13px;
+            color: var(--muted);
+            background: var(--soft);
+            border-radius: 8px;
+            padding: 14px 16px
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 23px 0 32px;
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .foot {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px
+        }
+
+        @media(max-width:700px) {
+            .nav {
+                height: 62px
+            }
+
+            .navright {
+                gap: 10px
+            }
+
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            main {
+                padding-top: 48px
+            }
+
+            .lead {
+                font-size: 16px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../../css/snowfall.css">
 </head>
+
 <body>
-<div class="snowfall" id="snowfall" aria-hidden="true"></div>
-<header><div class="wrap nav"><a class="brand" href="../../">YA-WEN / ENGINEERING</a><div class="navright"><a href="../../#projects" data-en="All projects" data-zh="所有專案">All projects</a><button id="lang" type="button">中文</button></div></div></header>
-<main class="wrap">
-<div class="eyebrow" data-en="Industrial software · .NET · Protocol learning lab" data-zh="工業軟體 · .NET · 通訊協定實驗室">Industrial software · .NET · Protocol learning lab</div>
-<h1>SecsGemLab</h1>
-<p class="lead" data-en="A C# / .NET learning project exploring SECS/GEM concepts and HSMS communication, with a console protocol experiment and a Blazor WebAssembly interface prototype." data-zh="以 C# / .NET 探索 SECS/GEM 概念與 HSMS 通訊的學習專案，包含 Console 協定實驗與 Blazor WebAssembly 介面原型。">A C# / .NET learning project exploring SECS/GEM concepts and HSMS communication, with a console protocol experiment and a Blazor WebAssembly interface prototype.</p>
-<div class="actions"><a href="https://github.com/Ya-wenWu/SecsGemLab" target="_blank" rel="noopener noreferrer" data-en="View source repository ↗" data-zh="查看原始碼 Repository ↗">View source repository ↗</a><a href="../../#projects" data-en="← Back to portfolio" data-zh="← 返回個人網站">← Back to portfolio</a></div>
+    <div class="snowfall" id="snowfall" aria-hidden="true"></div>
+    <header>
+        <div class="wrap nav"><a class="brand" href="../../">YA-WEN / ENGINEERING</a>
+            <div class="navright"><a href="../../#projects" data-en="All projects" data-zh="所有專案">All projects</a><button id="lang" type="button">中文</button></div>
+        </div>
+    </header>
+    <main class="wrap">
+        <div class="eyebrow" data-en="Industrial software · .NET · Protocol learning lab" data-zh="工業軟體 · .NET · 通訊協定實驗室">Industrial software · .NET · Protocol learning lab</div>
+        <h1>SecsGemLab</h1>
+        <p class="lead" data-en="A C# / .NET learning project exploring SECS/GEM concepts and HSMS communication, with a console protocol experiment and a Blazor WebAssembly interface prototype." data-zh="以 C# / .NET 探索 SECS/GEM 概念與 HSMS 通訊的學習專案，包含 Console 協定實驗與 Blazor WebAssembly 介面原型。">A C# / .NET learning project exploring SECS/GEM concepts and HSMS communication, with a console protocol experiment and a Blazor WebAssembly interface prototype.</p>
+        <div class="actions"><a href="https://github.com/Ya-wenWu/SecsGemLab" target="_blank" rel="noopener noreferrer" data-en="View source repository ↗" data-zh="查看原始碼 Repository ↗">View source repository ↗</a><a href="../../#projects" data-en="← Back to portfolio" data-zh="← 返回個人網站">← Back to portfolio</a></div>
 
-<section><h2 data-en="Project scope" data-zh="專案範圍">Project scope</h2><div class="grid">
-<article class="panel"><h3 data-en="Protocol exploration" data-zh="協定探索">Protocol exploration</h3><p data-en="Study SECS message structure, stream/function pairs, HSMS communication concepts, and the S1F13/S1F14 establish-communications exchange." data-zh="研究 SECS 訊息結構、Stream/Function、HSMS 通訊概念，以及 S1F13/S1F14 建立通訊流程。">Study SECS message structure, stream/function pairs, HSMS communication concepts, and the S1F13/S1F14 establish-communications exchange.</p></article>
-<article class="panel"><h3 data-en="C# / .NET implementation" data-zh="C# / .NET 實作">C# / .NET implementation</h3><p data-en="Use .NET 8 and Secs4Net to explore protocol-oriented components, state models, and testable code." data-zh="使用 .NET 8 與 Secs4Net 探索協定導向元件、狀態模型與可測試程式碼。">Use .NET 8 and Secs4Net to explore protocol-oriented components, state models, and testable code.</p></article>
-<article class="panel"><h3 data-en="Blazor interface prototype" data-zh="Blazor 介面原型">Blazor interface prototype</h3><p data-en="A browser UI prototype for viewing equipment status and message-flow concepts." data-zh="用於呈現設備狀態與訊息流程概念的瀏覽器介面原型。">A browser UI prototype for viewing equipment status and message-flow concepts.</p></article>
-<article class="panel"><h3 data-en="Engineering workflow" data-zh="工程開發流程">Engineering workflow</h3><p data-en="The repository includes xUnit tests, GitHub Actions workflows, CodeQL, and requirements/design/task specifications." data-zh="Repository 包含 xUnit 測試、GitHub Actions Workflow、CodeQL，以及需求、設計與任務規格文件。">The repository includes xUnit tests, GitHub Actions workflows, CodeQL, and requirements/design/task specifications.</p></article>
-</div><div class="stack"><span class="tag">C# 12</span><span class="tag">.NET 8</span><span class="tag">Secs4Net</span><span class="tag">HSMS</span><span class="tag">Blazor WebAssembly</span><span class="tag">xUnit</span></div></section>
+        <section>
+            <h2 data-en="Project scope" data-zh="專案範圍">Project scope</h2>
+            <div class="grid">
+                <article class="panel">
+                    <h3 data-en="Protocol exploration" data-zh="協定探索">Protocol exploration</h3>
+                    <p data-en="Study SECS message structure, stream/function pairs, HSMS communication concepts, and the S1F13/S1F14 establish-communications exchange." data-zh="研究 SECS 訊息結構、Stream/Function、HSMS 通訊概念，以及 S1F13/S1F14 建立通訊流程。">Study SECS message structure, stream/function pairs, HSMS communication concepts, and the S1F13/S1F14 establish-communications exchange.</p>
+                </article>
+                <article class="panel">
+                    <h3 data-en="C# / .NET implementation" data-zh="C# / .NET 實作">C# / .NET implementation</h3>
+                    <p data-en="Use .NET 8 and Secs4Net to explore protocol-oriented components, state models, and testable code." data-zh="使用 .NET 8 與 Secs4Net 探索協定導向元件、狀態模型與可測試程式碼。">Use .NET 8 and Secs4Net to explore protocol-oriented components, state models, and testable code.</p>
+                </article>
+                <article class="panel">
+                    <h3 data-en="Blazor interface prototype" data-zh="Blazor 介面原型">Blazor interface prototype</h3>
+                    <p data-en="A browser UI prototype for viewing equipment status and message-flow concepts." data-zh="用於呈現設備狀態與訊息流程概念的瀏覽器介面原型。">A browser UI prototype for viewing equipment status and message-flow concepts.</p>
+                </article>
+                <article class="panel">
+                    <h3 data-en="Engineering workflow" data-zh="工程開發流程">Engineering workflow</h3>
+                    <p data-en="The repository includes xUnit tests, GitHub Actions workflows, CodeQL, and requirements/design/task specifications." data-zh="Repository 包含 xUnit 測試、GitHub Actions Workflow、CodeQL，以及需求、設計與任務規格文件。">The repository includes xUnit tests, GitHub Actions workflows, CodeQL, and requirements/design/task specifications.</p>
+                </article>
+            </div>
+            <div class="stack"><span class="tag">C# 12</span><span class="tag">.NET 8</span><span class="tag">Secs4Net</span><span class="tag">HSMS</span><span class="tag">Blazor WebAssembly</span><span class="tag">xUnit</span></div>
+        </section>
 
-<section><h2 data-en="Architecture at a glance" data-zh="架構概覽">Architecture at a glance</h2>
-<pre>SecsGemLab
+        <section>
+            <h2 data-en="Architecture at a glance" data-zh="架構概覽">Architecture at a glance</h2>
+            <pre>SecsGemLab
 ├── src/
 │   ├── SecsGemLab.Console/   # Protocol experiments with Secs4Net
 │   └── SecsGemLab.Web/       # Blazor WebAssembly UI prototype
@@ -51,24 +289,46 @@ footer{border-top:1px solid var(--line);padding:23px 0 32px;color:var(--muted);f
 ├── specs/
 │   └── secsgem-roadmap/      # Requirements, design, tasks
 └── .github/workflows/        # CI and code analysis</pre>
-<p class="muted" style="font-size:13px" data-en="The repository's roadmap tracks protocol foundations, data collection, equipment operation, material/job concepts, and industrial security." data-zh="Repository 的開發路線涵蓋協定基礎、資料收集、設備操作、物料／工作管理概念與工業資安。">The repository's roadmap tracks protocol foundations, data collection, equipment operation, material/job concepts, and industrial security.</p></section>
+            <p class="muted" style="font-size:13px" data-en="The repository's roadmap tracks protocol foundations, data collection, equipment operation, material/job concepts, and industrial security." data-zh="Repository 的開發路線涵蓋協定基礎、資料收集、設備操作、物料／工作管理概念與工業資安。">The repository's roadmap tracks protocol foundations, data collection, equipment operation, material/job concepts, and industrial security.</p>
+        </section>
 
-<section><h2 data-en="Implementation honesty" data-zh="目前實作狀態說明">Implementation honesty</h2>
-<div class="notice" data-en="The current Blazor UI uses an in-memory HsmsSimulationService. Its Connect/Disconnect and message actions simulate local state transitions; they do not establish a real HSMS TCP session or communicate with factory equipment. This project is an educational prototype, not a production-ready equipment interface or a claim of SEMI conformance." data-zh="目前 Blazor UI 使用記憶體內的 HsmsSimulationService。Connect／Disconnect 與訊息操作只模擬本機狀態轉換，並未建立真正的 HSMS TCP Session，也沒有連接工廠設備。本專案是學習原型，不是可投入產線的設備介面，也不代表已符合 SEMI 標準認證。">The current Blazor UI uses an in-memory HsmsSimulationService. Its Connect/Disconnect and message actions simulate local state transitions; they do not establish a real HSMS TCP session or communicate with factory equipment. This project is an educational prototype, not a production-ready equipment interface or a claim of SEMI conformance.</div>
-</section>
+        <section>
+            <h2 data-en="Implementation honesty" data-zh="目前實作狀態說明">Implementation honesty</h2>
+            <div class="notice" data-en="The current Blazor UI uses an in-memory HsmsSimulationService. Its Connect/Disconnect and message actions simulate local state transitions; they do not establish a real HSMS TCP session or communicate with factory equipment. This project is an educational prototype, not a production-ready equipment interface or a claim of SEMI conformance." data-zh="目前 Blazor UI 使用記憶體內的 HsmsSimulationService。Connect／Disconnect 與訊息操作只模擬本機狀態轉換，並未建立真正的 HSMS TCP Session，也沒有連接工廠設備。本專案是學習原型，不是可投入產線的設備介面，也不代表已符合 SEMI 標準認證。">The current Blazor UI uses an in-memory HsmsSimulationService. Its Connect/Disconnect and message actions simulate local state transitions; they do not establish a real HSMS TCP session or communicate with factory equipment. This project is an educational prototype, not a production-ready equipment interface or a claim of SEMI conformance.</div>
+        </section>
 
-<section><h2 data-en="Next engineering milestones" data-zh="接下來的工程里程碑">Next engineering milestones</h2><div class="grid">
-<article class="panel"><h3>01 · Protocol foundation</h3><p data-en="Message handling, communication state transitions, timer behavior, and error handling." data-zh="訊息處理、通訊狀態轉換、計時器行為與錯誤處理。">Message handling, communication state transitions, timer behavior, and error handling.</p></article>
-<article class="panel"><h3>02 · Data collection</h3><p data-en="Status variables, equipment constants, reports, collection events, and trace." data-zh="狀態變數、設備常數、報表、收集事件與追蹤資料。">Status variables, equipment constants, reports, collection events, and trace.</p></article>
-<article class="panel"><h3>03 · Equipment operation</h3><p data-en="Remote commands, recipes, alarms, terminal services, and spooling." data-zh="遠端命令、Recipe、警報、終端服務與 Spooling。">Remote commands, recipes, alarms, terminal services, and spooling.</p></article>
-<article class="panel"><h3>04 · Industrial security</h3><p data-en="Input limits, connection controls, audit records, authorization, and transport security." data-zh="輸入限制、連線控管、稽核紀錄、授權與傳輸安全。">Input limits, connection controls, audit records, authorization, and transport security.</p></article>
-</div><p class="muted" style="font-size:13px;margin-top:14px" data-en="Milestone status and completion criteria are maintained in the repository task checklist." data-zh="各里程碑的狀態與完成條件，以 Repository 中的任務清單為準。">Milestone status and completion criteria are maintained in the repository task checklist.</p><a href="https://github.com/Ya-wenWu/SecsGemLab/blob/main/specs/secsgem-roadmap/tasks.md" target="_blank" rel="noopener noreferrer" data-en="Read the implementation checklist ↗" data-zh="查看實作任務清單 ↗">Read the implementation checklist ↗</a></section>
-</main>
-<footer><div class="wrap foot"><span>© <span id="year"></span> Ya-wen Wu</span><span data-en="Built with curiosity. Updated as I learn." data-zh="保持好奇，持續更新。">Built with curiosity. Updated as I learn.</span></div></footer>
-<script>
-const btn=document.getElementById('lang');let lang='en';
-btn.addEventListener('click',()=>{lang=lang==='en'?'zh':'en';document.documentElement.lang=lang==='zh'?'zh-Hant':'en';document.querySelectorAll('[data-en][data-zh]').forEach(el=>el.textContent=el.dataset[lang]);btn.textContent=lang==='en'?'中文':'English';btn.setAttribute('aria-label',lang==='en'?'Switch to Chinese':'Switch to English')});
-document.getElementById('year').textContent=new Date().getFullYear();
-</script>
-<script src="../../js/snowfall.js" defer></script>
-</body></html>
+        <section>
+            <h2 data-en="Next engineering milestones" data-zh="接下來的工程里程碑">Next engineering milestones</h2>
+            <div class="grid">
+                <article class="panel">
+                    <h3>01 · Protocol foundation</h3>
+                    <p data-en="Message handling, communication state transitions, timer behavior, and error handling." data-zh="訊息處理、通訊狀態轉換、計時器行為與錯誤處理。">Message handling, communication state transitions, timer behavior, and error handling.</p>
+                </article>
+                <article class="panel">
+                    <h3>02 · Data collection</h3>
+                    <p data-en="Status variables, equipment constants, reports, collection events, and trace." data-zh="狀態變數、設備常數、報表、收集事件與追蹤資料。">Status variables, equipment constants, reports, collection events, and trace.</p>
+                </article>
+                <article class="panel">
+                    <h3>03 · Equipment operation</h3>
+                    <p data-en="Remote commands, recipes, alarms, terminal services, and spooling." data-zh="遠端命令、Recipe、警報、終端服務與 Spooling。">Remote commands, recipes, alarms, terminal services, and spooling.</p>
+                </article>
+                <article class="panel">
+                    <h3>04 · Industrial security</h3>
+                    <p data-en="Input limits, connection controls, audit records, authorization, and transport security." data-zh="輸入限制、連線控管、稽核紀錄、授權與傳輸安全。">Input limits, connection controls, audit records, authorization, and transport security.</p>
+                </article>
+            </div>
+            <p class="muted" style="font-size:13px;margin-top:14px" data-en="Milestone status and completion criteria are maintained in the repository task checklist." data-zh="各里程碑的狀態與完成條件，以 Repository 中的任務清單為準。">Milestone status and completion criteria are maintained in the repository task checklist.</p><a href="https://github.com/Ya-wenWu/SecsGemLab/blob/main/specs/secsgem-roadmap/tasks.md" target="_blank" rel="noopener noreferrer" data-en="Read the implementation checklist ↗" data-zh="查看實作任務清單 ↗">Read the implementation checklist ↗</a>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap foot"><span>© <span id="year"></span> Ya-wen Wu</span><span data-en="Built with curiosity. Updated as I learn." data-zh="保持好奇，持續更新。">Built with curiosity. Updated as I learn.</span></div>
+    </footer>
+    <script>
+        const btn = document.getElementById('lang'); let lang = 'en';
+        btn.addEventListener('click', () => { lang = lang === 'en' ? 'zh' : 'en'; document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en'; document.querySelectorAll('[data-en][data-zh]').forEach(el => el.textContent = el.dataset[lang]); btn.textContent = lang === 'en' ? '中文' : 'English'; btn.setAttribute('aria-label', lang === 'en' ? 'Switch to Chinese' : 'Switch to English') });
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+    <script src="../../js/snowfall.js" defer></script>
+</body>
+
+</html>

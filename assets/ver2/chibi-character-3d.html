@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>3D Chibi Character</title>
+    <title></title>
     <script type="importmap">
     {
       "imports": {
@@ -147,17 +147,17 @@
 
 <body>
     <div id="stage" aria-label="可互動的 3D Q 版人偶">
-        <!-- <div id="status">3D CHARACTER · IDLE</div> -->
+        <div id="status"></div>
         <div id="actions" aria-label="角色動作">
-            <button data-action="idle" aria-pressed="true">待機</button>
-            <button data-action="walk" aria-pressed="false">走路</button>
+            <button data-action="idle" aria-pressed="false">待機</button>
+            <button data-action="walk" aria-pressed="true">走路</button>
             <button data-action="wave" aria-pressed="false">揮手</button>
             <button data-action="jump" aria-pressed="false">跳躍</button>
             <button data-action="turn" aria-pressed="false">轉頭</button>
         </div>
         <div id="fallback">
             3D 模組載入失敗。<br>
-            <a href="./chibi-character.html">切換回原版人偶</a>
+            <a href="../chibi-character-3d.html">切換回原版人偶</a>
         </div>
     </div>
     <script type="module">
@@ -174,14 +174,23 @@
             camera.position.set(0, 1.88, 6.5);
             camera.lookAt(0, 1.62, 0);
 
-            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'default' });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
             renderer.outputColorSpace = THREE.SRGBColorSpace;
             renderer.shadowMap.enabled = true;
             renderer.shadowMap.type = THREE.PCFSoftShadowMap;
             renderer.toneMapping = THREE.ACESFilmicToneMapping;
             renderer.toneMappingExposure = 1.08;
             stage.prepend(renderer.domElement);
+
+            renderer.domElement.addEventListener('webglcontextlost', e => {
+                e.preventDefault();
+                renderer.setAnimationLoop(null);
+            }, false);
+            renderer.domElement.addEventListener('webglcontextrestored', () => {
+                if (!reduced) renderer.setAnimationLoop(animate);
+                else renderer.render(scene, camera);
+            }, false);
 
             // Procedural pastel studio reflection environment (zero extra network fetch!)
             try {
@@ -212,7 +221,13 @@
             const key = new THREE.DirectionalLight(0xfff5e8, 1.85);
             key.position.set(-2.8, 5.8, 5.4);
             key.castShadow = true;
-            key.shadow.mapSize.set(1024, 1024);
+            key.shadow.mapSize.set(512, 512);
+            key.shadow.camera.left = -2.5;
+            key.shadow.camera.right = 2.5;
+            key.shadow.camera.top = 3.8;
+            key.shadow.camera.bottom = -1.2;
+            key.shadow.camera.near = 1;
+            key.shadow.camera.far = 16;
             key.shadow.bias = -0.0005;
             key.shadow.normalBias = 0.02;
             scene.add(key);
@@ -764,8 +779,8 @@
                     transparent: isScalp, depthWrite: !isScalp, alphaTest: isScalp ? 0.02 : 0.45,
                     polygonOffset: isScalp, polygonOffsetFactor: isScalp ? -1 : 0
                 });
-                obj.castShadow = !isScalp;
-                obj.receiveShadow = true;
+                obj.castShadow = false;
+                obj.receiveShadow = false;
                 if (showOutlines && !isScalp) {
                     obj.add(new THREE.Mesh(obj.geometry, mats.outlineThin));
                 }
@@ -868,16 +883,19 @@
                 return sp;
             });
 
-            let action = 'idle', actionStart = 0, dragging = false, pointerX = 0, targetRot = 0, manualRot = 0;
-            const clock = new THREE.Clock();
+            let action = 'walk', actionStart = 0, dragging = false, pointerX = 0, targetRot = 0, manualRot = 0;
+            let lastNow = performance.now(), elapsed = 0;
 
             function setAction(next) {
                 action = next;
-                actionStart = clock.elapsedTime;
+                actionStart = elapsed;
                 status.textContent = '3D CHARACTER · ' + next.toUpperCase();
                 document.querySelectorAll('#actions button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.action === next)));
             }
-            document.querySelectorAll('#actions button').forEach(b => b.addEventListener('click', () => setAction(b.dataset.action)));
+            document.querySelectorAll('#actions button').forEach(b => b.addEventListener('click', e => {
+                e.preventDefault();
+                setAction(b.dataset.action);
+            }));
 
             renderer.domElement.addEventListener('pointerdown', e => {
                 dragging = true; pointerX = e.clientX;
@@ -900,62 +918,70 @@
             new ResizeObserver(resize).observe(stage);
             resize();
 
-            function animate() {
-                const dt = Math.min(clock.getDelta(), 0.04), t = clock.elapsedTime, local = t - actionStart, s = reduced ? 0 : 1;
-                root.rotation.y = THREE.MathUtils.damp(root.rotation.y, manualRot + targetRot, 6, dt);
+            function animate(now) {
+                try {
+                    const ts = typeof now === 'number' ? now : performance.now();
+                    const dt = Math.min(Math.max((ts - lastNow) / 1000, 0), 0.05);
+                    lastNow = ts;
+                    elapsed += dt;
+                    const t = elapsed, local = Math.max(0, t - actionStart), s = reduced ? 0 : 1;
+                    root.rotation.y = THREE.MathUtils.damp(root.rotation.y, manualRot + targetRot, 6, dt);
 
-                let by = BASE_BODY_Y + Math.sin(t * 2.3) * 0.022 * s;
-                let bz = Math.sin(t * 1.15) * 0.016 * s;
-                let hy = BASE_HEAD_Y + Math.sin(t * 2.3 - 0.35) * 0.026 * s;
-                let hry = Math.sin(t * 0.72) * 0.08 * s;
-                let hrz = Math.sin(t * 0.95) * 0.028 * s;
-                let lax = Math.sin(t * 1.8) * 0.03 * s, laz = 0.04 + Math.sin(t * 1.45) * 0.025 * s;
-                let rax = Math.sin(t * 1.8 + 1.4) * 0.03 * s, raz = -0.04 + Math.sin(t * 1.45 + 1.2) * 0.025 * s;
-                let llx = 0, rlx = 0, rrz = 0;
+                    let by = BASE_BODY_Y + Math.sin(t * 2.3) * 0.022 * s;
+                    let bz = Math.sin(t * 1.15) * 0.016 * s;
+                    let hy = BASE_HEAD_Y + Math.sin(t * 2.3 - 0.35) * 0.026 * s;
+                    let hry = Math.sin(t * 0.72) * 0.08 * s;
+                    let hrz = Math.sin(t * 0.95) * 0.028 * s;
+                    let lax = Math.sin(t * 1.8) * 0.03 * s, laz = 0.04 + Math.sin(t * 1.45) * 0.025 * s;
+                    let rax = Math.sin(t * 1.8 + 1.4) * 0.03 * s, raz = -0.04 + Math.sin(t * 1.45 + 1.2) * 0.025 * s;
+                    let llx = 0, rlx = 0, rrz = 0;
 
-                if (action === 'walk') {
-                    const c = t * 7.8;
-                    llx = Math.sin(c) * 0.44; rlx = Math.sin(c + Math.PI) * 0.44;
-                    lax = Math.sin(c + Math.PI) * 0.32; rax = Math.sin(c) * 0.32;
-                    by = BASE_BODY_Y + Math.abs(Math.sin(c)) * 0.085;
-                    hy = BASE_HEAD_Y + Math.abs(Math.sin(c - 0.25)) * 0.095;
-                    bz = Math.sin(c) * 0.045;
-                } else if (action === 'wave') {
-                    laz = 1.05 + Math.sin(local * 9.5) * 0.26; lax = -0.30; hrz = -0.09; hry = 0.14;
-                    if (local > 3.2) setAction('idle');
-                } else if (action === 'jump') {
-                    const p = Math.min(local / 1.12, 1), lift = Math.sin(p * Math.PI) * 0.66;
-                    by = BASE_BODY_Y + lift; hy = BASE_HEAD_Y + lift * 1.04;
-                    laz = 0.45 * Math.sin(p * Math.PI); raz = -0.45 * Math.sin(p * Math.PI);
-                    llx = -0.28 * Math.sin(p * Math.PI); rlx = 0.22 * Math.sin(p * Math.PI);
-                    rrz = Math.sin(p * Math.PI) * -0.05;
-                    if (local > 1.18) setAction('idle');
-                } else if (action === 'turn') {
-                    const p = Math.min(local / 2.6, 1);
-                    hry = Math.sin(p * Math.PI * 2) * 0.68; hrz = Math.sin(p * Math.PI * 2) * 0.08;
-                    if (local > 2.7) setAction('idle');
+                    if (action === 'walk') {
+                        const c = t * 7.8;
+                        llx = Math.sin(c) * 0.44; rlx = Math.sin(c + Math.PI) * 0.44;
+                        lax = Math.sin(c + Math.PI) * 0.32; rax = Math.sin(c) * 0.32;
+                        by = BASE_BODY_Y + Math.abs(Math.sin(c)) * 0.085;
+                        hy = BASE_HEAD_Y + Math.abs(Math.sin(c - 0.25)) * 0.095;
+                        bz = Math.sin(c) * 0.045;
+                    } else if (action === 'wave') {
+                        laz = 1.05 + Math.sin(local * 9.5) * 0.26; lax = -0.30; hrz = -0.09; hry = 0.14;
+                        if (local > 3.2) setAction('walk');
+                    } else if (action === 'jump') {
+                        const p = Math.min(local / 1.12, 1), lift = Math.sin(p * Math.PI) * 0.52;
+                        by = BASE_BODY_Y + lift; hy = BASE_HEAD_Y + lift * 1.04;
+                        laz = 0.45 * Math.sin(p * Math.PI); raz = -0.45 * Math.sin(p * Math.PI);
+                        llx = -0.28 * Math.sin(p * Math.PI); rlx = 0.22 * Math.sin(p * Math.PI);
+                        rrz = Math.sin(p * Math.PI) * -0.05;
+                        if (local > 1.18) setAction('walk');
+                    } else if (action === 'turn') {
+                        const p = Math.min(local / 2.6, 1);
+                        hry = Math.sin(p * Math.PI * 2) * 0.68; hrz = Math.sin(p * Math.PI * 2) * 0.08;
+                        if (local > 2.7) setAction('walk');
+                    }
+
+                    body.position.y = THREE.MathUtils.damp(body.position.y, by, 12, dt);
+                    body.rotation.z = THREE.MathUtils.damp(body.rotation.z, bz, 12, dt);
+                    head.position.y = THREE.MathUtils.damp(head.position.y, hy, 12, dt);
+                    head.rotation.y = THREE.MathUtils.damp(head.rotation.y, hry, 12, dt);
+                    head.rotation.z = THREE.MathUtils.damp(head.rotation.z, hrz, 12, dt);
+                    leftArm.rotation.x = THREE.MathUtils.damp(leftArm.rotation.x, lax, 12, dt);
+                    leftArm.rotation.z = THREE.MathUtils.damp(leftArm.rotation.z, laz, 12, dt);
+                    rightArm.rotation.x = THREE.MathUtils.damp(rightArm.rotation.x, rax, 12, dt);
+                    rightArm.rotation.z = THREE.MathUtils.damp(rightArm.rotation.z, raz, 12, dt);
+                    legs[0].rotation.x = THREE.MathUtils.damp(legs[0].rotation.x, rlx, 12, dt);
+                    legs[1].rotation.x = THREE.MathUtils.damp(legs[1].rotation.x, llx, 12, dt);
+                    root.rotation.z = THREE.MathUtils.damp(root.rotation.z, rrz, 12, dt);
+
+                    shadow.scale.setScalar(Math.max(0.58, 1 - (body.position.y - BASE_BODY_Y) * 0.45));
+                    sparkles.forEach((sp, i) => {
+                        sp.position.y = sp.userData.baseY + Math.sin(t * 2.1 + i * 1.3) * 0.055 * s;
+                        sp.rotation.y = t * (0.9 + i * 0.12) * s;
+                        sp.scale.setScalar(sp.userData.baseScale * (0.86 + Math.sin(t * 3.4 + i * 1.7) * 0.18 * s));
+                    });
+                    renderer.render(scene, camera);
+                } catch (err) {
+                    console.warn('Frame render warning:', err);
                 }
-
-                body.position.y = THREE.MathUtils.damp(body.position.y, by, 12, dt);
-                body.rotation.z = THREE.MathUtils.damp(body.rotation.z, bz, 12, dt);
-                head.position.y = THREE.MathUtils.damp(head.position.y, hy, 12, dt);
-                head.rotation.y = THREE.MathUtils.damp(head.rotation.y, hry, 12, dt);
-                head.rotation.z = THREE.MathUtils.damp(head.rotation.z, hrz, 12, dt);
-                leftArm.rotation.x = THREE.MathUtils.damp(leftArm.rotation.x, lax, 12, dt);
-                leftArm.rotation.z = THREE.MathUtils.damp(leftArm.rotation.z, laz, 12, dt);
-                rightArm.rotation.x = THREE.MathUtils.damp(rightArm.rotation.x, rax, 12, dt);
-                rightArm.rotation.z = THREE.MathUtils.damp(rightArm.rotation.z, raz, 12, dt);
-                legs[0].rotation.x = THREE.MathUtils.damp(legs[0].rotation.x, rlx, 12, dt);
-                legs[1].rotation.x = THREE.MathUtils.damp(legs[1].rotation.x, llx, 12, dt);
-                root.rotation.z = THREE.MathUtils.damp(root.rotation.z, rrz, 12, dt);
-
-                shadow.scale.setScalar(Math.max(0.58, 1 - (body.position.y - BASE_BODY_Y) * 0.45));
-                sparkles.forEach((sp, i) => {
-                    sp.position.y = sp.userData.baseY + Math.sin(t * 2.1 + i * 1.3) * 0.055 * s;
-                    sp.rotation.y = t * (0.9 + i * 0.12) * s;
-                    sp.scale.setScalar(sp.userData.baseScale * (0.86 + Math.sin(t * 3.4 + i * 1.7) * 0.18 * s));
-                });
-                renderer.render(scene, camera);
             }
 
             if (reduced) { setAction('idle'); renderer.render(scene, camera); }

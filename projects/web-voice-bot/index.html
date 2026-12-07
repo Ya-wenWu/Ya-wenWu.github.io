@@ -1,61 +1,97 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4f6f8">
-<meta name="description" content="Web Voice Bot — a browser-based voice assistant project by Ya-wen Wu.">
-<title>Web Voice Bot — Ya-wen Wu</title>
-<link rel="stylesheet" href="./css/style.css">
-<link rel="stylesheet" href="../../css/snowfall.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f6f8">
+  <meta name="description" content="Web Voice Bot — a browser-based voice assistant project by Ya-wen Wu.">
+  <title>Web Voice Bot — Ya-wen Wu</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="../../css/snowfall.css">
 </head>
+
 <body>
-<div class="snowfall" id="snowfall" aria-hidden="true"></div>
-<header><div class="wrap nav"><a class="brand" href="../../">YA-WEN / ENGINEERING</a><div class="navright"><a href="../../#projects" data-en="All projects" data-zh="所有專案">All projects</a><button id="lang" type="button">中文</button></div></div></header>
-<main class="wrap">
-<div class="eyebrow" data-en="Selected project · Voice interface" data-zh="作品展示 · 語音介面">Selected project · Voice interface</div>
-<h1>Web Voice Bot</h1>
-<p class="lead" data-en="A browser-based voice assistant interface exploring conversational AI, microphone input, multi-turn context, and audio processing across Windows and Linux." data-zh="以瀏覽器操作的語音助理介面，探索對話式 AI、麥克風輸入、多輪對話，以及 Windows 與 Linux 環境中的音訊處理。">A browser-based voice assistant interface exploring conversational AI, microphone input, multi-turn context, and audio processing across Windows and Linux.</p>
-<div class="actions">
-  <a href="../../#projects" data-en="← Back to portfolio" data-zh="← 返回個人網站">← Back to portfolio</a>
-  <a href="https://github.com/Ya-wenWu" target="_blank" rel="noopener noreferrer" data-en="GitHub profile ↗" data-zh="GitHub 個人頁面 ↗">GitHub profile ↗</a>
-</div>
+  <div class="snowfall" id="snowfall" aria-hidden="true"></div>
+  <header>
+    <div class="wrap nav"><a class="brand" href="../../">YA-WEN / ENGINEERING</a>
+      <div class="navright"><a href="../../#projects" data-en="All projects" data-zh="所有專案">All projects</a><button id="lang" type="button">中文</button></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="eyebrow" data-en="Selected project · Voice interface" data-zh="作品展示 · 語音介面">Selected project · Voice interface</div>
+    <h1>Web Voice Bot</h1>
+    <p class="lead" data-en="A browser-based voice assistant interface exploring conversational AI, microphone input, multi-turn context, and audio processing across Windows and Linux." data-zh="以瀏覽器操作的語音助理介面，探索對話式 AI、麥克風輸入、多輪對話，以及 Windows 與 Linux 環境中的音訊處理。">A browser-based voice assistant interface exploring conversational AI, microphone input, multi-turn context, and audio processing across Windows and Linux.</p>
+    <div class="actions">
+      <a href="../../#projects" data-en="← Back to portfolio" data-zh="← 返回個人網站">← Back to portfolio</a>
+      <a href="https://github.com/Ya-wenWu" target="_blank" rel="noopener noreferrer" data-en="GitHub profile ↗" data-zh="GitHub 個人頁面 ↗">GitHub profile ↗</a>
+    </div>
 
-<figure class="preview">
-  <img src="../../assets/web-voice-bot-ui.svg" alt="Static visual reconstruction of the Web Voice Bot interface">
-    <figcaption class="caption" data-en="Static interface illustration recreated from the project screenshot. Controls are visual only; this page does not connect to the voice service." data-zh="依照專案截圖重繪的靜態介面示意。畫面控制項僅供視覺展示，本頁不會連接語音服務。">
-      Static interface illustration recreated from the project screenshot. Controls are visual only; this page does not connect to the voice service.
-    </figcaption>
-  <img src="../../assets/webvoicebot-using-gemini-live.png" alt="eBPF Getting Started certificate" loading="lazy" decoding="async">
-    <figcaption class="caption" data-en="" data-zh=""></figcaption>
-  <img src="../../assets/webvoicebot-leetcode-practice-page.png" alt="eBPF Getting Started certificate" loading="lazy" decoding="async">
-    <figcaption class="caption" data-en="" data-zh=""></figcaption>
-</figure>
+    <figure class="preview">
+      <img src="../../assets/web-voice-bot-ui.svg" alt="Static visual reconstruction of the Web Voice Bot interface">
+      <figcaption class="caption" data-en="Static interface illustration recreated from the project screenshot. Controls are visual only; this page does not connect to the voice service." data-zh="依照專案截圖重繪的靜態介面示意。畫面控制項僅供視覺展示，本頁不會連接語音服務。">
+        Static interface illustration recreated from the project screenshot. Controls are visual only; this page does not connect to the voice service.
+      </figcaption>
+      <img src="../../assets/webvoicebot-using-gemini-live.png" alt="eBPF Getting Started certificate" loading="lazy" decoding="async">
+      <figcaption class="caption" data-en="" data-zh=""></figcaption>
+      <img src="../../assets/webvoicebot-leetcode-practice-page.png" alt="eBPF Getting Started certificate" loading="lazy" decoding="async">
+      <figcaption class="caption" data-en="" data-zh=""></figcaption>
+    </figure>
 
-<section><h2 data-en="Overview" data-zh="專案概述">Overview</h2><div class="cols">
-<div><p data-en="Web Voice Bot brings voice interaction into a browser-based interface. The project combines a Python voice-processing core with a conversational model and an audio output pipeline. The screenshot shows a browser UI with model selection, microphone selection, voice/text modes, chat controls, and a local-session information panel." data-zh="Web Voice Bot 將語音互動整合到瀏覽器介面。專案以 Python 語音處理核心串接對話模型與音訊輸出流程。截圖中可見模型選擇、麥克風選擇、語音／文字模式、聊天控制項，以及本機工作階段資訊區。">Web Voice Bot brings voice interaction into a browser-based interface. The project combines a Python voice-processing core with a conversational model and an audio output pipeline. The screenshot shows a browser UI with model selection, microphone selection, voice/text modes, chat controls, and a local-session information panel.</p>
-<p class="muted" data-en="This page documents the interface and technologies shown in the project. It is a static portfolio page, not a hosted interactive demo." data-zh="本頁記錄專案畫面與其中呈現的技術。這是靜態作品集頁面，不是部署中的互動 Demo。">This page documents the interface and technologies shown in the project. It is a static portfolio page, not a hosted interactive demo.</p></div>
-<aside class="panel"><h3 data-en="Technology areas" data-zh="技術範圍">Technology areas</h3><div class="stack"><span class="tag">Python voice core</span><span class="tag">Gemini 3.1 Flash Lite</span><span class="tag">Edge-TTS</span><span class="tag">FFmpeg</span><span class="tag">Windows 11</span><span class="tag">Linux</span></div></aside>
-</div></section>
+    <section>
+      <h2 data-en="Overview" data-zh="專案概述">Overview</h2>
+      <div class="cols">
+        <div>
+          <p data-en="Web Voice Bot brings voice interaction into a browser-based interface. The project combines a Python voice-processing core with a conversational model and an audio output pipeline. The screenshot shows a browser UI with model selection, microphone selection, voice/text modes, chat controls, and a local-session information panel." data-zh="Web Voice Bot 將語音互動整合到瀏覽器介面。專案以 Python 語音處理核心串接對話模型與音訊輸出流程。截圖中可見模型選擇、麥克風選擇、語音／文字模式、聊天控制項，以及本機工作階段資訊區。">Web Voice Bot brings voice interaction into a browser-based interface. The project combines a Python voice-processing core with a conversational model and an audio output pipeline. The screenshot shows a browser UI with model selection, microphone selection, voice/text modes, chat controls, and a local-session information panel.</p>
+          <p class="muted" data-en="This page documents the interface and technologies shown in the project. It is a static portfolio page, not a hosted interactive demo." data-zh="本頁記錄專案畫面與其中呈現的技術。這是靜態作品集頁面，不是部署中的互動 Demo。">This page documents the interface and technologies shown in the project. It is a static portfolio page, not a hosted interactive demo.</p>
+        </div>
+        <aside class="panel">
+          <h3 data-en="Technology areas" data-zh="技術範圍">Technology areas</h3>
+          <div class="stack"><span class="tag">Python voice core</span><span class="tag">Gemini 3.1 Flash Lite</span><span class="tag">Edge-TTS</span><span class="tag">FFmpeg</span><span class="tag">Windows 11</span><span class="tag">Linux</span></div>
+        </aside>
+      </div>
+    </section>
 
-<section><h2 data-en="System flow" data-zh="系統流程">System flow</h2><div class="flow">
-<article><h3>01 · Browser UI</h3><p data-en="Microphone selection, voice/text mode, chat input, and conversation controls." data-zh="麥克風選擇、語音／文字模式、聊天輸入與對話控制。">Microphone selection, voice/text mode, chat input, and conversation controls.</p></article>
-<article><h3>02 · Python voice core</h3><p data-en="Microphone speech recognition and multi-turn conversation context." data-zh="麥克風語音辨識與多輪對話脈絡處理。">Microphone speech recognition and multi-turn conversation context.</p></article>
-<article><h3>03 · AI & audio output</h3><p data-en="Gemini conversation model, Edge-TTS speech output, and FFmpeg audio processing." data-zh="Gemini 對話模型、Edge-TTS 語音輸出與 FFmpeg 音訊處理。">Gemini conversation model, Edge-TTS speech output, and FFmpeg audio processing.</p></article>
-</div></section>
+    <section>
+      <h2 data-en="System flow" data-zh="系統流程">System flow</h2>
+      <div class="flow">
+        <article>
+          <h3>01 · Browser UI</h3>
+          <p data-en="Microphone selection, voice/text mode, chat input, and conversation controls." data-zh="麥克風選擇、語音／文字模式、聊天輸入與對話控制。">Microphone selection, voice/text mode, chat input, and conversation controls.</p>
+        </article>
+        <article>
+          <h3>02 · Python voice core</h3>
+          <p data-en="Microphone speech recognition and multi-turn conversation context." data-zh="麥克風語音辨識與多輪對話脈絡處理。">Microphone speech recognition and multi-turn conversation context.</p>
+        </article>
+        <article>
+          <h3>03 · AI & audio output</h3>
+          <p data-en="Gemini conversation model, Edge-TTS speech output, and FFmpeg audio processing." data-zh="Gemini 對話模型、Edge-TTS 語音輸出與 FFmpeg 音訊處理。">Gemini conversation model, Edge-TTS speech output, and FFmpeg audio processing.</p>
+        </article>
+      </div>
+    </section>
 
-<section><h2 data-en="Implementation notes" data-zh="實作紀錄">Implementation notes</h2><div class="panel"><ul>
-<li data-en="Designed for browser access without requiring a Telegram bot or BotFather token." data-zh="設計為可直接透過瀏覽器使用，不需要 Telegram Bot 或 BotFather Token。">Designed for browser access without requiring a Telegram bot or BotFather token.</li>
-<li data-en="The interface indicates support for Windows 11 and Linux environments." data-zh="介面說明支援 Windows 11 與 Linux 環境。">The interface indicates support for Windows 11 and Linux environments.</li>
-<li data-en="The displayed Python voice core includes microphone recognition, multi-turn context, Edge-TTS, and FFmpeg configured with one thread." data-zh="畫面所列的 Python 語音核心包含麥克風辨識、多輪對話、Edge-TTS，以及設定單一執行緒的 FFmpeg。">The displayed Python voice core includes microphone recognition, multi-turn context, Edge-TTS, and FFmpeg configured with one thread.</li>
-<li data-en="The screenshot describes conversation and voice diagnostics as stored on the local device rather than recorded by the server." data-zh="截圖說明對話與語音診斷紀錄儲存在本機設備端，而非由伺服器端記錄。">The screenshot describes conversation and voice diagnostics as stored on the local device rather than recorded by the server.</li>
-</ul></div></section>
-<div class="notice" data-en="Note: This showcase is intentionally static. It does not request microphone access, call Gemini, or expose credentials. The actual service and its availability are separate from this portfolio page." data-zh="注意：本展示頁刻意採用靜態呈現，不會要求麥克風權限、不會呼叫 Gemini，也不會暴露任何憑證。此作品集頁面與實際服務及其可用狀態彼此獨立。">Note: This showcase is intentionally static. It does not request microphone access, call Gemini, or expose credentials. The actual service and its availability are separate from this portfolio page.</div>
-</main>
-<footer><div class="wrap foot"><span>© <span id="year"></span> Ya-wen Wu</span><span data-en="Built with curiosity. Updated as I learn." data-zh="保持好奇，持續更新。">Built with curiosity. Updated as I learn.</span></div></footer>
-<script>
-const btn=document.getElementById('lang');let lang='en';
-btn.addEventListener('click',()=>{lang=lang==='en'?'zh':'en';document.documentElement.lang=lang==='zh'?'zh-Hant':'en';document.querySelectorAll('[data-en][data-zh]').forEach(el=>el.textContent=el.dataset[lang]);btn.textContent=lang==='en'?'中文':'English';btn.setAttribute('aria-label',lang==='en'?'Switch to Chinese':'Switch to English')});
-document.getElementById('year').textContent=new Date().getFullYear();
-</script>
-<script src="../../js/snowfall.js" defer></script>
-</body></html>
+    <section>
+      <h2 data-en="Implementation notes" data-zh="實作紀錄">Implementation notes</h2>
+      <div class="panel">
+        <ul>
+          <li data-en="Designed for browser access without requiring a Telegram bot or BotFather token." data-zh="設計為可直接透過瀏覽器使用，不需要 Telegram Bot 或 BotFather Token。">Designed for browser access without requiring a Telegram bot or BotFather token.</li>
+          <li data-en="The interface indicates support for Windows 11 and Linux environments." data-zh="介面說明支援 Windows 11 與 Linux 環境。">The interface indicates support for Windows 11 and Linux environments.</li>
+          <li data-en="The displayed Python voice core includes microphone recognition, multi-turn context, Edge-TTS, and FFmpeg configured with one thread." data-zh="畫面所列的 Python 語音核心包含麥克風辨識、多輪對話、Edge-TTS，以及設定單一執行緒的 FFmpeg。">The displayed Python voice core includes microphone recognition, multi-turn context, Edge-TTS, and FFmpeg configured with one thread.</li>
+          <li data-en="The screenshot describes conversation and voice diagnostics as stored on the local device rather than recorded by the server." data-zh="截圖說明對話與語音診斷紀錄儲存在本機設備端，而非由伺服器端記錄。">The screenshot describes conversation and voice diagnostics as stored on the local device rather than recorded by the server.</li>
+        </ul>
+      </div>
+    </section>
+    <div class="notice" data-en="Note: This showcase is intentionally static. It does not request microphone access, call Gemini, or expose credentials. The actual service and its availability are separate from this portfolio page." data-zh="注意：本展示頁刻意採用靜態呈現，不會要求麥克風權限、不會呼叫 Gemini，也不會暴露任何憑證。此作品集頁面與實際服務及其可用狀態彼此獨立。">Note: This showcase is intentionally static. It does not request microphone access, call Gemini, or expose credentials. The actual service and its availability are separate from this portfolio page.</div>
+  </main>
+  <footer>
+    <div class="wrap foot"><span>© <span id="year"></span> Ya-wen Wu</span><span data-en="Built with curiosity. Updated as I learn." data-zh="保持好奇，持續更新。">Built with curiosity. Updated as I learn.</span></div>
+  </footer>
+  <script>
+    const btn = document.getElementById('lang'); let lang = 'en';
+    btn.addEventListener('click', () => { lang = lang === 'en' ? 'zh' : 'en'; document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en'; document.querySelectorAll('[data-en][data-zh]').forEach(el => el.textContent = el.dataset[lang]); btn.textContent = lang === 'en' ? '中文' : 'English'; btn.setAttribute('aria-label', lang === 'en' ? 'Switch to Chinese' : 'Switch to English') });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="../../js/snowfall.js" defer></script>
+</body>
+
+</html>
