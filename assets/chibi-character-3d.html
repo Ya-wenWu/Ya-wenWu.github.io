@@ -163,7 +163,7 @@ try {
 
   function animate(){
     requestAnimationFrame(animate);
-    const t=clock.getElapsedTime(),dt=Math.min(clock.getDelta(),.04),local=t-actionStart;
+    const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime,local=t-actionStart;
     const reducedScale=reduced?0:1;
     character.rotation.y+=(manualRot+targetRot-character.rotation.y)*.045;
     head.rotation.y=Math.sin(t*.65)*.08;
@@ -193,7 +193,7 @@ try {
     sparkles.forEach((s,i)=>{s.rotation.y=t*(.7+i*.08);s.position.y=.7+(i%4)*.48+Math.sin(t*1.8+i)*.08*reducedScale;});
     renderer.render(scene,camera);
   }
-  if(reduced){setAction('idle');renderer.render(scene,camera);}else animate();
+  if(reduced){setAction('idle');renderer.render(scene,camera);}else renderer.setAnimationLoop(animate);
   window.addEventListener('resize',resize);
 } catch(error) {
   console.error('3D character failed to initialize:',error);
