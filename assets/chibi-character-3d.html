@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Chibi Character</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+body{font-family:Inter,"Noto Sans TC",system-ui,sans-serif}
+#stage{position:relative;width:100%;height:100%;min-height:410px;overflow:hidden;touch-action:pan-y}
+canvas{display:block;width:100%;height:100%;outline:none}
+#status{position:absolute;top:10px;left:50%;transform:translateX(-50%);padding:5px 10px;border:1px solid #e8e1d7;border-radius:999px;background:#ffffffc9;color:#51483f;font-size:10px;letter-spacing:.08em;white-space:nowrap;backdrop-filter:blur(8px)}
+#actions{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);display:flex;gap:5px;padding:5px;border:1px solid #e9e2d8;border-radius:999px;background:#ffffffd9;box-shadow:0 5px 18px #59432a12;backdrop-filter:blur(8px);max-width:calc(100% - 12px)}
+#actions button{border:0;border-radius:999px;background:transparent;color:#5b5148;padding:7px 9px;font:600 10px/1 system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+#actions button[aria-pressed=true]{background:#f4b52d;color:#342719}
+#actions button:focus-visible{outline:2px solid #8c6a34;outline-offset:2px}
+#fallback{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:24px;color:#554b40;font-size:13px}
+@media(max-width:390px){#actions{gap:1px}#actions button{padding:7px 7px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){#status{display:none}}
+</style>
+</head>
+<body>
+<div id="stage" aria-label="可互動的 3D Q 版人偶">
+<div id="status">3D CHARACTER · IDLE</div>
+<div id="actions" aria-label="角色動作">
+<button data-action="idle" aria-pressed="true">待機</button>
+<button data-action="walk" aria-pressed="false">走路</button>
+<button data-action="wave" aria-pressed="false">揮手</button>
+<button data-action="jump" aria-pressed="false">跳躍</button>
+<button data-action="turn" aria-pressed="false">轉頭</button>
+</div>
+<div id="fallback">3D 模組載入失敗。<br><a href="./chibi-character.html">切換回原版人偶</a></div>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+const stage=document.querySelector('#stage');
+const status=document.querySelector('#status');
+const fallback=document.querySelector('#fallback');
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+try {
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(32,1,.1,100);
+  camera.position.set(0,2.05,8.6);
+  camera.lookAt(0,1.65,0);
+
+  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.25;
+  stage.prepend(renderer.domElement);
+
+  scene.add(new THREE.HemisphereLight(0xfff4df,0x8c7462,2.0));
+  const key=new THREE.DirectionalLight(0xfff1d8,3.1);key.position.set(-3,6,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
+  const rim=new THREE.DirectionalLight(0xffc86a,1.5);rim.position.set(4,3,-4);scene.add(rim);
+  const fill=new THREE.PointLight(0xffffff,.7,12);fill.position.set(2,2,4);scene.add(fill);
+
+  const mat=(color,roughness=.72,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+  const skin=mat('#fff0df'), hair=mat('#503725'), hairHi=mat('#76563a'), hairDark=mat('#352316'), gold=mat('#f4ad24'), goldLight=mat('#ffd05a'), white=mat('#fffdf8'), dark=mat('#211c1a'), amber=mat('#b9792b'), pink=mat('#f5a0b2'), red=mat('#d93238'), green=mat('#28794a'), kraft=mat('#c9a875'), tie=mat('#555960'), black=mat('#242326');
+  const sphereGeo=new THREE.SphereGeometry(1,32,24);
+  function ball(parent,material,pos,scale,seg=32){const m=new THREE.Mesh(seg===32?sphereGeo:new THREE.SphereGeometry(1,seg,Math.max(12,seg-8)),material);m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
+  function capsule(parent,material,a,b,r,radial=16){const va=new THREE.Vector3(...a),vb=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(vb,va);const mesh=new THREE.Mesh(new THREE.CapsuleGeometry(r,Math.max(.01,d.length()-2*r),6,radial),material);mesh.position.copy(va).add(vb).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());mesh.castShadow=true;parent.add(mesh);return mesh;}
+  function group(parent,x=0,y=0,z=0){const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);return g;}
+
+  const character=group(scene);
+  const body=group(character,0,1.02,0);
+  const torso=ball(body,white,[0,.58,0],[.48,.62,.34]);
+  ball(body,gold,[0,.55,-.015],[.53,.61,.37]);
+  ball(body,white,[0,.62,.31],[.36,.47,.10]);
+  // Collar and tie
+  const collarL=ball(body,white,[-.14,.97,.34],[.18,.12,.055]);collarL.rotation.z=-.35;
+  const collarR=ball(body,white,[.14,.97,.34],[.18,.12,.055]);collarR.rotation.z=.35;
+  ball(body,tie,[0,.88,.405],[.075,.075,.035]);
+  const tieMesh=ball(body,tie,[0,.64,.415],[.085,.25,.035]);tieMesh.scale.y=.28;
+  // Skirt
+  const skirt=new THREE.Mesh(new THREE.CylinderGeometry(.48,.61,.34,32,1),black);skirt.position.set(0,.12,0);skirt.castShadow=true;body.add(skirt);
+  // Legs and shoes
+  const legs=[];
+  for(const s of [-1,1]){
+    const pivot=group(body,s*.2,-.12,0);legs.push(pivot);
+    capsule(pivot,white,[0,0,0],[0,-.35,0],.105);
+    const shoe=ball(pivot,gold,[s*.025,-.4,.09],[.22,.12,.31]);shoe.rotation.z=s*.06;
+    ball(pivot,white,[s*.025,-.46,.19],[.14,.045,.13]);
+  }
+  // Head rig
+  const head=group(character,0,2.48,0);
+  ball(head,skin,[0,0,0],[.79,.72,.64]);
+  // Hair cap, back volume and curls
+  ball(head,hair,[0,.25,-.18],[.83,.72,.62]);
+  ball(head,hair,[0,.56,.04],[.72,.35,.59]);
+  for(let i=0;i<13;i++){
+    const angle=(i/13)*Math.PI*2;
+    const x=Math.cos(angle)*.69,y=.1+Math.sin(angle)*.48;
+    const c=ball(head,i%3===0?hairHi:hair,[x,y,-.03],[.24,.25,.24],20);
+  }
+  // Front fringe
+  for(let i=0;i<5;i++){const x=-.48+i*.24;const b=ball(head,i%2?hair:hairHi,[x,.39,.53],[.19,.28,.16],20);b.rotation.z=-x*.35;}
+  // Ears
+  for(const s of [-1,1]){
+    ball(head,skin,[s*.76,-.05,0],[.19,.25,.15]);
+    // bunny hood ears
+    const ear=ball(head,white,[s*.38,1.0,.0],[.18,.53,.15]);ear.rotation.z=-s*.15;
+    const inner=ball(head,pink,[s*.38,1.02,.135],[.085,.37,.035]);inner.rotation.z=-s*.15;
+  }
+  // Face eyes, highlights, blush and mouth
+  const eyes=[];
+  for(const s of [-1,1]){
+    ball(head,pink,[s*.34,-.12,.57],[.17,.075,.035]);
+    const eye=ball(head,amber,[s*.28,.08,.585],[.105,.16,.07]);eyes.push(eye);
+    ball(head,dark,[s*.28,.08,.642],[.055,.11,.025]);
+    ball(head,white,[s*.31,.145,.667],[.035,.045,.018]);
+  }
+  const mouth=ball(head,dark,[.04,-.28,.595],[.065,.035,.025]);
+  // Hair side locks
+  for(const s of [-1,1]){const lock=ball(head,hair,[s*.68,-.22,.23],[.2,.48,.22]);lock.rotation.z=-s*.18;}
+  // Arms pivot at shoulder
+  const arms=[];
+  for(const s of [-1,1]){
+    const arm=group(body,s*.48,.88,0);arms.push(arm);
+    capsule(arm,gold,[0,0,0],[s*.06,-.42,.02],.13);
+    ball(arm,skin,[s*.07,-.47,.04],[.14,.14,.14]);
+    // cuff
+    const cuff=ball(arm,white,[s*.055,-.36,.02],[.14,.09,.14]);
+  }
+  // Candy cane in left hand
+  const candy=group(arms[0],-.12,-.46,.1);
+  const caneStem=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.68,16),white);caneStem.position.set(0,-.1,0);caneStem.rotation.z=-.12;candy.add(caneStem);
+  const hook=ball(candy,red,[.0,.27,0],[.16,.16,.07]);hook.scale.set(.16,.16,.07);
+  // Bouquet in right hand
+  const bouquet=group(arms[1],.12,-.46,.1);
+  const wrap=ball(bouquet,kraft,[0,-.1,0],[.27,.36,.18]);wrap.rotation.z=-.1;
+  for(let i=0;i<3;i++){
+    const stem=capsule(bouquet,green,[0,-.32,-.02],[(-.12+i*.12),.24,-.02],.025);
+    const flower=ball(bouquet,red,[(-.12+i*.12),.28,0],[.13,.14,.1]);
+    for(let p=0;p<4;p++){const petal=ball(bouquet,i%2?pink:red,[(-.12+i*.12)+Math.cos(p*Math.PI/2)*.09,.29+Math.sin(p*Math.PI/2)*.09,.02],[.085,.09,.065]);}
+  }
+  // Ground shadow
+  const shadow=new THREE.Mesh(new THREE.CircleGeometry(.9,48),new THREE.MeshBasicMaterial({color:0x493b2b,transparent:true,opacity:.13,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.015;character.add(shadow);
+  const sparkleMat=new THREE.MeshBasicMaterial({color:0xf6d66b});
+  const sparkles=[];
+  for(let i=0;i<7;i++){const sp=new THREE.Mesh(new THREE.OctahedronGeometry(.055),sparkleMat);sp.position.set(Math.sin(i*2.4)*1.15,.7+(i%4)*.48,.1);character.add(sp);sparkles.push(sp);}
+
+  let action='idle',actionStart=0,dragging=false,pointerX=0,targetRot=0,manualRot=0;
+  const clock=new THREE.Clock();
+  function setAction(next){
+    action=next;actionStart=clock.elapsedTime;
+    status.textContent='3D CHARACTER · '+next.toUpperCase();
+    document.querySelectorAll('#actions button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.action===next)));
+  }
+  document.querySelectorAll('#actions button').forEach(b=>b.addEventListener('click',()=>setAction(b.dataset.action)));
+  renderer.domElement.addEventListener('pointerdown',e=>{dragging=true;pointerX=e.clientX;renderer.domElement.setPointerCapture(e.pointerId);});
+  renderer.domElement.addEventListener('pointermove',e=>{if(dragging){manualRot+=(e.clientX-pointerX)*.009;pointerX=e.clientX;}else{targetRot=((e.clientX/innerWidth)-.5)*.45;}});
+  renderer.domElement.addEventListener('pointerup',()=>dragging=false);
+  renderer.domElement.addEventListener('pointercancel',()=>dragging=false);
+
+  function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=w<390?9.4:8.6;camera.updateProjectionMatrix();}
+  new ResizeObserver(resize).observe(stage);resize();
+
+  function animate(){
+    requestAnimationFrame(animate);
+    const t=clock.getElapsedTime(),dt=Math.min(clock.getDelta(),.04),local=t-actionStart;
+    const reducedScale=reduced?0:1;
+    character.rotation.y+=(manualRot+targetRot-character.rotation.y)*.045;
+    head.rotation.y=Math.sin(t*.65)*.08;
+    head.rotation.z=Math.sin(t*.9)*.025;
+    body.position.y=1.02+Math.sin(t*2.2)*.025*reducedScale;
+    body.rotation.z=Math.sin(t*1.1)*.018*reducedScale;
+    arms.forEach((a,i)=>{a.rotation.x=Math.sin(t*1.8+i)*.035*reducedScale;a.rotation.z=(i===0?-.12:.12)+Math.sin(t*1.5+i)*.025*reducedScale;});
+    legs.forEach((l,i)=>{l.rotation.x=Math.sin(t*2+i*Math.PI)*.025*reducedScale;});
+    head.scale.setScalar(1);
+    if(action==='walk'){
+      legs.forEach((l,i)=>l.rotation.x=Math.sin(t*8+i*Math.PI)*.58);
+      arms[0].rotation.x=Math.sin(t*8+Math.PI)*.48;arms[1].rotation.x=Math.sin(t*8)*.48;
+      body.position.y=1.02+Math.abs(Math.sin(t*8))*.09;
+    }else if(action==='wave'){
+      arms[1].rotation.z=-1.35+Math.sin(local*9)*.32;
+      arms[1].rotation.x=-.35;
+      if(local>3.2)setAction('idle');
+    }else if(action==='jump'){
+      const phase=Math.min(local/1.15,1);
+      body.position.y=1.02+Math.sin(phase*Math.PI)*.72;
+      character.rotation.z=Math.sin(phase*Math.PI)*-.06;
+      if(local>1.2){character.rotation.z=0;setAction('idle');}
+    }else if(action==='turn'){
+      head.rotation.y=Math.sin(Math.min(local/1.5,1)*Math.PI*2)*.62;
+      if(local>3)setAction('idle');
+    }
+    sparkles.forEach((s,i)=>{s.rotation.y=t*(.7+i*.08);s.position.y=.7+(i%4)*.48+Math.sin(t*1.8+i)*.08*reducedScale;});
+    renderer.render(scene,camera);
+  }
+  if(reduced){setAction('idle');renderer.render(scene,camera);}else animate();
+  window.addEventListener('resize',resize);
+} catch(error) {
+  console.error('3D character failed to initialize:',error);
+  fallback.style.display='grid';
+  document.querySelector('#actions').style.display='none';
+  document.querySelector('#status').textContent='3D UNAVAILABLE';
+}
+</script>
+</body>
+</html>
