@@ -129,15 +129,26 @@ try {
   }
   // Candy cane in left hand
   const candy=group(arms[0],-.12,-.46,.1);
-  const caneStem=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.68,16),white);caneStem.position.set(0,-.1,0);caneStem.rotation.z=-.12;candy.add(caneStem);
-  const hook=ball(candy,red,[.0,.27,0],[.16,.16,.07]);hook.scale.set(.16,.16,.07);
+  // Red-and-white diagonal candy stripes on a curved cane.
+  const caneStem=new THREE.Mesh(new THREE.CylinderGeometry(.052,.052,.72,20,1),white);caneStem.position.set(0,-.12,0);caneStem.rotation.z=-.12;candy.add(caneStem);
+  for(let i=0;i<7;i++){const stripe=new THREE.Mesh(new THREE.CylinderGeometry(.054,.054,.055,20),red);stripe.position.set(0,-.43+i*.10,.002);stripe.rotation.z=-.12;candy.add(stripe);}
+  const hook=ball(candy,white,[0,.27,0],[.17,.17,.075]);
+  const hookRed=ball(candy,red,[.025,.31,.065],[.105,.095,.025]);
   // Bouquet in right hand
   const bouquet=group(arms[1],.12,-.46,.1);
-  const wrap=ball(bouquet,kraft,[0,-.1,0],[.27,.36,.18]);wrap.rotation.z=-.1;
-  for(let i=0;i<3;i++){
-    const stem=capsule(bouquet,green,[0,-.32,-.02],[(-.12+i*.12),.24,-.02],.025);
-    const flower=ball(bouquet,red,[(-.12+i*.12),.28,0],[.13,.14,.1]);
-    for(let p=0;p<4;p++){const petal=ball(bouquet,i%2?pink:red,[(-.12+i*.12)+Math.cos(p*Math.PI/2)*.09,.29+Math.sin(p*Math.PI/2)*.09,.02],[.085,.09,.065]);}
+  const wrap=ball(bouquet,kraft,[0,-.1,0],[.30,.39,.18]);wrap.rotation.z=-.12;
+  const wrapFold=ball(bouquet,white,[.02,-.12,.16],[.025,.31,.025]);wrapFold.rotation.z=-.12;
+  for(let i=0;i<4;i++){
+    const x=-.22+i*.14;
+    capsule(bouquet,green,[0,-.36,-.02],[x,.28,-.02],.022);
+    const leaf=ball(bouquet,green,[x*.72,.03,.015],[.10,.22,.035]);leaf.rotation.z=-.5+i*.28;
+    const centerX=x*.9,centerY=.31+(i%2)*.06;
+    ball(bouquet,red,[centerX,centerY,.02],[.15,.15,.09]);
+    for(let p=0;p<4;p++){
+      const petal=ball(bouquet,red,[centerX+Math.cos(p*Math.PI/2)*.105,centerY+Math.sin(p*Math.PI/2)*.095,.085],[.09,.095,.055]);
+      petal.rotation.z=p*Math.PI/2;
+    }
+    ball(bouquet,goldLight,[centerX,centerY,.14],[.035,.035,.025]);
   }
   // Ground shadow
   const shadow=new THREE.Mesh(new THREE.CircleGeometry(.9,48),new THREE.MeshBasicMaterial({color:0x493b2b,transparent:true,opacity:.13,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.015;character.add(shadow);
