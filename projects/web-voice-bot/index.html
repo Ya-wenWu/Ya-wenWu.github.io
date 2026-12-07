@@ -6,8 +6,10 @@
 <meta name="description" content="Web Voice Bot — a browser-based voice assistant project by Ya-wen Wu.">
 <title>Web Voice Bot — Ya-wen Wu</title>
 <link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="../../css/snowfall.css">
 </head>
 <body>
+<div class="snowfall" id="snowfall" aria-hidden="true"></div>
 <header><div class="wrap nav"><a class="brand" href="../../">YA-WEN / ENGINEERING</a><div class="navright"><a href="../../#projects" data-en="All projects" data-zh="所有專案">All projects</a><button id="lang" type="button">中文</button></div></div></header>
 <main class="wrap">
 <div class="eyebrow" data-en="Selected project · Voice interface" data-zh="作品展示 · 語音介面">Selected project · Voice interface</div>
@@ -55,4 +57,5 @@ const btn=document.getElementById('lang');let lang='en';
 btn.addEventListener('click',()=>{lang=lang==='en'?'zh':'en';document.documentElement.lang=lang==='zh'?'zh-Hant':'en';document.querySelectorAll('[data-en][data-zh]').forEach(el=>el.textContent=el.dataset[lang]);btn.textContent=lang==='en'?'中文':'English';btn.setAttribute('aria-label',lang==='en'?'Switch to Chinese':'Switch to English')});
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
+<script src="../../js/snowfall.js" defer></script>
 </body></html>
