@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,241 +10,281 @@
   <link rel="stylesheet" href="./css/style.css">
   <link rel="stylesheet" href="./css/snowfall.css">
 </head>
+
 <body>
 
-<div class="snowfall" id="snowfall" aria-hidden="true"></div>
+  <div class="snowfall" id="snowfall" aria-hidden="true"></div>
 
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#top">YA-WEN / ENGINEERING</a>
-    <div class="nav-right">
-      <a class="nav-link" href="#about" data-en="About" data-zh="關於我">About</a>
-      <a class="nav-link" href="#experience" data-en="Experience" data-zh="工作經歷">Experience</a>
-      <a class="nav-link" href="#projects" data-en="Projects" data-zh="專案">Projects</a>
-      <a class="nav-link" href="#learning" data-en="Learning" data-zh="持續學習">Learning</a>
-      <button class="lang" id="langToggle" type="button" aria-label="Switch to Chinese">中文</button>
-    </div>
-  </div>
-</header>
-<main class="wrap" id="top">
-  <div class="hero-layout">
-    <div class="hero-copy">
-      <div class="eyebrow" 
-           data-en="Senior Software Engineer · C# / .NET · Taiwan" 
-           data-zh="軟體工程師 · Taiwan">Senior Software Engineer · C# / .NET · Taiwan
-      </div>
-      <h1 data-en="Software Engineer focused on C# / .NET." 
-          data-zh="專注 C# / .NET 的軟體工程師。">
-          Senior Software Engineer focused on C# / .NET.
-      </h1>
-      <p class="lead" 
-         data-en="I'm Ya-wen, a Senior Software Engineer with experience in web backend development, enterprise applications, fixture management, equipment management, and kiosk-related software. My current focus is deepening my C# / .NET skills through hands-on development and continuous learning." 
-         data-zh="我是 Ya-wen，具有 Web Backend、企業應用系統、治具管理、設備管理與 Kiosk 相關軟體開發經驗。目前希望持續深化 C# / .NET，透過實際開發與練習，把基礎打得更扎實。">
-           I'm Ya-wen, a Senior Software Engineer with experience in web backend development, enterprise applications, MES, and kiosk-related software. My current focus is deepening my C# / .NET skills through hands-on development and continuous learning.
-      </p>
-      <div class="links">
-        <a href="https://github.com/Ya-wenWu" target="_blank" rel="noopener noreferrer" data-en="GitHub profile ↗" data-zh="GitHub 個人頁面 ↗">GitHub profile ↗</a>
-        <a href="#projects" data-en="Explore selected projects ↓" data-zh="看看我的專案 ↓">Explore selected projects ↓</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">YA-WEN / ENGINEERING</a>
+      <div class="nav-right">
+        <a class="nav-link" href="#about" data-en="About" data-zh="關於我">About</a>
+        <a class="nav-link" href="#experience" data-en="Experience" data-zh="工作經歷">Experience</a>
+        <a class="nav-link" href="#projects" data-en="Projects" data-zh="專案">Projects</a>
+        <a class="nav-link" href="#learning" data-en="Learning" data-zh="持續學習">Learning</a>
+        <button class="lang" id="langToggle" type="button" aria-label="Switch to Chinese">中文</button>
       </div>
     </div>
-    <div class="hero-character" aria-label="Interactive 3D chibi character">     
-      <iframe src="./assets/chibi-character-3d.html" title="Interactive 3D chibi character" loading="eager" scrolling="no"></iframe>          
-    </div>
-  </div>
-
-  <section id="about">
-    <h2 data-en="A little about me" data-zh="關於我">A little about me</h2>
-    <div class="intro-grid">
-      <div>
-        <p data-en="My professional experience includes backend development, enterprise applications, MES-related fixture and equipment management systems, system integration, and software for robotics and kiosk environments. I currently want to deepen my C# / .NET knowledge rather than present myself as an expert in every technology I have encountered." data-zh="我的工作經驗包含後端開發、企業應用系統、MES 相關的治具管理與設備管理系統、系統整合，以及機器人與 Kiosk 環境的軟體開發。目前我希望把重心放在深化 C# / .NET，而不是把接觸過的每項技術都說成自己的專長。">My professional experience includes backend development, enterprise applications, MES-related work, system integration, and software for robotics and kiosk environments. I currently want to deepen my C# / .NET knowledge rather than present myself as an expert in every technology I have encountered.</p>
-        <p data-en="I don't consider every topic on this site a strength. Some are part of my professional experience; others are experiments or areas I'm still learning. I keep this page as an honest record of what I've worked on and what I want to understand better." data-zh="這個網站列出的技術並不代表每一項都是我的強項。有些來自工作經驗，有些則是個人實驗或仍在學習的方向。我希望這裡能如實記錄做過的事，以及接下來想弄懂的問題。">I don't consider every topic on this site a strength. Some are part of my professional experience; others are experiments or areas I'm still learning. I keep this page as an honest record of what I've worked on and what I want to understand better.</p>
-      </div>
-      <div class="facts">
-        <div class="fact"><span data-en="Primary focus" data-zh="主要技術生態系">Primary focus</span><span>C# / .NET</span></div>
-        <div class="fact"><span data-en="Professional areas" data-zh="關注領域">Professional areas</span><span data-en="C# / .NET · Backend" data-zh="C# / .NET · 後端開發">C# / .NET · Backend</span></div>
-        <div class="fact"><span data-en="Based in" data-zh="所在地">Based in</span><span>Taiwan</span></div>
-        <div class="fact"><span data-en="Current approach" data-zh="目前的學習方式">Current approach</span><span data-en="Read · Build · Review" data-zh="閱讀 · 實作 · 回顧">Read · Build · Review</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="expertise">
-    <h2 data-en="Technical expertise & focus" data-zh="技術經驗與發展重點">Technical expertise & focus</h2>
-    <p class="muted" style="font-size:14px;margin-bottom:20px" data-en="I distinguish technologies used in professional work from those explored in personal projects and topics I am currently studying." data-zh="我會區分工作中實際使用的技術、個人專案中的實作，以及目前正在深入學習的主題。">I distinguish technologies used in professional work from those explored in personal projects and topics I am currently studying.</p>
-    <div class="grid">
-      <article class="card">
-        <div class="meta">PROFESSIONAL EXPERIENCE</div>
-        <h3 data-en="Enterprise application development" data-zh="企業應用系統開發">Enterprise application development</h3>
-        <p data-en="C# development, .NET 6 API work, backend development, and system integration. MES-related experience includes fixture cleaning, fixture management, fixture repair requests, maintenance alerts, and equipment repair requests." data-zh="C# 開發、.NET 6 API、後端開發與系統整合。MES 相關經驗包含治具清洗、治具管理、治具維修與報修、治具保養告警，以及設備維修報修。">C# development, .NET 6 API work, backend development, and system integration. MES-related experience includes fixture cleaning, fixture management, fixture repair requests, maintenance alerts, and equipment repair requests.</p>
-      </article>
-      <article class="card">
-        <div class="meta">PERSONAL PROJECTS</div>
-        <h3 data-en="Voice & AI integration" data-zh="語音與 AI 整合">Voice & AI integration</h3>
-        <p data-en="Hands-on projects involving Python services, speech recognition, LLM APIs, text-to-speech, audio processing, Redis-based quota control, and browser or Telegram interfaces." data-zh="透過個人專案實作 Python 服務、語音辨識、LLM API、文字轉語音、音訊處理、Redis 額度控管，以及瀏覽器或 Telegram 介面。">Hands-on projects involving Python services, speech recognition, LLM APIs, text-to-speech, audio processing, Redis-based quota control, and browser or Telegram interfaces.</p>
-      </article>
-      <article class="card">
-        <div class="meta">INDUSTRIAL COMMUNICATION</div>
-        <h3 data-en="SECS/GEM & HSMS" data-zh="SECS/GEM 與 HSMS">SECS/GEM & HSMS</h3>
-        <p data-en="Building practical foundations through SecsGemLab, using Secs4Net and .NET 8 to explore HSMS communication and the S1F13/S1F14 communication-establishment handshake." data-zh="透過 SecsGemLab 建立實作基礎，使用 Secs4Net 與 .NET 8 探索 HSMS 通訊及 S1F13/S1F14 建立通訊流程。">Building practical foundations through SecsGemLab, using Secs4Net and .NET 8 to explore HSMS communication and the S1F13/S1F14 communication-establishment handshake.</p>
-      </article>
-      <article class="card">
-        <div class="meta">CURRENT LEARNING</div>
-        <h3 data-en="Backend & distributed systems" data-zh="後端與分散式系統">Backend & distributed systems</h3>
-        <p data-en="Deepening ASP.NET Core, API design, testing, observability, caching, messaging, concurrency, and system-design trade-offs." data-zh="持續深化 ASP.NET Core、API 設計、測試、可觀測性、快取、訊息傳遞、Concurrency 與系統設計取捨。">Deepening ASP.NET Core, API design, testing, observability, caching, messaging, concurrency, and system-design trade-offs.</p>
-      </article>
-    </div>
-  </section>
-
-  <section id="experience">
-    <h2 data-en="Experience" data-zh="工作經歷">Experience</h2>
-    <div class="timeline">
-      <article class="role">
-        <div class="role-head"><strong>Freelance .NET / Backend Developer</strong><span class="date">Apr 2024 – Present</span></div>
-        <div class="org">Freelance · Taiwan / Remote</div>
-        <p data-en="Developing and integrating software features based on customer requirements, including solutions built with open-source tools and technologies." data-zh="依照客戶需求進行軟體功能開發與整合，包含使用開源工具與技術實作解決方案。">Developing and integrating software features based on customer requirements, including solutions built with open-source tools and technologies.</p>
-      </article>
-      <article class="role">
-        <div class="role-head"><strong>Senior Software Engineer</strong><span class="date">Mar 2023 – May 2024</span></div>
-        <div class="org">Dynapack Technology</div>
-        <ul>
-          <li data-en="Contributed to internal ERP refactoring and new system development, including requirements analysis, design, implementation, maintenance, testing, and documentation." data-zh="參與內部 ERP 系統重構與新系統開發，工作涵蓋需求分析、設計、開發、維運、測試與文件撰寫。">Contributed to internal ERP refactoring and new system development, including requirements analysis, design, implementation, maintenance, testing, and documentation.</li>
-          <li data-en="Worked on LLM-related integration using Python 3.11+." data-zh="使用 Python 3.11 以上版本進行 LLM 相關功能整合。">Worked on LLM-related integration using Python 3.11+.</li>
-          <li data-en="Also contributed to Vue.js frontend work and MES-related fixture and equipment management systems, covering fixture cleaning, fixture management, fixture repair and repair requests, fixture maintenance alerts, and equipment repair requests." data-zh="也參與 Vue.js 前端頁面，以及 MES 相關的治具管理與設備管理系統開發，涵蓋治具清洗、治具管理、治具維修與報修、治具保養告警，以及設備維修報修。">Also contributed to Vue.js frontend work and MES-related fixture and equipment management systems, covering fixture cleaning, fixture management, fixture repair and repair requests, fixture maintenance alerts, and equipment repair requests.</li>
-        </ul>
-      </article>
-      <article class="role">
-        <div class="role-head"><strong>Senior Software Engineer</strong><span class="date">May 2020 – Jan 2023</span></div>
-        <div class="org">Techman Robot</div>
-        <p data-en="Contributed to software development for collaborative robot products, including .NET 6 API development and Angular frontend interfaces." data-zh="參與協作型機械手臂相關軟體開發，包含 .NET 6 API 與 Angular 前端介面。">Contributed to software development for collaborative robot products, including .NET 6 API development and Angular frontend interfaces.</p>
-      </article>
-      <article class="role">
-        <div class="role-head"><strong>Software Engineer</strong><span class="date">Dec 2018 – Jun 2020</span></div>
-        <div class="org">SYSCOM Computer Engineering</div>
-        <p data-en="Worked on software development for system integration services and participated in coordinating system integration projects." data-zh="負責系統整合服務相關軟體開發，並參與系統整合專案的協作與執行。">Worked on software development for system integration services and participated in coordinating system integration projects.</p>
-      </article>
-      <article class="role">
-        <div class="role-head"><strong>Consulting Software Engineer</strong><span class="date">Oct 2018 – Nov 2018</span></div>
-        <div class="org">Sysage</div>
-        <p data-en="Worked with Dynatrace, Jenkins, DevOps-related solutions, and RESTful / JavaScript API integrations." data-zh="接觸 Dynatrace、Jenkins、DevOps 相關解決方案，以及 RESTful API 與 JavaScript API 串接。">Worked with Dynatrace, Jenkins, DevOps-related solutions, and RESTful / JavaScript API integrations.</p>
-      </article>
-      <article class="role">
-        <div class="role-head"><strong>Software Engineer</strong><span class="date">Sep 2016 – Oct 2018</span></div>
-        <div class="org">Fujitsu · Taipei, Taiwan</div>
-        <ul>
-          <li data-en="Developed and maintained commercial business logic for FamilyMart's FamiPort system." data-zh="參與全家便利商店 FamiPort 系統的商業邏輯開發與維護。">Developed and maintained commercial business logic for FamilyMart's FamiPort system.</li>
-          <li data-en="Participated in IC card system development and API integrations for related commercial applications." data-zh="參與 IC 卡系統開發，以及全家相關商業應用程式的 API 串接。">Participated in IC card system development and API integrations for related commercial applications.</li>
-        </ul>
-        <p data-en="My first software engineering role. I started with almost no practical software engineering experience — my only starting point was making very basic web pages. Working on FamiPort and IC card-related systems taught me how commercial business logic, APIs, and application integrations work in real-world systems." data-zh="這是我的第一份軟體工程師工作。剛入職時，我只有很基礎的網頁製作經驗，對商業軟體開發幾乎沒有概念。透過參與 FamiPort 與 IC 卡相關系統，我開始接觸真實企業系統中的商業邏輯與應用程式整合。">My first software engineering role. I joined with only basic experience creating simple web pages and very little understanding of commercial software development. Working on FamiPort and IC card-related systems was where I began learning how business logic and application integrations work in real-world systems.</p>
-        <p class="muted" data-en="Technologies: C#, C/C++, PHP (early-career experience)." data-zh="使用技術：C#、C/C++、PHP。">Technologies: C#, C/C++, PHP.</p>
-      </article>
-    </div>
-    <p class="note" data-en="Experience descriptions are intentionally concise and limited to the information currently documented." data-zh="工作經歷以目前已有紀錄的內容為準，沒有額外推測未提供的成果。">Experience descriptions are intentionally concise and limited to the information currently documented.</p>
-  </section>
-
-  <section id="projects">
-    <h2 data-en="Selected projects & experiments" data-zh="專案與技術實驗">Selected projects & experiments</h2>
-    <p class="muted" style="font-size:14px;margin-bottom:20px" data-en="These repositories are a mix of ongoing work and learning experiments. Their current state is visible in the source code; I don't present them as finished products." data-zh="這些 Repository 包含持續開發中的作品與學習實驗。實際進度以原始碼為準，我不會把它們包裝成已完成的正式產品。">These repositories are a mix of ongoing work and learning experiments. Their current state is visible in the source code; I don't present them as finished products.</p>
-    <div class="grid">
-      <article class="card project">
-        <div class="meta">VOICE · AI · GEMINI · WEB</div>
-        <h3><a href="./projects/web-voice-bot/">Web Voice Bot ↗</a></h3>
-        <p data-en="A browser-based AI assistant that brings text and voice conversations together in one system. It combines a Python voice-processing core, Gemini integration, multi-turn conversation context, Edge-TTS, FFmpeg audio processing, and security safeguards." data-zh="整合文字與語音對話的瀏覽器 AI 助理，將 Web Assistant 與 Voice Assistant 呈現在同一套系統中，包含 Python 語音處理核心、Gemini 整合、多輪對話脈絡、Edge-TTS、FFmpeg 音訊處理與安全防護。">A browser-based AI assistant that brings text and voice conversations together in one system. It combines a Python voice-processing core, Gemini integration, multi-turn conversation context, Edge-TTS, FFmpeg audio processing, and security safeguards.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Gemini</span><span class="tag">Multi-turn Context</span><span class="tag">Edge-TTS</span><span class="tag">FFmpeg</span></div>
-        <div class="links">
-          <a href="./projects/web-voice-bot/" data-en="Project overview ↗" data-zh="專案介紹 ↗">Project overview ↗</a>
-          <a href="https://github.com/Ya-wenWu/MyVoiceAssistant" target="_blank" rel="noopener noreferrer" data-en="Source code ↗" data-zh="原始碼 ↗">Source code ↗</a>
+  </header>
+  <main class="wrap" id="top">
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <div class="eyebrow" data-en="Senior Software Engineer · C# / .NET · Taiwan" data-zh="軟體工程師 · Taiwan">Senior Software Engineer · C# / .NET · Taiwan
         </div>
-      </article>
-      <a class="card project" href="https://github.com/Ya-wenWu/telegram-voice-bot" target="_blank" rel="noopener noreferrer">
-        <div class="meta">TELEGRAM · STREAMING · REDIS</div><h3>Telegram Voice Bot ↗</h3>
-        <p data-en="A resource-conscious Telegram bot using streamed LLM responses, Whisper transcription, Edge-TTS, Redis Lua-based daily quotas, retry/backoff, and bounded concurrency." data-zh="注重資源使用的 Telegram Bot，整合 LLM 串流回應、Whisper 語音辨識、Edge-TTS、Redis Lua 每日額度、Retry/Backoff 與併發限制。">A resource-conscious Telegram bot using streamed LLM responses, Whisper transcription, Edge-TTS, Redis Lua-based daily quotas, retry/backoff, and bounded concurrency.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">SSE</span><span class="tag">Redis Lua</span><span class="tag">FFmpeg</span></div>
-      </a>
-      <a class="card project" href="./projects/secsgem-lab/">
-        <div class="meta">INDUSTRIAL · PROTOCOL</div><h3>SecsGemLab ↗</h3>
-        <p data-en="A .NET learning project for exploring SECS/GEM and HSMS communication, starting with basic session establishment. Not a production-ready equipment system." data-zh="用來熟悉 SECS/GEM 與 HSMS 通訊的 .NET 學習專案，從基本連線建立開始，目前不是可直接用於產線的完整系統。">A .NET learning project for exploring SECS/GEM and HSMS communication, starting with basic session establishment. Not a production-ready equipment system.</p>
-        <div class="tags"><span class="tag">C# 12</span><span class="tag">.NET 8</span><span class="tag">HSMS</span><span class="tag">xUnit</span></div>
-      </a>
-      <a class="card project" href="https://github.com/Ya-wenWu/opencode-enterprise-dotnet" target="_blank" rel="noopener noreferrer">
-        <div class="meta">DOTNET · DEVSECOPS</div><h3>OpenCode Enterprise .NET ↗</h3>
-        <p data-en="A .NET template project for practicing CI/CD, security scanning, dependency checks, SBOM generation, and AI-assisted code review." data-zh="用來練習 CI/CD、安全掃描、相依套件檢查、SBOM 產生與 AI 輔助 Code Review 的 .NET 專案範本。">A .NET template project for practicing CI/CD, security scanning, dependency checks, SBOM generation, and AI-assisted code review.</p>
-        <div class="tags"><span class="tag">.NET 8</span><span class="tag">GitHub Actions</span><span class="tag">CodeQL</span><span class="tag">SBOM</span></div>
-      </a>
-      <a class="card project" href="https://github.com/Ya-wenWu/AspireAppFirst" target="_blank" rel="noopener noreferrer">
-        <div class="meta">CLOUD · DOTNET</div><h3>AspireAppFirst ↗</h3>
-        <p data-en="An early experiment for learning .NET Aspire and Redis integration." data-zh="用來初步練習 .NET Aspire 與 Redis 整合的實驗專案。">An early experiment for learning .NET Aspire and Redis integration.</p>
-        <div class="tags"><span class="tag">.NET</span><span class="tag">Aspire</span><span class="tag">Redis</span></div>
-      </a>
-    </div>
-  </section>
-
-  <section id="learning">
-    <h2 data-en="What I'm learning" data-zh="持續學習的方向">What I'm learning</h2>
-    <div class="grid">
-      <article class="card"><h3>C# & .NET</h3><p data-en="My main learning focus: C# language features, ASP.NET Core, Web API development, and maintainable .NET applications." data-zh="目前主要補強 C# 語言特性、ASP.NET Core、Web API 開發，以及可維護的 .NET 應用程式設計。">My main learning focus: C# language features, ASP.NET Core, Web API development, and maintainable .NET applications.</p></article>
-      <article class="card"><h3>System design</h3><p data-en="Distributed systems, caching, messaging, and understanding trade-offs before adding complexity." data-zh="分散式系統、快取、訊息傳遞，以及在增加架構複雜度前先理解取捨。">Distributed systems, caching, messaging, and understanding trade-offs before adding complexity.</p></article>
-      <article class="card"><h3>Real-time media</h3><p data-en="WebSocket, SignalR, gRPC streaming, FFmpeg, and audio/video workflows." data-zh="WebSocket、SignalR、gRPC Streaming、FFmpeg，以及音訊與視訊處理流程。">WebSocket, SignalR, gRPC streaming, FFmpeg, and audio/video workflows.</p></article>
-      <article class="card"><h3>AI & RAG</h3><p data-en="LLM integration, retrieval-augmented generation, vector search, speech recognition, and text-to-speech." data-zh="LLM 整合、RAG、向量搜尋、語音辨識與文字轉語音。">LLM integration, retrieval-augmented generation, vector search, speech recognition, and text-to-speech.</p></article>
-      <article class="card"><h3>Industrial communication</h3><p data-en="Building a foundation in SECS/GEM, HSMS, and equipment communication." data-zh="持續建立 SECS/GEM、HSMS 與設備通訊的基礎。">Building a foundation in SECS/GEM, HSMS, and equipment communication.</p></article>
-      <article class="card"><h3>Engineering fundamentals</h3><p data-en="Improving data structures, algorithms, testing, code quality, and security practices." data-zh="補強資料結構、演算法、測試、程式碼品質與安全實務。">Improving data structures, algorithms, testing, code quality, and security practices.</p></article>
-    </div>
-    <p class="note" data-en="These are areas of interest and active learning, not a claim of equal proficiency across every technology." data-zh="以上是我有興趣或正在學習的領域，不代表每項技術都已達到相同熟練程度。">These are areas of interest and active learning, not a claim of equal proficiency across every technology.</p>
-  </section>
-
-  <section>
-    <h2 data-en="A few things I'm working to improve" data-zh="我正在補強的基本功">A few things I'm working to improve</h2>
-    <div class="grid">
-      <article class="card"><h3 data-en="Algorithms & data structures" data-zh="演算法與資料結構">Algorithms & data structures</h3><p data-en="I want to become more comfortable with core patterns, complexity analysis, and solving problems without relying on memorized answers." data-zh="希望更熟悉基本題型、複雜度分析，並練習不依賴背誦解法來思考問題。">I want to become more comfortable with core patterns, complexity analysis, and solving problems without relying on memorized answers.</p></article>
-      <article class="card"><h3 data-en="Understanding the fundamentals" data-zh="理解底層原理">Understanding the fundamentals</h3><p data-en="Go beyond making an example work: understand why it works, where it can fail, and what alternatives exist." data-zh="不只讓範例成功執行，也希望理解它為什麼有效、可能在哪裡失敗，以及還有哪些替代方案。">Go beyond making an example work: understand why it works, where it can fail, and what alternatives exist.</p></article>
-    </div>
-  </section>
-
-  <section>
-    <h2 data-en="Education & learning records" data-zh="學歷與學習紀錄">Education & learning records</h2>
-    <div class="grid">
-      <div class="card"><h3 data-en="National Chung Cheng University" data-zh="國立中正大學">National Chung Cheng University</h3><p data-en="M.S. in Information Management · 2013–2016" data-zh="資訊管理學系碩士 · 2013–2016">M.S. in Information Management · 2013–2016</p></div>
-      <div class="card"><h3 data-en="Fu Jen Catholic University" data-zh="輔仁大學">Fu Jen Catholic University</h3><p data-en="B.S. in Information Management · 2009–2013" data-zh="資訊管理學系學士 · 2009–2013">B.S. in Information Management · 2009–2013</p></div>
-      <div class="card"><h3>Foundational C# with Microsoft</h3><p>freeCodeCamp × Microsoft · Oct 2026</p><p style="margin-top:8px"><a href="https://www.freecodecamp.org/certification/yawenyo/foundational-c-sharp-with-microsoft" target="_blank" rel="noopener noreferrer" data-en="View certificate ↗" data-zh="查看證書 ↗">View certificate ↗</a></p></div>
-      <div class="card">
-        <h3>eBPF Getting Started</h3>
-        <p>Isovalent learning badge</p>
-        <figure class="certificate-figure">
-          <div class="certificate-frame">
-            <img class="certificate-image" src="./assets/ebpf-getting-started.png" alt="Isovalent eBPF Getting Started learning badge" loading="lazy" decoding="async">
-          </div>
-          <figcaption class="certificate-caption" data-en="eBPF Getting Started" data-zh="eBPF Getting Started">eBPF Getting Started</figcaption>
-        </figure>
+        <h1 data-en="Software Engineer focused on C# / .NET." data-zh="專注 C# / .NET 的軟體工程師。">
+          Senior Software Engineer focused on C# / .NET.
+        </h1>
+        <p class="lead" data-en="I'm Ya-wen, a Senior Software Engineer with experience in web backend development, enterprise applications, fixture management, equipment management, and kiosk-related software. My current focus is deepening my C# / .NET skills through hands-on development and continuous learning." data-zh="我是 Ya-wen，具有 Web Backend、企業應用系統、治具管理、設備管理與 Kiosk 相關軟體開發經驗。目前希望持續深化 C# / .NET，透過實際開發與練習，把基礎打得更扎實。">
+          I'm Ya-wen, a Senior Software Engineer with experience in web backend development, enterprise applications, MES, and kiosk-related software. My current focus is deepening my C# / .NET skills through hands-on development and continuous learning.
+        </p>
+        <div class="links">
+          <a href="https://github.com/Ya-wenWu" target="_blank" rel="noopener noreferrer" data-en="GitHub profile ↗" data-zh="GitHub 個人頁面 ↗">GitHub profile ↗</a>
+          <a href="#projects" data-en="Explore selected projects ↓" data-zh="看看我的專案 ↓">Explore selected projects ↓</a>
+        </div>
+      </div>
+      <div class="hero-character" aria-label="Interactive 3D chibi character">
+        <iframe src="./assets/chibi-character-3d.html" title="Interactive 3D chibi character" loading="eager" scrolling="no"></iframe>
       </div>
     </div>
-  </section>
 
-  <section>
-    <div class="contact">
-      <div><h2 data-en="Always happy to exchange ideas." data-zh="歡迎交流技術與想法。">Always happy to exchange ideas.</h2><p data-en="I'm still learning, building, and improving. Feel free to explore my repositories." data-zh="我還在持續學習、實作與修正，歡迎看看我的 Repository。">I'm still learning, building, and improving. Feel free to explore my repositories.</p></div>
-      <a href="https://github.com/Ya-wenWu" target="_blank" rel="noopener noreferrer" data-en="Visit GitHub ↗" data-zh="前往 GitHub ↗">Visit GitHub ↗</a>
-    </div>
-  </section>
-</main>
-<footer><div class="wrap footer"><span>© <span id="year"></span> Ya-wen Wu</span><span data-en="Built with curiosity. Updated as I learn." data-zh="保持好奇，持續更新。">Built with curiosity. Updated as I learn.</span></div></footer>
-<script>
-  const toggle = document.getElementById('langToggle');
-  let language = 'en';
-  function setLanguage(next) {
-    language = next;
-    document.documentElement.lang = next === 'zh' ? 'zh-Hant' : 'en';
-    document.querySelectorAll('[data-en][data-zh]').forEach((element) => {
-      element.textContent = element.dataset[next];
-    });
-    toggle.textContent = next === 'en' ? '中文' : 'English';
-    toggle.setAttribute('aria-label', next === 'en' ? 'Switch to Chinese' : 'Switch to English');
-  }
-  toggle.addEventListener('click', () => setLanguage(language === 'en' ? 'zh' : 'en'));
-  document.getElementById('year').textContent = new Date().getFullYear();
+    <section id="about">
+      <h2 data-en="A little about me" data-zh="關於我">A little about me</h2>
+      <div class="intro-grid">
+        <div>
+          <p data-en="My professional experience includes backend development, enterprise applications, MES-related fixture and equipment management systems, system integration, and software for robotics and kiosk environments. I currently want to deepen my C# / .NET knowledge rather than present myself as an expert in every technology I have encountered." data-zh="我的工作經驗包含後端開發、企業應用系統、MES 相關的治具管理與設備管理系統、系統整合，以及機器人與 Kiosk 環境的軟體開發。目前我希望把重心放在深化 C# / .NET，而不是把接觸過的每項技術都說成自己的專長。">My professional experience includes backend development, enterprise applications, MES-related work, system integration, and software for robotics and kiosk environments. I currently want to deepen my C# / .NET knowledge rather than present myself as an expert in every technology I have encountered.</p>
+          <p data-en="I don't consider every topic on this site a strength. Some are part of my professional experience; others are experiments or areas I'm still learning. I keep this page as an honest record of what I've worked on and what I want to understand better." data-zh="這個網站列出的技術並不代表每一項都是我的強項。有些來自工作經驗，有些則是個人實驗或仍在學習的方向。我希望這裡能如實記錄做過的事，以及接下來想弄懂的問題。">I don't consider every topic on this site a strength. Some are part of my professional experience; others are experiments or areas I'm still learning. I keep this page as an honest record of what I've worked on and what I want to understand better.</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><span data-en="Primary focus" data-zh="主要技術生態系">Primary focus</span><span>C# / .NET</span></div>
+          <div class="fact"><span data-en="Professional areas" data-zh="關注領域">Professional areas</span><span data-en="C# / .NET · Backend" data-zh="C# / .NET · 後端開發">C# / .NET · Backend</span></div>
+          <div class="fact"><span data-en="Based in" data-zh="所在地">Based in</span><span>Taiwan</span></div>
+          <div class="fact"><span data-en="Current approach" data-zh="目前的學習方式">Current approach</span><span data-en="Read · Build · Review" data-zh="閱讀 · 實作 · 回顧">Read · Build · Review</span></div>
+        </div>
+      </div>
+    </section>
 
-  // Disable the browser's default right-click context menu on this portfolio.
-  document.addEventListener('contextmenu', (event) => event.preventDefault());
+    <section id="expertise">
+      <h2 data-en="Technical expertise & focus" data-zh="技術經驗與發展重點">Technical expertise & focus</h2>
+      <p class="muted" style="font-size:14px;margin-bottom:20px" data-en="I distinguish technologies used in professional work from those explored in personal projects and topics I am currently studying." data-zh="我會區分工作中實際使用的技術、個人專案中的實作，以及目前正在深入學習的主題。">I distinguish technologies used in professional work from those explored in personal projects and topics I am currently studying.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="meta">PROFESSIONAL EXPERIENCE</div>
+          <h3 data-en="Enterprise application development" data-zh="企業應用系統開發">Enterprise application development</h3>
+          <p data-en="C# development, .NET 6 API work, backend development, and system integration. MES-related experience includes fixture cleaning, fixture management, fixture repair requests, maintenance alerts, and equipment repair requests." data-zh="C# 開發、.NET 6 API、後端開發與系統整合。MES 相關經驗包含治具清洗、治具管理、治具維修與報修、治具保養告警，以及設備維修報修。">C# development, .NET 6 API work, backend development, and system integration. MES-related experience includes fixture cleaning, fixture management, fixture repair requests, maintenance alerts, and equipment repair requests.</p>
+        </article>
+        <article class="card">
+          <div class="meta">PERSONAL PROJECTS</div>
+          <h3 data-en="Voice & AI integration" data-zh="語音與 AI 整合">Voice & AI integration</h3>
+          <p data-en="Hands-on projects involving Python services, speech recognition, LLM APIs, text-to-speech, audio processing, Redis-based quota control, and browser or Telegram interfaces." data-zh="透過個人專案實作 Python 服務、語音辨識、LLM API、文字轉語音、音訊處理、Redis 額度控管，以及瀏覽器或 Telegram 介面。">Hands-on projects involving Python services, speech recognition, LLM APIs, text-to-speech, audio processing, Redis-based quota control, and browser or Telegram interfaces.</p>
+        </article>
+        <article class="card">
+          <div class="meta">INDUSTRIAL COMMUNICATION</div>
+          <h3 data-en="SECS/GEM & HSMS" data-zh="SECS/GEM 與 HSMS">SECS/GEM & HSMS</h3>
+          <p data-en="Building practical foundations through SecsGemLab, using Secs4Net and .NET 8 to explore HSMS communication and the S1F13/S1F14 communication-establishment handshake." data-zh="透過 SecsGemLab 建立實作基礎，使用 Secs4Net 與 .NET 8 探索 HSMS 通訊及 S1F13/S1F14 建立通訊流程。">Building practical foundations through SecsGemLab, using Secs4Net and .NET 8 to explore HSMS communication and the S1F13/S1F14 communication-establishment handshake.</p>
+        </article>
+        <article class="card">
+          <div class="meta">CURRENT LEARNING</div>
+          <h3 data-en="Backend & distributed systems" data-zh="後端與分散式系統">Backend & distributed systems</h3>
+          <p data-en="Deepening ASP.NET Core, API design, testing, observability, caching, messaging, concurrency, and system-design trade-offs." data-zh="持續深化 ASP.NET Core、API 設計、測試、可觀測性、快取、訊息傳遞、Concurrency 與系統設計取捨。">Deepening ASP.NET Core, API design, testing, observability, caching, messaging, concurrency, and system-design trade-offs.</p>
+        </article>
+      </div>
+    </section>
 
-</script>
-<script src="./js/snowfall.js" defer></script>
+    <section id="experience">
+      <h2 data-en="Experience" data-zh="工作經歷">Experience</h2>
+      <div class="timeline">
+        <article class="role">
+          <div class="role-head"><strong>Freelance .NET / Backend Developer</strong><span class="date">Apr 2024 – Present</span></div>
+          <div class="org">Freelance · Taiwan / Remote</div>
+          <p data-en="Developing and integrating software features based on customer requirements, including solutions built with open-source tools and technologies." data-zh="依照客戶需求進行軟體功能開發與整合，包含使用開源工具與技術實作解決方案。">Developing and integrating software features based on customer requirements, including solutions built with open-source tools and technologies.</p>
+        </article>
+        <article class="role">
+          <div class="role-head"><strong>Senior Software Engineer</strong><span class="date">Mar 2023 – May 2024</span></div>
+          <div class="org">Dynapack Technology</div>
+          <ul>
+            <li data-en="Contributed to internal ERP refactoring and new system development, including requirements analysis, design, implementation, maintenance, testing, and documentation." data-zh="參與內部 ERP 系統重構與新系統開發，工作涵蓋需求分析、設計、開發、維運、測試與文件撰寫。">Contributed to internal ERP refactoring and new system development, including requirements analysis, design, implementation, maintenance, testing, and documentation.</li>
+            <li data-en="Worked on LLM-related integration using Python 3.11+." data-zh="使用 Python 3.11 以上版本進行 LLM 相關功能整合。">Worked on LLM-related integration using Python 3.11+.</li>
+            <li data-en="Also contributed to Vue.js frontend work and MES-related fixture and equipment management systems, covering fixture cleaning, fixture management, fixture repair and repair requests, fixture maintenance alerts, and equipment repair requests." data-zh="也參與 Vue.js 前端頁面，以及 MES 相關的治具管理與設備管理系統開發，涵蓋治具清洗、治具管理、治具維修與報修、治具保養告警，以及設備維修報修。">Also contributed to Vue.js frontend work and MES-related fixture and equipment management systems, covering fixture cleaning, fixture management, fixture repair and repair requests, fixture maintenance alerts, and equipment repair requests.</li>
+          </ul>
+        </article>
+        <article class="role">
+          <div class="role-head"><strong>Senior Software Engineer</strong><span class="date">May 2020 – Jan 2023</span></div>
+          <div class="org">Techman Robot</div>
+          <p data-en="Contributed to software development for collaborative robot products, including .NET 6 API development and Angular frontend interfaces." data-zh="參與協作型機械手臂相關軟體開發，包含 .NET 6 API 與 Angular 前端介面。">Contributed to software development for collaborative robot products, including .NET 6 API development and Angular frontend interfaces.</p>
+        </article>
+        <article class="role">
+          <div class="role-head"><strong>Software Engineer</strong><span class="date">Dec 2018 – Jun 2020</span></div>
+          <div class="org">SYSCOM Computer Engineering</div>
+          <p data-en="Worked on software development for system integration services and participated in coordinating system integration projects." data-zh="負責系統整合服務相關軟體開發，並參與系統整合專案的協作與執行。">Worked on software development for system integration services and participated in coordinating system integration projects.</p>
+        </article>
+        <article class="role">
+          <div class="role-head"><strong>Consulting Software Engineer</strong><span class="date">Oct 2018 – Nov 2018</span></div>
+          <div class="org">Sysage</div>
+          <p data-en="Worked with Dynatrace, Jenkins, DevOps-related solutions, and RESTful / JavaScript API integrations." data-zh="接觸 Dynatrace、Jenkins、DevOps 相關解決方案，以及 RESTful API 與 JavaScript API 串接。">Worked with Dynatrace, Jenkins, DevOps-related solutions, and RESTful / JavaScript API integrations.</p>
+        </article>
+        <article class="role">
+          <div class="role-head"><strong>Software Engineer</strong><span class="date">Sep 2016 – Oct 2018</span></div>
+          <div class="org">Fujitsu · Taipei, Taiwan</div>
+          <ul>
+            <li data-en="Developed and maintained commercial business logic for FamilyMart's FamiPort system." data-zh="參與全家便利商店 FamiPort 系統的商業邏輯開發與維護。">Developed and maintained commercial business logic for FamilyMart's FamiPort system.</li>
+            <li data-en="Participated in IC card system development and API integrations for related commercial applications." data-zh="參與 IC 卡系統開發，以及全家相關商業應用程式的 API 串接。">Participated in IC card system development and API integrations for related commercial applications.</li>
+          </ul>
+          <p data-en="My first software engineering role. I started with almost no practical software engineering experience — my only starting point was making very basic web pages. Working on FamiPort and IC card-related systems taught me how commercial business logic, APIs, and application integrations work in real-world systems." data-zh="這是我的第一份軟體工程師工作。剛入職時，我只有很基礎的網頁製作經驗，對商業軟體開發幾乎沒有概念。透過參與 FamiPort 與 IC 卡相關系統，我開始接觸真實企業系統中的商業邏輯與應用程式整合。">My first software engineering role. I joined with only basic experience creating simple web pages and very little understanding of commercial software development. Working on FamiPort and IC card-related systems was where I began learning how business logic and application integrations work in real-world systems.</p>
+          <p class="muted" data-en="Technologies: C#, C/C++, PHP (early-career experience)." data-zh="使用技術：C#、C/C++、PHP。">Technologies: C#, C/C++, PHP.</p>
+        </article>
+      </div>
+      <p class="note" data-en="Experience descriptions are intentionally concise and limited to the information currently documented." data-zh="工作經歷以目前已有紀錄的內容為準，沒有額外推測未提供的成果。">Experience descriptions are intentionally concise and limited to the information currently documented.</p>
+    </section>
+
+    <section id="projects">
+      <h2 data-en="Selected projects & experiments" data-zh="專案與技術實驗">Selected projects & experiments</h2>
+      <p class="muted" style="font-size:14px;margin-bottom:20px" data-en="These repositories are a mix of ongoing work and learning experiments. Their current state is visible in the source code; I don't present them as finished products." data-zh="這些 Repository 包含持續開發中的作品與學習實驗。實際進度以原始碼為準，我不會把它們包裝成已完成的正式產品。">These repositories are a mix of ongoing work and learning experiments. Their current state is visible in the source code; I don't present them as finished products.</p>
+      <div class="grid">
+        <article class="card project">
+          <div class="meta">VOICE · AI · GEMINI · WEB</div>
+          <h3><a href="./projects/web-voice-bot/">Web Voice Bot ↗</a></h3>
+          <p data-en="A browser-based AI assistant that brings text and voice conversations together in one system. It combines a Python voice-processing core, Gemini integration, multi-turn conversation context, Edge-TTS, FFmpeg audio processing, and security safeguards." data-zh="整合文字與語音對話的瀏覽器 AI 助理，將 Web Assistant 與 Voice Assistant 呈現在同一套系統中，包含 Python 語音處理核心、Gemini 整合、多輪對話脈絡、Edge-TTS、FFmpeg 音訊處理與安全防護。">A browser-based AI assistant that brings text and voice conversations together in one system. It combines a Python voice-processing core, Gemini integration, multi-turn conversation context, Edge-TTS, FFmpeg audio processing, and security safeguards.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Gemini</span><span class="tag">Multi-turn Context</span><span class="tag">Edge-TTS</span><span class="tag">FFmpeg</span></div>
+          <div class="links">
+            <a href="./projects/web-voice-bot/" data-en="Project overview ↗" data-zh="專案介紹 ↗">Project overview ↗</a>
+            <a href="https://github.com/Ya-wenWu/MyVoiceAssistant" target="_blank" rel="noopener noreferrer" data-en="Source code ↗" data-zh="原始碼 ↗">Source code ↗</a>
+          </div>
+        </article>
+        <a class="card project" href="https://github.com/Ya-wenWu/telegram-voice-bot" target="_blank" rel="noopener noreferrer">
+          <div class="meta">TELEGRAM · STREAMING · REDIS</div>
+          <h3>Telegram Voice Bot ↗</h3>
+          <p data-en="A resource-conscious Telegram bot using streamed LLM responses, Whisper transcription, Edge-TTS, Redis Lua-based daily quotas, retry/backoff, and bounded concurrency." data-zh="注重資源使用的 Telegram Bot，整合 LLM 串流回應、Whisper 語音辨識、Edge-TTS、Redis Lua 每日額度、Retry/Backoff 與併發限制。">A resource-conscious Telegram bot using streamed LLM responses, Whisper transcription, Edge-TTS, Redis Lua-based daily quotas, retry/backoff, and bounded concurrency.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">SSE</span><span class="tag">Redis Lua</span><span class="tag">FFmpeg</span></div>
+        </a>
+        <a class="card project" href="./projects/secsgem-lab/">
+          <div class="meta">INDUSTRIAL · PROTOCOL</div>
+          <h3>SecsGemLab ↗</h3>
+          <p data-en="A .NET learning project for exploring SECS/GEM and HSMS communication, starting with basic session establishment. Not a production-ready equipment system." data-zh="用來熟悉 SECS/GEM 與 HSMS 通訊的 .NET 學習專案，從基本連線建立開始，目前不是可直接用於產線的完整系統。">A .NET learning project for exploring SECS/GEM and HSMS communication, starting with basic session establishment. Not a production-ready equipment system.</p>
+          <div class="tags"><span class="tag">C# 12</span><span class="tag">.NET 8</span><span class="tag">HSMS</span><span class="tag">xUnit</span></div>
+        </a>
+        <a class="card project" href="https://github.com/Ya-wenWu/opencode-enterprise-dotnet" target="_blank" rel="noopener noreferrer">
+          <div class="meta">DOTNET · DEVSECOPS</div>
+          <h3>OpenCode Enterprise .NET ↗</h3>
+          <p data-en="A .NET template project for practicing CI/CD, security scanning, dependency checks, SBOM generation, and AI-assisted code review." data-zh="用來練習 CI/CD、安全掃描、相依套件檢查、SBOM 產生與 AI 輔助 Code Review 的 .NET 專案範本。">A .NET template project for practicing CI/CD, security scanning, dependency checks, SBOM generation, and AI-assisted code review.</p>
+          <div class="tags"><span class="tag">.NET 8</span><span class="tag">GitHub Actions</span><span class="tag">CodeQL</span><span class="tag">SBOM</span></div>
+        </a>
+        <a class="card project" href="https://github.com/Ya-wenWu/AspireAppFirst" target="_blank" rel="noopener noreferrer">
+          <div class="meta">CLOUD · DOTNET</div>
+          <h3>AspireAppFirst ↗</h3>
+          <p data-en="An early experiment for learning .NET Aspire and Redis integration." data-zh="用來初步練習 .NET Aspire 與 Redis 整合的實驗專案。">An early experiment for learning .NET Aspire and Redis integration.</p>
+          <div class="tags"><span class="tag">.NET</span><span class="tag">Aspire</span><span class="tag">Redis</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section id="learning">
+      <h2 data-en="What I'm learning" data-zh="持續學習的方向">What I'm learning</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>C# & .NET</h3>
+          <p data-en="My main learning focus: C# language features, ASP.NET Core, Web API development, and maintainable .NET applications." data-zh="目前主要補強 C# 語言特性、ASP.NET Core、Web API 開發，以及可維護的 .NET 應用程式設計。">My main learning focus: C# language features, ASP.NET Core, Web API development, and maintainable .NET applications.</p>
+        </article>
+        <article class="card">
+          <h3>System design</h3>
+          <p data-en="Distributed systems, caching, messaging, and understanding trade-offs before adding complexity." data-zh="分散式系統、快取、訊息傳遞，以及在增加架構複雜度前先理解取捨。">Distributed systems, caching, messaging, and understanding trade-offs before adding complexity.</p>
+        </article>
+        <article class="card">
+          <h3>Real-time media</h3>
+          <p data-en="WebSocket, SignalR, gRPC streaming, FFmpeg, and audio/video workflows." data-zh="WebSocket、SignalR、gRPC Streaming、FFmpeg，以及音訊與視訊處理流程。">WebSocket, SignalR, gRPC streaming, FFmpeg, and audio/video workflows.</p>
+        </article>
+        <article class="card">
+          <h3>AI & RAG</h3>
+          <p data-en="LLM integration, retrieval-augmented generation, vector search, speech recognition, and text-to-speech." data-zh="LLM 整合、RAG、向量搜尋、語音辨識與文字轉語音。">LLM integration, retrieval-augmented generation, vector search, speech recognition, and text-to-speech.</p>
+        </article>
+        <article class="card">
+          <h3>Industrial communication</h3>
+          <p data-en="Building a foundation in SECS/GEM, HSMS, and equipment communication." data-zh="持續建立 SECS/GEM、HSMS 與設備通訊的基礎。">Building a foundation in SECS/GEM, HSMS, and equipment communication.</p>
+        </article>
+        <article class="card">
+          <h3>Engineering fundamentals</h3>
+          <p data-en="Improving data structures, algorithms, testing, code quality, and security practices." data-zh="補強資料結構、演算法、測試、程式碼品質與安全實務。">Improving data structures, algorithms, testing, code quality, and security practices.</p>
+        </article>
+      </div>
+      <p class="note" data-en="These are areas of interest and active learning, not a claim of equal proficiency across every technology." data-zh="以上是我有興趣或正在學習的領域，不代表每項技術都已達到相同熟練程度。">These are areas of interest and active learning, not a claim of equal proficiency across every technology.</p>
+    </section>
+
+    <section>
+      <h2 data-en="A few things I'm working to improve" data-zh="我正在補強的基本功">A few things I'm working to improve</h2>
+      <div class="grid">
+        <article class="card">
+          <h3 data-en="Algorithms & data structures" data-zh="演算法與資料結構">Algorithms & data structures</h3>
+          <p data-en="I want to become more comfortable with core patterns, complexity analysis, and solving problems without relying on memorized answers." data-zh="希望更熟悉基本題型、複雜度分析，並練習不依賴背誦解法來思考問題。">I want to become more comfortable with core patterns, complexity analysis, and solving problems without relying on memorized answers.</p>
+        </article>
+        <article class="card">
+          <h3 data-en="Understanding the fundamentals" data-zh="理解底層原理">Understanding the fundamentals</h3>
+          <p data-en="Go beyond making an example work: understand why it works, where it can fail, and what alternatives exist." data-zh="不只讓範例成功執行，也希望理解它為什麼有效、可能在哪裡失敗，以及還有哪些替代方案。">Go beyond making an example work: understand why it works, where it can fail, and what alternatives exist.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-en="Education & learning records" data-zh="學歷與學習紀錄">Education & learning records</h2>
+      <div class="grid">
+        <div class="card">
+          <h3 data-en="National Chung Cheng University" data-zh="國立中正大學">National Chung Cheng University</h3>
+          <p data-en="M.S. in Information Management · 2013–2016" data-zh="資訊管理學系碩士 · 2013–2016">M.S. in Information Management · 2013–2016</p>
+        </div>
+        <div class="card">
+          <h3 data-en="Fu Jen Catholic University" data-zh="輔仁大學">Fu Jen Catholic University</h3>
+          <p data-en="B.S. in Information Management · 2009–2013" data-zh="資訊管理學系學士 · 2009–2013">B.S. in Information Management · 2009–2013</p>
+        </div>
+        <div class="card">
+          <h3>Foundational C# with Microsoft</h3>
+          <p>freeCodeCamp × Microsoft · Oct 2026</p>
+          <p style="margin-top:8px"><a href="https://www.freecodecamp.org/certification/yawenyo/foundational-c-sharp-with-microsoft" target="_blank" rel="noopener noreferrer" data-en="View certificate ↗" data-zh="查看證書 ↗">View certificate ↗</a></p>
+        </div>
+        <div class="card">
+          <h3>eBPF Getting Started</h3>
+          <p>Isovalent learning badge</p>
+          <figure class="certificate-figure">
+            <div class="certificate-frame">
+              <img class="certificate-image" src="./assets/ebpf-getting-started.png" alt="Isovalent eBPF Getting Started learning badge" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="certificate-caption" data-en="eBPF Getting Started" data-zh="eBPF Getting Started">eBPF Getting Started</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="contact">
+        <div>
+          <h2 data-en="Always happy to exchange ideas." data-zh="歡迎交流技術與想法。">Always happy to exchange ideas.</h2>
+          <p data-en="I'm still learning, building, and improving. Feel free to explore my repositories." data-zh="我還在持續學習、實作與修正，歡迎看看我的 Repository。">I'm still learning, building, and improving. Feel free to explore my repositories.</p>
+        </div>
+        <a href="https://github.com/Ya-wenWu" target="_blank" rel="noopener noreferrer" data-en="Visit GitHub ↗" data-zh="前往 GitHub ↗">Visit GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer"><span>© <span id="year"></span> Ya-wen Wu</span><span data-en="Built with curiosity. Updated as I learn." data-zh="保持好奇，持續更新。">Built with curiosity. Updated as I learn.</span></div>
+  </footer>
+  <script>
+    const toggle = document.getElementById('langToggle');
+    let language = 'en';
+    function setLanguage(next) {
+      language = next;
+      document.documentElement.lang = next === 'zh' ? 'zh-Hant' : 'en';
+      document.querySelectorAll('[data-en][data-zh]').forEach((element) => {
+        element.textContent = element.dataset[next];
+      });
+      toggle.textContent = next === 'en' ? '中文' : 'English';
+      toggle.setAttribute('aria-label', next === 'en' ? 'Switch to Chinese' : 'Switch to English');
+    }
+    toggle.addEventListener('click', () => setLanguage(language === 'en' ? 'zh' : 'en'));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Disable the browser's default right-click context menu on this portfolio.
+    document.addEventListener('contextmenu', (event) => event.preventDefault());
+
+  </script>
+  <script src="./js/snowfall.js" defer></script>
 </body>
+
 </html>
