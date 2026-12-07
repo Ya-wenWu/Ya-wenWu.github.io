@@ -13,7 +13,6 @@
   if (snowfall && !reduceMotion) {
     const random = (min, max) => min + Math.random() * (max - min);
     const randomInt = (min, max) => Math.floor(random(min, max + 1));
-    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
     const symbols = ['❄', '❅', '❆'];
     const flakeCount = randomInt(22, 30);
   
@@ -39,7 +38,7 @@
     }
   
     // Each star is an independent particle with its own position and lifecycle.
-    // Positions are re-rolled after every completed fall, not just on page load.
+    // The star's horizontal position is randomized on a two-minute interval.
     const starCount = 1;
     const activeStarPositions = [];
   
