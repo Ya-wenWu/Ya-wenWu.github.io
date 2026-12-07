@@ -162,7 +162,6 @@ try {
   new ResizeObserver(resize).observe(stage);resize();
 
   function animate(){
-    requestAnimationFrame(animate);
     const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime,local=t-actionStart;
     const reducedScale=reduced?0:1;
     character.rotation.y+=(manualRot+targetRot-character.rotation.y)*.045;
