@@ -15,8 +15,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  quality:
-    name: quality
+  dependencies:
+    name: dependencies
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -28,8 +28,40 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
+      - name: Resolve and lock npm dependency tree
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      - name: Share one lockfile across CI jobs
+        uses: actions/upload-artifact@v4
+        with:
+          name: resolved-npm-lockfile
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 1
+
+  quality:
+    name: quality
+    needs: [dependencies]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download resolved lockfile
+        uses: actions/download-artifact@v4
+        with:
+          name: resolved-npm-lockfile
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
 
       - name: Audit npm dependencies
         run: npm audit --audit-level=high
@@ -73,21 +105,27 @@ jobs:
 
   e2e:
     name: e2e
+    needs: [dependencies]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Download resolved lockfile
+        uses: actions/download-artifact@v4
+        with:
+          name: resolved-npm-lockfile
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: package.json
+          cache-dependency-path: package-lock.json
 
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
