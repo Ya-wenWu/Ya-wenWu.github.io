@@ -119,15 +119,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Assemble static site artifact
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -R css js assets projects _site/
+
       - name: Upload static site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: |
-            index.html
-            css/
-            js/
-            assets/
-            projects/
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
