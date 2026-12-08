@@ -34,11 +34,6 @@ jobs:
             p/javascript
             p/xss
 
-      # 3. 檢查外部 CDN 腳本是否都有加 SRI integrity（對應文章第 3 點）
-      - name: Check SRI on External Scripts
-        run: |
-          if grep -rnE '<script[^>]+src=["'\'']https?://' --include="*.html" . | grep -v 'integrity='; then
-            echo "❌ 發現未加上 SRI (integrity) 的外部腳本！"
-            exit 1
-          fi
-          echo "✅ 所有外部腳本皆已包含 SRI 或無外部腳本。"
+      # 3. Audit external scripts, import maps, and remotely loaded 3D assets.
+      - name: Static dependency and asset security audit
+        run: npm run audit:static-security
