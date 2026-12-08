@@ -35,5 +35,10 @@ jobs:
             p/xss
 
       # 3. Audit external scripts, import maps, and remotely loaded 3D assets.
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: Static dependency and asset security audit
         run: npm run audit:static-security
