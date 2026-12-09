@@ -787,29 +787,6 @@
                 }
             }
 
-            function fitVrmHairGeometry(geo, isScalp) {
-                const g = geo.clone();
-                const pa = g.attributes.position, na = g.attributes.normal;
-                const minE = isScalp ? 1.018 : 1.032;
-                for (let i = 0; i < pa.count; i++) {
-                    let x = -(pa.getX(i) - 0.0002) * 10.25;
-                    let y = (pa.getY(i) - 1.2735) * 7.75 + 0.095;
-                    let z = -(pa.getZ(i) - 0.0035) * 8.45 + 0.065;
-                    const ex = x / HEAD_RX, ey = y / HEAD_RY, ez = (z - HEAD_Z) / HEAD_RZ;
-                    const e = Math.hypot(ex, ey, ez);
-                    if (e < minE && e > 1e-5) { const s = minE / e; x = ex * s * HEAD_RX; y = ey * s * HEAD_RY; z = HEAD_Z + ez * s * HEAD_RZ; }
-                    pa.setXYZ(i, x, y, z);
-                    if (na) {
-                        const nx = -na.getX(i) / 10.25, ny = na.getY(i) / 7.75, nz = -na.getZ(i) / 8.45;
-                        const nl = Math.hypot(nx, ny, nz) || 1;
-                        na.setXYZ(i, nx / nl, ny / nl, nz / nl);
-                    }
-                }
-                pa.needsUpdate = true;
-                if (na) na.needsUpdate = true;
-                return g;
-            }
-
             (async () => {
                 let GLTFLoader;
                 try {
@@ -819,34 +796,15 @@
                     return;
                 }
                 const gltfLoader = new GLTFLoader();
-                const tryUrls = ['./models/chibi-hair.glb', './chibi-hair.glb'];
-                for (const u of tryUrls) {
-                    try {
-                        const gltf = await gltfLoader.loadAsync(u);
-                        const meshes = [];
-                        gltf.scene.traverse(obj => { if (obj.isMesh) meshes.push(obj); });
-                        meshes.forEach(obj => styleLoadedHairMesh(obj));
-                        hair.add(gltf.scene);
-                        if (reduced) renderer.render(scene, camera);
-                        return;
-                    } catch (_) { }
-                }
-                // Fallback: load official CC0 VRoid Vivi.vrm directly from jsDelivr CDN and extract only its hair meshes!
                 try {
-                    const gltf = await gltfLoader.loadAsync('https://cdn.jsdelivr.net/gh/madjin/vrm-samples@master/vroid/beta/Vivi.vrm');
-                    const vrmMeshes = [];
-                    gltf.scene.traverse(obj => { if (obj.isMesh) vrmMeshes.push(obj); });
-                    vrmMeshes.forEach(obj => {
-                        const mName = (obj.material && obj.material.name) || '';
-                        if (!mName.includes('HAIR')) return;
-                        const isScalp = mName.includes('HairBack');
-                        const m = new THREE.Mesh(fitVrmHairGeometry(obj.geometry, isScalp), obj.material);
-                        styleLoadedHairMesh(m);
-                        hair.add(m);
-                    });
+                    const gltf = await gltfLoader.loadAsync('./models/chibi-hair.glb');
+                    const meshes = [];
+                    gltf.scene.traverse(obj => { if (obj.isMesh) meshes.push(obj); });
+                    meshes.forEach(obj => styleLoadedHairMesh(obj));
+                    hair.add(gltf.scene);
                     if (reduced) renderer.render(scene, camera);
                 } catch (err) {
-                    console.warn('3D hair model load failed:', err);
+                    console.warn('Local 3D hair model load failed:', err);
                 }
             })();
 
