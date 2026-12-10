@@ -62,11 +62,47 @@ for (const file of htmlFiles) {
     }
   }
 
-  if (/(?:loadAsync|load|fetch)\s*\(\s*['"\x60]https?:\/\/[^'"\x60]+\.(?:vrm|glb|gltf)(?:[?#][^'"\x60]*)?['"\x60]/i.test(html)) {
+  const hasRemote3DModel = ['loadAsync(', 'load(', 'fetch('].some((fn) => {
+    const idx = html.indexOf(fn);
+    if (idx === -1) return false;
+    const snippet = html.slice(idx + fn.length, idx + fn.length + 300).toLowerCase();
+    const hasHttp = snippet.includes('https://') || snippet.includes('http://');
+    const hasModelExt = ['.vrm', '.glb', '.gltf'].some((ext) => snippet.includes(ext));
+    return hasHttp && hasModelExt;
+  });
+
+  if (hasRemote3DModel) {
     report(file, '3D model is loaded from a remote URL; vendor it locally or pin and review an immutable asset revision.');
   }
 
   if (/<iframe\b(?=[^>]*\bsrc\s*=)[^>]*\btitle\s*=\s*["']\s*["']/i.test(html)) {
+    report(file, 'Iframe with src has an empty title attribute.');
+  }
+
+  //改用字串拆解 <iframe> 標籤與屬性來檢查「有 src 屬性且 title 為空字串」的 <iframe>
+  const hasEmptyTitleIframeWithSrc = (source) => {
+    const lower = source.toLowerCase();
+    let pos = 0;
+
+    while ((pos = lower.indexOf('<iframe', pos)) !== -1) {
+      const tagEnd = source.indexOf('>', pos + 7);
+      if (tagEnd === -1) break;
+
+      const tagContent = source.slice(pos + 7, tagEnd);
+      const hasSrc = /\bsrc\s*=/.test(tagContent);
+      const hasEmptyTitle = /\btitle\s*=\s*(?:""|'')/.test(tagContent);
+
+      if (hasSrc && hasEmptyTitle) {
+        return true;
+      }
+
+      pos = tagEnd + 1;
+    }
+
+    return false;
+  };
+
+  if (hasEmptyTitleIframeWithSrc(html)) {
     report(file, 'Iframe with src has an empty title attribute.');
   }
 }
