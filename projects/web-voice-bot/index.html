@@ -28,10 +28,8 @@
     </div>
 
     <figure class="preview">
-      <img src="../../assets/web-voice-bot-ui.svg" alt="Static visual reconstruction of the Web Voice Bot interface">
-      <figcaption class="caption" data-en="Static interface illustration recreated from the project screenshot. Controls are visual only; this page does not connect to the voice service." data-zh="依照專案截圖重繪的靜態介面示意。畫面控制項僅供視覺展示，本頁不會連接語音服務。">
-        Static interface illustration recreated from the project screenshot. Controls are visual only; this page does not connect to the voice service.
-      </figcaption>
+      <img src="../../assets/webvoicebot-index-top.png" alt="Static visual reconstruction of the Web Voice Bot interface">
+      <figcaption class="caption" data-en="" data-zh=" "></figcaption>
       <img src="../../assets/webvoicebot-using-gemini-live.png" alt="eBPF Getting Started certificate" loading="lazy" decoding="async">
       <figcaption class="caption" data-en="" data-zh=""></figcaption>
       <img src="../../assets/webvoicebot-leetcode-practice-page.png" alt="eBPF Getting Started certificate" loading="lazy" decoding="async">
@@ -84,12 +82,25 @@
     <div class="notice" data-en="Note: This showcase is intentionally static. It does not request microphone access, call Gemini, or expose credentials. The actual service and its availability are separate from this portfolio page." data-zh="注意：本展示頁刻意採用靜態呈現，不會要求麥克風權限、不會呼叫 Gemini，也不會暴露任何憑證。此作品集頁面與實際服務及其可用狀態彼此獨立。">Note: This showcase is intentionally static. It does not request microphone access, call Gemini, or expose credentials. The actual service and its availability are separate from this portfolio page.</div>
   </main>
   <footer>
-    <div class="wrap foot"><span>© <span id="year"></span> Ya-wen Wu</span><span data-en="Built with curiosity. Updated as I learn." data-zh="保持好奇，持續更新。">Built with curiosity. Updated as I learn.</span></div>
+    <div class="wrap foot">
+      <span>©
+        <span id="year"></span> Ya-wen Wu
+      </span>
+      <span data-en="Built with curiosity. Updated as I learn." data-zh="保持好奇，持續更新。">Built with curiosity. Updated as I learn.</span>
+    </div>
   </footer>
   <script>
     const btn = document.getElementById('lang'); let lang = 'en';
-    btn.addEventListener('click', () => { lang = lang === 'en' ? 'zh' : 'en'; document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en'; document.querySelectorAll('[data-en][data-zh]').forEach(el => el.textContent = el.dataset[lang]); btn.textContent = lang === 'en' ? '中文' : 'English'; btn.setAttribute('aria-label', lang === 'en' ? 'Switch to Chinese' : 'Switch to English') });
-    document.getElementById('year').textContent = new Date().getFullYear();
+    btn.addEventListener('click', () => {
+      lang = lang === 'en' ? 'zh' : 'en';
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+      document.querySelectorAll('[data-en][data-zh]')
+        .forEach(el => el.textContent = el.dataset[lang]);
+      btn.textContent = lang === 'en' ? '中文' : 'English';
+      btn.setAttribute('aria-label', lang === 'en' ? 'Switch to Chinese' : 'Switch to English')
+    });
+    document.getElementById('year')
+      .textContent = new Date().getFullYear();
   </script>
   <script src="../../js/snowfall.js" defer></script>
 </body>
