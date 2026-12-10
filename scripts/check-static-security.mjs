@@ -45,6 +45,7 @@ for (const file of htmlFiles) {
     const mappings = Object.values(importMap.imports ?? {});
     for (const target of mappings) {
       if (typeof target !== 'string' || !target.startsWith('https://')) continue;
+      let pinnedJsDelivrPackage = false;
       try {
         const url = new URL(target);
         const pinnedJsDelivrPackage =
