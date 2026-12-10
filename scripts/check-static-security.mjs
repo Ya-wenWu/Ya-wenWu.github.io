@@ -5,6 +5,7 @@ const root = process.cwd();
 const errors = [];
 const htmlFiles = [];
 
+
 async function walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     if (['.git', 'node_modules', 'playwright-report', 'test-results'].includes(entry.name)) continue;
@@ -18,7 +19,13 @@ function report(file, message) {
   errors.push(path.relative(root, file) + ': ' + message);
 }
 
-await walk(root);
+try {
+  await walk(root);
+} catch (err) {
+  const message = err instanceof Error ? err.message : String(err);
+  console.error(`Static security check failed: ${message}`);
+  process.exitCode = 1;
+}
 
 for (const file of htmlFiles) {
   const html = await readFile(file, 'utf8');
