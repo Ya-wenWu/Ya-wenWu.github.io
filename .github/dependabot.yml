@@ -14,3 +14,5 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
     labels: [ci, dependencies]
+    cooldown:
+      default-days: 7

@@ -45,9 +45,16 @@ for (const file of htmlFiles) {
     const mappings = Object.values(importMap.imports ?? {});
     for (const target of mappings) {
       if (typeof target !== 'string' || !target.startsWith('https://')) continue;
-      const url = new URL(target);
-      const pinnedJsDelivrPackage = url.hostname === 'cdn.jsdelivr.net'
-        && /\/npm\/[^/]+@\d+\.\d+\.\d+(?:[-+][^/]+)?\//.test(url.pathname);
+      try {
+        const url = new URL(target);
+        const pinnedJsDelivrPackage =
+          url.protocol === 'https:' &&
+          url.hostname === 'cdn.jsdelivr.net' &&
+          /^\/npm\/(?:@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-._~]*@\d+\. \d+\. \d+(?:-[a-z0-9.-])?\//.test(url.pathname);
+      } catch {
+        pinnedJsDelivrPackage = false;
+      }
+
       if (!pinnedJsDelivrPackage) {
         report(file, 'External import-map URL is not an allowlisted, version-pinned jsDelivr package: ' + target);
       }
