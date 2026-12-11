@@ -3,6 +3,12 @@ import { expect, test } from '@playwright/test';
 const characterFrame = 'iframe[title="Interactive 3D chibi character"]';
 
 test.describe('Portfolio 3D character', () => {
+  test('homepage has a valid primary heading and accessible character frame', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('main h1')).toHaveText('Ya-wen Wu');
+    await expect(page.locator(characterFrame)).toHaveAttribute('title', 'Interactive 3D chibi character');
+  });
+
   test('homepage displays the 3D character and WebGL canvas', async ({ page }) => {
     const pageErrors = [];
     page.on('pageerror', error => pageErrors.push(error.message));

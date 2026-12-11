@@ -6,7 +6,8 @@
   "scripts": {
     "serve:test": "http-server . -p 4173 -c-1",
     "test:e2e": "playwright test",
-    "test:e2e:headed": "playwright test --headed"
+    "test:e2e:headed": "playwright test --headed",
+    "audit:static-security": "node scripts/check-static-security.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.1",
